@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UIObjectRelationConfig xmlns="http://soap.sforce.com/2006/04/metadata">
+    <UIObjectRelationFieldConfigs>
+        <displayLabel>Phone</displayLabel>
+        <queryText>{&quot;fieldNode&quot;:{&quot;fieldEnumOrId&quot;:&quot;Phone&quot;},&quot;startNode&quot;:{&quot;initialObject&quot;:&quot;RelatedObject&quot;},&quot;traversalNodes&quot;:[{&quot;destinationObjectEnumOrId&quot;:&quot;Account&quot;,&quot;fieldEnumOrId&quot;:&quot;AccountId&quot;,&quot;traversalDirection&quot;:&quot;parent&quot;}]}</queryText>
+        <rowOrder>1</rowOrder>
+    </UIObjectRelationFieldConfigs>
+    <UIObjectRelationFieldConfigs>
+        <displayLabel>Address</displayLabel>
+        <queryText>{&quot;fieldNode&quot;:{&quot;fieldEnumOrId&quot;:&quot;ShippingAddress&quot;},&quot;startNode&quot;:{&quot;initialObject&quot;:&quot;RelatedObject&quot;},&quot;traversalNodes&quot;:[{&quot;destinationObjectEnumOrId&quot;:&quot;Account&quot;,&quot;fieldEnumOrId&quot;:&quot;AccountId&quot;,&quot;traversalDirection&quot;:&quot;parent&quot;}]}</queryText>
+        <rowOrder>2</rowOrder>
+    </UIObjectRelationFieldConfigs>
+    <contextObject>Account</contextObject>
+    <indirectObjectContextField>PractitionerId</indirectObjectContextField>
+    <indirectObjectRelatedField>HealthcareFacilityId</indirectObjectRelatedField>
+    <indirectRelationshipObject>HealthcarePractitionerFacility</indirectRelationshipObject>
+    <isActive>true</isActive>
+    <masterLabel>Provider Facility Map</masterLabel>
+    <relatedObject>HealthcareFacility</relatedObject>
+    <relationshipType>Indirect</relationshipType>
+</UIObjectRelationConfig>

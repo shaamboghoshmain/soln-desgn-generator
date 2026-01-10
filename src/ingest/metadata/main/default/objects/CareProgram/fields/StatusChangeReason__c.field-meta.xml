@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>StatusChangeReason__c</fullName>
+    <description>Provide reason when Status is changed. Status will be marked as read only on the page layout. To change Care Program Status, dedicated Screen Flow will handle the change which includes input for the status change reason.</description>
+    <label>Status Change Reason</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>TextArea</type>
+</CustomField>

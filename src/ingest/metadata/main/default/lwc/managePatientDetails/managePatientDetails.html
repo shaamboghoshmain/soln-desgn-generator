@@ -1,0 +1,478 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <Nebula-logger></Nebula-logger>
+    <!-- Main Container with Two-Pane Layout and White Background -->
+    <div class="slds-card slds-card_boundary slds-p-around_medium">
+        <div class="slds-grid slds-gutters slds-wrap">
+
+            <!-- Loading Spinner (Full Width) - Show while access check is pending or component is loading -->
+            <template if:false={accessCheckComplete}>
+                <div class="slds-col slds-size_1-of-1">
+                    <div class="slds-align_absolute-center slds-p-vertical_large">
+                        <lightning-spinner alternative-text="Checking permissions..." size="medium"></lightning-spinner>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Content only shows after access check is complete -->
+            <template if:true={accessCheckComplete}>
+                <!-- Loading Spinner for component operations -->
+                <template if:true={isLoading}>
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="slds-align_absolute-center slds-p-vertical_large">
+                            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Access Denied Message -->
+                <template if:false={hasAccess}>
+                    <lightning-card class="slds-card_boundary">
+                        <div class="slds-col slds-size_1-of-1">
+                            <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
+                                <span class="slds-assistive-text">Error</span>
+                                <lightning-icon icon-name="utility:close" size="small" variant="inverse"
+                                    class="slds-m-right_x-small"></lightning-icon>
+                                <h2>{accessError}</h2>
+                            </div>
+                        </div>
+                    </lightning-card>
+                </template>
+
+                <!-- Main Form Content -->
+                <template if:true={hasAccess}>
+                    <template if:false={isLoading}>
+
+                         <!-- Form Container with Single Column Layout -->
+                         <form onsubmit={handleSave} class="slds-grid slds-gutters slds-wrap slds-p-around_medium">
+
+                             <!-- SINGLE COLUMN LAYOUT -->
+                             <div class="slds-col slds-size_1-of-1">
+
+                                 <!-- Patient Information -->
+                                <div class="slds-m-bottom_large">
+                                    <h2 class="slds-text-heading_small slds-heading-bold slds-m-bottom_medium slds-bg-gray-100 expandable-title slds-section__title slds-theme_shade aria-expanded=true slds-p-around_xx-small radius-border-2">Patient Information</h2>
+
+                                    <div class="slds-grid slds-gutters slds-wrap"
+                                        style="padding-top: var(--slds-g-spacing-2);">
+
+                                        <!-- Patient ID (Read-only) -->
+                                        <div class="slds-col slds-size_1-of-3">
+                                            <lightning-input name="patientId" label="Patient ID"
+                                                value={patientData.patientId} default-value="0000001" readonly>
+                                            </lightning-input>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-3">
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-3">
+                                        </div>
+
+                                        <!-- Salutation - Show as text when pseudonym active, as input when not -->
+                                        <template if:true={hasActivePseudonym}>
+                                            <div class="slds-col slds-size_1-of-3">
+                                                <div class="slds-form-element">
+                                                    <label class="slds-form-element__label">Salutation</label>
+                                                    <div class="slds-form-element__control">
+                                                        <div class="slds-form-element__static">{patientData.salutation}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                        <template if:false={hasActivePseudonym}>
+                                            <div class="slds-col slds-size_1-of-3">
+                                                <lightning-combobox name="salutation" label="Salutation"
+                                                    placeholder="Select" options={salutationOptions}
+                                                    value={patientData.salutation} onchange={handleFieldChange}
+                                                    editable={isEditModeDisabled}>
+                                                </lightning-combobox>
+                                            </div>
+                                        </template>
+
+                                        <!-- Single Name Only Checkbox - Hidden when pseudonym active -->
+                                        <template if:false={hasActivePseudonym}>
+                                            <div class="slds-col slds-size_1-of-3"
+                                                style="padding-top: 1.75rem;">
+                                                <lightning-input type="checkbox" name="singleNameOnly"
+                                                    label="Single Name Only" checked={patientData.singleNameOnly}
+                                                    editable={isEditModeDisabled}
+                                                    field-level-help="If single name only, add it as last name."
+                                                    onchange={handleFieldChange}>
+                                                </lightning-input>
+                                            </div>
+                                        </template>
+
+                                        <!-- Empty columns when pseudonym is active (to maintain layout) -->
+                                        <template if:true={hasActivePseudonym}>
+                                            <div class="slds-col slds-size_1-of-3">
+                                            </div>
+                                            <div class="slds-col slds-size_1-of-3">
+                                            </div>
+                                        </template>
+
+                                        <!-- When pseudonym is active: Show all three name fields as read-only text -->
+                                        <template if:true={hasActivePseudonym}>
+                                            <!-- First Name - Show only when Single Name Only is unchecked -->
+                                            <template if:false={patientData.singleNameOnly}>
+                                                <div class="slds-col slds-size_1-of-3">
+                                                    <div class="slds-form-element">
+                                                        <label class="slds-form-element__label">First Name</label>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">{patientData.firstName}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                            
+                                            <!-- Middle Name - Show only when Single Name Only is unchecked -->
+                                            <template if:false={patientData.singleNameOnly}>
+                                                <div class="slds-col slds-size_1-of-3">
+                                                    <div class="slds-form-element">
+                                                        <label class="slds-form-element__label">Middle Name</label>
+                                                        <div class="slds-form-element__control">
+                                                            <div class="slds-form-element__static">{patientData.middleName}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                            
+                                            <!-- Last Name - Always show -->
+                                            <div class="slds-col slds-size_1-of-3">
+                                                <div class="slds-form-element">
+                                                    <label class="slds-form-element__label">
+                                                        <abbr class="slds-required" title="required">* </abbr>Last Name
+                                                    </label>
+                                                    <div class="slds-form-element__control">
+                                                        <div class="slds-form-element__static">{patientData.lastName}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                        <template if:false={hasActivePseudonym}>
+                                            <div class="slds-col slds-size_1-of-3">
+                                            </div>
+                                        </template>
+
+                                        <!-- When pseudonym is NOT active: Show all name fields in one row -->
+                                        <template if:false={hasActivePseudonym}>
+                                           
+                                            <!-- First Name - Show only when Single Name Only is unchecked -->
+                                            <template if:false={patientData.singleNameOnly}>
+                                                <div class="slds-col slds-size_1-of-3">
+                                                    <lightning-input name="firstName" label="First Name"
+                                                        value={patientData.firstName} onchange={handleFieldChange}
+                                                        editable={isEditModeDisabled}>
+                                                    </lightning-input>
+                                                </div>
+                                            </template>
+
+                                            <!-- Middle Name - Show only when Single Name Only is unchecked -->
+                                            <template if:false={patientData.singleNameOnly}>
+                                                <div class="slds-col slds-size_1-of-3">
+                                                    <lightning-input name="middleName" label="Middle Name"
+                                                        value={patientData.middleName} onchange={handleFieldChange}
+                                                        editable={isEditModeDisabled}>
+                                                    </lightning-input>
+                                                </div>
+                                            </template>
+
+                                            <!-- Last Name - Always show -->
+                                            <div class="slds-col slds-size_1-of-3">
+                                                <lightning-input name="lastName" label="Last Name"
+                                                    value={patientData.lastName} required = true
+                                                    onchange={handleFieldChange}
+                                                    editable={isEditModeDisabled}>
+                                                </lightning-input>
+                                            </div>
+
+                                            <!-- Third Row: Preferred Name alone -->
+                                            <div class="slds-col slds-size_1-of-3">
+                                                <lightning-input name="preferredName" label="Preferred Name"
+                                                    value={patientData.preferredName} onchange={handleFieldChange}
+                                                    editable={isEditModeDisabled}>
+                                                </lightning-input>
+                                            </div>
+                                            
+                                            <!--<div class="slds-col slds-size_1-of-3">
+                                            </div>
+                                            
+                                         <div class="slds-col slds-size_1-of-3">
+                                            </div>-->
+                                            
+                                            <!-- Fourth Row: Pseudonymous Name Checkbox -->
+                                            <div class="slds-col slds-size_1-of-3" style="padding-top: 1.75rem;">
+                                                <lightning-input type="checkbox" name="pseudonymousName"
+                                                    label="Pseudonymous Name" checked={patientData.pseudonymousName}
+                                                    disabled={isPseudonymousNameDisabled}
+                                                    field-level-help="Indicates if patient has an active pseudonym"
+                                                    onchange={handleFieldChange}>
+                                                </lightning-input>
+                                            </div>
+                                            <template if:false={patientData.singleNameOnly}>
+                                                <div class="slds-col slds-size_1-of-3">
+                                                </div>
+                                            </template>
+                                        </template>
+
+                                        <!-- When pseudonym IS active: Pseudonymous Name appears after name fields -->
+                                        <template if:true={hasActivePseudonym}>
+                                            <div class="slds-col slds-size_1-of-3" style="padding-top: 1.75rem;">
+                                                <lightning-input type="checkbox" name="pseudonymousName"
+                                                    label="Pseudonymous Name" checked={patientData.pseudonymousName}
+                                                    disabled={isPseudonymousNameDisabled}
+                                                    field-level-help="Indicates if patient has an active pseudonym"
+                                                    onchange={handleFieldChange}>
+                                                </lightning-input>
+                                            </div>
+                                            <template if:false={patientData.singleNameOnly}>
+                                                <div class="slds-col slds-size_1-of-3">
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-3">
+                                                </div>
+                                            </template>
+                                            <template if:true={patientData.singleNameOnly}>
+                                                <div class="slds-col slds-size_1-of-3">
+                                                </div>
+                                            </template>
+                                        </template>
+                                        
+                                      
+                                        <!-- Date of Birth -->
+                                        <div class="slds-col slds-size_1-of-3">
+                                            <lightning-input
+                                                type="date"
+                                                name="birthdate"
+                                                label="Date of Birth"
+                                                value={patientData.birthdate}
+                                                required = true
+                                                min={minBirthDate}
+                                                max={todayDate}
+                                                onchange={handleFieldChange}> 
+                                            </lightning-input>
+                                        </div>
+
+                                        <!-- Estimated checkbox -->
+                                        <div class="slds-col slds-size_1-of-3"
+                                            style="padding-top: 1.75rem;">
+                                            <lightning-input type="checkbox" name="estimated" label="Estimated"
+                                                checked={patientData.estimated} onchange={handleFieldChange}
+                                                editable={isEditModeDisabled}>
+                                            </lightning-input>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-3">
+                                        </div>
+
+                                        <!-- Sex -->
+                                        <div class="slds-col slds-size_1-of-3">
+                                            <lightning-combobox name="sex" label="Sex" placeholder="Select"
+                                                options={genderOptions} value={patientData.sex} required = true
+                                                onchange={handleFieldChange}>
+                                            </lightning-combobox>
+                                        </div>
+
+                                        <!-- Gender Identity -->
+                                        <div class="slds-col slds-size_1-of-3">
+                                         
+                                                <c-terminology-selector
+                                                    label="Gender Identity"
+                                                    value-set-id="GenderIdentity"
+                                                    name="genderIdentity"
+                                                    value={patientData.genderIdentity}
+                                                    data-field="genderIdentity"
+                                                    placeholder="Select"
+                                                    help-text="Choose your gender identity"
+                                                    onselectionchange={handleGenderIdentityChange}>
+                                                </c-terminology-selector>
+                                         
+                                        </div>
+
+                                        <!-- Pronouns -->
+                                        <div class="slds-col slds-size_1-of-3">
+                                        
+                                                <c-terminology-selector
+                                                    label="Pronouns"
+                                                    value-set-id="Pronoun"
+                                                    value={patientData.pronoun}
+                                                    data-field="pronoun"
+                                                    name = "pronoun"
+                                                    placeholder="Select"
+                                                    help-text="Choose your preferred pronouns"
+                                                    onselectionchange={handlePronounChange}>
+                                                </c-terminology-selector>
+                                        </div>
+                                        <!-- Deceased checkbox -->
+                                        <div class="slds-col slds-size_1-of-3" style="padding-top: 1.75rem;">
+                                            <lightning-input type="checkbox" name="deceased" label="Deceased"
+                                                checked={patientData.deceased} onchange={handleFieldChange}
+                                                data-field="deceased"
+                                                editable={isEditModeDisabled}>
+                                            </lightning-input>
+                                        </div>
+                                   
+                                   
+                                       
+                                        <!-- Deceased Date -->
+                                        <div class="slds-col slds-size_1-of-3">
+                                            <lightning-input type="date" name="deceasedDate" label="Deceased Date"
+                                                value={patientData.deceasedDate} placeholder="Select a date..."
+                                                editable={isEditModeDisabled} onchange={handleFieldChange}
+                                                min={dateOfBirth} max={todayDate}>
+                                            </lightning-input>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-3">
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-3">
+                                        </div>
+                                    </div>
+                                   
+                                    <div class="slds-col slds-size_1-of-3" style="padding-bottom: var(--slds-g-spacing-4);">
+                                    </div>
+                                </div>
+
+                                <!-- Identifiers -->
+                                <div class="slds-m-bottom_large">
+                                    <h2 class="slds-text-heading_small slds-heading-bold slds-m-bottom_medium slds-bg-gray-100 expandable-title slds-section__title slds-theme_shade aria-expanded=true slds-p-around_xx-small radius-border-2">Identifiers</h2>
+                                    
+                                    <div class="slds-p-top_x-large">
+                                        <c-manage-identifiers 
+                                            lwc:ref="identifiersComponent"
+                                            demographics={demographicsData}>
+                                        </c-manage-identifiers>
+                                    </div>
+                                </div>
+
+                                <!-- Contact Details -->
+                                <div class="slds-m-bottom_large">
+                                    <h2 class="slds-text-heading_small slds-heading-bold slds-m-bottom_medium slds-bg-gray-100 expandable-title slds-section__title slds-theme_shade aria-expanded=true slds-p-around_xx-small radius-border-2">Contact Details</h2>
+
+                                    <div class="slds-grid slds-gutters slds-wrap"
+                                        style="padding-top: var(--slds-g-spacing-2);">
+                                        <!-- Email -->
+                                        <div class="slds-col slds-size_1-of-2">
+                                            <lightning-input type="email" name="email" label="Email"
+                                                value={contactData.email} onchange={handleFieldChange}>
+                                            </lightning-input>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-3">
+                                        </div>
+                                        <!-- Work Phone -->
+                                        <div class="slds-col slds-size_1-of-3">
+                                            <lightning-input type="tel" name="workPhone" label="Work Phone Number"
+                                                value={contactData.workPhone} onchange={handleFieldChange}>
+                                            </lightning-input>
+                                        </div>
+
+                                        <!-- Mobile Phone -->
+                                        <div class="slds-col slds-size_1-of-3">
+                                            <lightning-input type="tel" name="mobilePhone" label="Mobile Phone Number"
+                                                value={contactData.mobilePhone} onchange={handleFieldChange}>
+                                            </lightning-input>
+                                        </div>
+
+                                        <!-- Home Phone -->
+                                        <div class="slds-col slds-size_1-of-3">
+                                            <lightning-input type="tel" name="homePhone" label="Home Phone Number"
+                                                value={contactData.homePhone} onchange={handleFieldChange}>
+                                            </lightning-input>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <!-- Cultural Background -->
+                                <div class="slds-m-bottom_large">
+                                    <h2 class="slds-text-heading_small slds-heading-bold slds-m-bottom_medium slds-bg-gray-100 expandable-title slds-section__title slds-theme_shade aria-expanded=true slds-p-around_xx-small radius-border-2">Cultural Background</h2>
+
+                                    <div class="slds-grid slds-gutters slds-wrap"
+                                        style="padding-top: var(--slds-g-spacing-2);">
+                                        <!-- Indigenous Status -->
+                                        <div class="slds-col slds-size_1-of-3">
+                                            <lightning-combobox
+                                                name="indigenousStatus"
+                                                label="Indigenous Status"
+                                                value={culturalData.indigenousStatus}
+                                                options={indigenousStatusOptions}
+                                                placeholder="Select"
+                                                field-level-help="Select indigenous identification"
+                                                onchange={handleFieldChange}>
+                                            </lightning-combobox>
+                                        </div>
+                                        <!-- Preferred Language -->
+                                        <div class="slds-col slds-size_1-of-3">
+                                                <c-terminology-selector
+                                                    label="Preferred Language"
+                                                    name="preferredLanguage"
+                                                    value-set-id="PreferredLanguage"
+                                                    value={culturalData.preferredLanguage}
+                                                    data-field="preferredLanguage"
+                                                    placeholder="Select"
+                                                    help-text="Choose your preferred language"
+                                                    onselectionchange={handlePreferredLanguageChange}>
+                                                </c-terminology-selector>             
+                                        </div>
+                                        <!-- Interpreter Required -->
+                                        <div class="slds-col slds-size_1-of-3" style="padding-top: 1.75rem;">
+                                            <lightning-input type="checkbox" name="interpreterRequired"
+                                                label="Interpreter Required" checked={culturalData.interpreterRequired}
+                                                onchange={handleFieldChange}>
+                                            </lightning-input>
+                                        </div>
+
+                                        <!-- Country of Birth -->
+                                        <div class="slds-col slds-size_1-of-3">
+                                          
+                                                <c-terminology-selector
+                                                    label="Country of Birth"
+                                                    value-set-id="CountryOfBirth"
+                                                    value={culturalData.countryOfBirth}
+                                                    data-field="countryOfBirth"
+                                                    placeholder="Select"
+                                                    name="countryOfBirth"
+                                                    help-text="Select your country of birth"
+                                                    onselectionchange={handleCountryOfBirthChange}>
+                                                </c-terminology-selector>
+                                           
+                                        </div>
+
+                                        <!-- Year of Arrival -->
+                                        <div class="slds-col slds-size_1-of-3">
+                                            <lightning-input type="date" name="yearOfArrival"
+                                                label="Year of Arrival in Australia" value={culturalData.yearOfArrival}
+                                                placeholder="Select a date..."
+                                                max={todayDate} onchange={handleFieldChange}>
+                                            </lightning-input>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-3">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Action Buttons - Full Width Outside Columns -->
+                            <div class="slds-col slds-size_1-of-1 slds-m-top_large slds-text-align_center">
+                                <lightning-button variant="neutral" label="Cancel" onclick={handleCancel}
+                                    class="slds-m-right_small">
+                                </lightning-button>
+                                <lightning-button variant="brand" label="Save" type="submit" disabled={isLoading}>
+                                </lightning-button>
+                            </div>
+                        </form>
+                    </template>
+                </template>
+            </template>
+        </div>
+    </div>
+
+    <!-- Generic Confirmation Modal -->
+    <c-cancel-modal
+        lwc:ref="confirmationModal"
+        modal-header={modalConfig.header}
+        modal-message={modalConfig.message}
+        continue-button-label="Continue Editing"
+        discard-button-label="Discard Changes"
+        save-button-label="Save"
+        show-modal={showCancelModal}
+        onmodalaction={handleModalAction}
+        onmodalclose={handleModalClose}>
+    </c-cancel-modal>
+</template>

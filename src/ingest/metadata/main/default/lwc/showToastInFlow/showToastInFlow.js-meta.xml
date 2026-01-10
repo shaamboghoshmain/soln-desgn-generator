@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Show Toast in Flow</masterLabel>
+    <description>Displays a toast notification within Flow screens and automatically navigates to the next screen after a brief pause. Supports all toast variants (success, error, warning, info) and modes (dismissible, pester, sticky).</description>
+    <targets> 
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="toastTitle" type="String" label="Toast Title" description="The title text displayed in the toast notification" />
+            <property name="toastMessage" type="String" label="Toast Message" description="The main message content to display in the toast" />
+            <property name="toastVariant" type="String" label="Toast Variant" description="The type of toast (success, error, warning, info)" default="info" />
+            <property name="toastMode" type="String" label="Toast Mode" description="How the toast is displayed (dismissible, pester, sticky)" default="dismissible" />
+            <property name="flowNavigationType" type="String" label="Flow Navigation Type" description="The type of flow navigation (NextElement, FinishElement)" default="NextElement" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

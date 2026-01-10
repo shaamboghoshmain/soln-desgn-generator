@@ -1,0 +1,229 @@
+<!-- 
+    reusableListView.html
+    DESCRIPTION:
+    Configurable data table component with SLDS v2 page header, search,
+    sortable columns, row selection, and action menus.
+    
+    FEATURES:
+    - Page header with title, icon, and action buttons
+    - Search input with real-time filtering
+    - HTML table with sortable columns
+    - Row selection (checkboxes)        
+-->
+<template>
+    <div class="reusable-list-view-container">
+        <!-- STANDARD LIST VIEW HEADER -->
+        <div class="slds-page-header slds-p-top_xx-small">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title slds-m-top_small">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <template if:true={hideTitle}>
+                                <span class="slds-icon_container" title={objectLabel}>
+                                    <lightning-icon 
+                                        icon-name={iconName}
+                                        size="medium"
+                                        class="slds-icon_container"
+                                        alternative-text={objectLabel}>                                    
+                                    </lightning-icon>
+                                </span>
+                            </template>
+                        </div>
+                        <div class="slds-media__body">
+                            <template if:true={hideTitle}>
+                                <p class="slds-page-header__name-meta object-label">
+                                    {objectLabel}
+                                </p>
+                                <p class="slds-page-header__title slds-truncate slds-align-middle" title={displayTitle}>
+                                    {displayTitle}
+                                </p>
+                            </template>
+                           
+                            <div class="slds-p-top_xx-small">
+                                <!-- When selection exists, show selected count -->
+                                <template if:true={hasSelection}>
+                                    <ul class="slds-list_horizontal slds-m-top_xx-small">
+                                        <li class="slds-item">
+                                            <span class="slds-page-header__name-meta">{selectedCountText}</span>
+                                        </li>
+                                    </ul>
+                                </template>
+                                <!-- When no selection, show standard meta info -->
+                                <template if:false={hasSelection}>
+                                    <ul class="slds-list_horizontal slds-has-dividers_left slds-m-top_xx-small">
+                                        <li class="slds-item">
+                                            <span class="header-text">{totalRecords} items</span>
+                                        </li>
+                                        <template if:true={headerSortedByText}>
+                                            <li class="slds-item">
+                                                <span class="header-text">{headerSortedByText}</span>
+                                            </li>
+                                        </template>
+                                        <template if:true={headerFilteredByText}>
+                                            <li class="slds-item">
+                                                <span class="header-text">{headerFilteredByText}</span>
+                                            </li>
+                                        </template>
+                                        <li class="slds-item">
+                                            <span class="header-text">{lastRefreshedText}</span>
+                                        </li>
+                                    </ul>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-page-header__col-actions slds-m-bottom_small">
+                    <div class="slds-page-header__controls slds-grid slds-grid_align-end">
+                        <template if:true={hideButtons}>
+                            <div class="slds-page-header__control">
+                                <button 
+                                    class="slds-button slds-button_neutral"
+                                    onclick={handleNew}
+                                    title="New">
+                                    New
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="slds-page-header__controls slds-m-top_x-small slds-grid slds-grid_vertical-align-center">
+                        <template if:true={_enableSearch}>
+                            <div class="slds-page-header__control">
+                                <div class="slds-form-element">
+                                    <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left-right">                                        
+                                        <lightning-icon 
+                                            icon-name="utility:search"
+                                            size="x-small"
+                                            alternative-text="Search"
+                                            class="slds-input__icon slds-input__icon_left"> 
+                                        </lightning-icon>                                                                                
+                                        <input 
+                                            type="search"
+                                            data-id="search-input"
+                                            class="slds-input"
+                                            placeholder="Search this list..."
+                                            value={searchKey}
+                                            onkeyup={handleSearch}
+                                            aria-label="Search this list" />                                        
+                                        <template if:true={searchKey}>                                         
+                                            <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right clear-search-icon" title="Clear search" type="button" onmousedown={preventClearButtonFocus} onclick={clearSearch} aria-label="Clear search">
+                                                <lightning-icon 
+                                                    icon-name="utility:clear"
+                                                    size="x-small"
+                                                    alternative-text="Clear search">
+                                                </lightning-icon>
+                                            </button>
+                                        </template>                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                            <div class="slds-page-header__control slds-m-left_xx-small">
+                                <lightning-button-icon
+                                    icon-name="utility:refresh"
+                                    variant="border-filled"
+                                    size="medium"
+                                    alternative-text="Refresh"
+                                    title="Refresh"
+                                    onclick={handleRefresh}
+                                    disabled={isLoading}>
+                                    class="slds-button slds-button_icon slds-button_icon-medium slds-button_icon-border-filled"
+                                </lightning-button-icon>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MAIN CONTENT -->
+        <div class="list-view-content slds-m-left_small slds-m-right_small">            
+            <!-- LOADING STATE -->
+            <template if:true={isLoading}>
+                <div class="slds-is-relative slds-p-around_large">
+                    <lightning-spinner 
+                        alternative-text="Loading"
+                        size="medium">
+                    </lightning-spinner>
+                </div>
+            </template>            
+            
+            <!-- ERROR STATE -->
+            <template if:true={error}>
+                <div class="slds-card__body slds-card__body_inner">
+                    <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                        <lightning-icon 
+                            icon-name="utility:error"
+                            alternative-text="Error"
+                            size="x-small"
+                            class="slds-m-right_x-small">
+                        </lightning-icon>
+                        <h2 class="slds-text-heading_small">
+                            Unable to load data
+                        </h2>
+                        <p>{error}</p>
+                    </div>
+                </div>
+            </template>
+           
+            <!-- DATA TABLE -->
+            <template if:false={isLoading}>
+                <template if:true={columnsReady}>
+                    <template if:true={hasData}>                   
+                        <lightning-datatable
+                                key-field="Id"
+                                data={displayData}
+                                columns={processedColumns}
+                                selected-rows={selectedRows}
+                                hide-checkbox-column={hideCheckbox}
+                                sorted-by={sortBy}
+                                sorted-direction={sortDirection}
+                                onsort={handleDatatableSort}
+                                onrowaction={handleDatatableRowAction}
+                                onrowselection={handleDatatableRowSelection}
+                                enable-infinite-loading={enableInfiniteLoading}
+                                load-more-offset="10"
+                                onloadmore={handleLoadMore}
+                                aria-label={tableAriaLabel}
+                            column-widths-mode="fixed">
+                        </lightning-datatable>                
+    
+                    </template>
+                    <!-- NO DATA STATE -->
+                    <template if:false={hasData}>
+                        <div class="slds-card__body slds-card__body_inner">
+                            <div class="slds-align_absolute-center slds-p-around_large">
+                                <div class="slds-text-align_center">
+                                    <div class="slds-illustration slds-illustration_small" aria-hidden="true">
+                                        <img src="/img/chatter/OpenRoad.svg" 
+                                             alt="" 
+                                             class="slds-illustration__svg" />
+                                    </div>
+                                    <h3 class="slds-text-heading_small slds-m-bottom_small">
+                                        Nothing to see here
+                                    </h3>
+                                    <p class="slds-text-body_regular slds-text-color_weak slds-m-bottom_medium">
+                                        <template if:true={searchKey}>
+                                            No records match your search criteria "<strong>{searchKey}</strong>". 
+                                            <br/>Try adjusting your search terms or clearing filters.
+                                        </template>
+                                        <template if:false={searchKey}>
+                                            There's is nothing in your list view yet. Try adding a new record.
+                                        </template>
+                                    </p>                                                               
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+                <template if:false={columnsReady}>
+                    <div class="slds-is-relative slds-p-around_medium">
+                        <lightning-spinner 
+                            alternative-text="Preparing list..."
+                            size="small">
+                        </lightning-spinner>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </div>
+</template>

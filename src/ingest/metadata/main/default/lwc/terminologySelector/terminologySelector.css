@@ -1,0 +1,222 @@
+/* Main component container */
+.terminology-selector {
+    position: relative;
+    width: 100%;
+}
+
+/* EXACT COPY FROM ORIGINAL - Custom form element control styling */
+.terminology-form-control {
+    overflow: visible !important;
+}
+
+/* EXACT COPY FROM ORIGINAL - Custom dropdown styling to match input width */
+.terminology-dropdown {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: none !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 !important;
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+    z-index: 7000;
+}
+
+/* EXACT COPY FROM ORIGINAL - Force dropdown alignment with custom classes */
+.terminology-form-control .dropdown-container .terminology-dropdown {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: none !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+    border: 1px solid #dddbda;
+    background: white;
+    z-index: 9999 !important;
+    max-height: 200px !important;
+    overflow-y: auto !important;
+}
+
+/* Style for option text - EXACT COPY FROM ORIGINAL */
+.option-text {
+    font-size: 0.875rem;
+    line-height: 1.25;
+    color: #080707;
+    font-weight: 400;
+}
+
+/* Clear button positioning */
+.terminology-clear-btn {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(50%);
+    z-index: 10;
+    border: none;
+    background: transparent;
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.terminology-clear-btn:hover {
+    background-color: var(--slds-g-color-neutral-base-95);
+    border-radius: 0.25rem;
+}
+
+.terminology-clear-btn:focus {
+    outline: 2px solid var(--slds-g-color-brand-base-60);
+    outline-offset: 1px;
+}
+
+/* Ensure all child elements pass clicks to parent */
+.terminology-listbox-option * {
+    pointer-events: none;
+}
+
+/* Keyboard navigation highlight - using SLDS pattern */
+.terminology-listbox-option[aria-selected="true"] {
+    background-color: var(--slds-g-color-brand-base-90, #f3f2f2);
+    cursor: pointer;
+}
+
+
+/* Modal container styling */
+.terminology-modal-container {
+    width: 90%;
+    max-width: 60rem;
+    min-height: 40rem;
+    background: white;
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.07), 0 3px 2px 0 rgba(0, 0, 0, 0.02);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Modal body layout */
+.terminology-modal-body {
+    display: flex;
+    flex-direction: column;
+    height: 60vh;
+    min-height: 30rem;
+    padding: 0;
+}
+
+/* Fixed header section in modal */
+.terminology-modal-header {
+    flex-shrink: 0;
+    padding: 1rem;
+    border-bottom: 1px solid #dddbda;
+    background: white;
+}
+
+/* Results summary styling */
+.terminology-results-summary {
+    margin-top: 0.5rem;
+    color: var(--slds-g-color-neutral-base-50);
+    min-height: 1.25rem;
+}
+
+/* Scrollable content section */
+.terminology-modal-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1rem;
+    position: relative;
+}
+
+/* Modal loading overlay */
+.terminology-modal-loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Data table in modal */
+.terminology-modal-table {
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .terminology-modal-container {
+        width: 95%;
+        margin: 1rem;
+    }
+
+    .terminology-modal-body {
+        height: 70vh;
+    }
+
+    .terminology-dropdown {
+        max-height: 12rem;
+    }
+}
+
+/* Focus and accessibility improvements */
+.terminology-input:focus-within {
+    box-shadow: 0 0 3px var(--slds-g-color-brand-base-60);
+}
+
+/* Error state styling */
+.terminology-selector .slds-has-error .terminology-input {
+    border-color: var(--slds-g-color-error);
+}
+
+/* Loading state */
+.terminology-selector .slds-is-loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .terminology-dropdown {
+        border-width: 2px;
+        border-color: var(--slds-g-color-neutral-base-10);
+    }
+
+    .terminology-option:hover {
+        background-color: var(--slds-g-color-neutral-base-90);
+    }
+
+    .terminology-option:focus {
+        background-color: var(--slds-g-color-brand-base-10);
+        border: 2px solid var(--slds-g-color-brand-base-60);
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .terminology-clear-btn {
+        transition: none;
+    }
+
+    .terminology-option {
+        transition: none;
+    }
+
+    .terminology-modal {
+        animation: none;
+    }
+}

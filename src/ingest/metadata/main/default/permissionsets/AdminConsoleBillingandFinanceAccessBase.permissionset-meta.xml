@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>AdminConsoleBillingandFinanceAccessBase</name>
+    </customPermissions>
+    <description>Grants access to financial and billing configuration settings (e.g., pricing, invoicing rules).</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Admin Console Billing and Finance Access Base</label>
+</PermissionSet>

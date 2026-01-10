@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CodeSetBundleKey</fullName>
+    <description>A unique key that represents the concept referenced by the bundled code sets. This value is unique, but not case sensitive.  This is auto generated</description>
+    <trackHistory>false</trackHistory>
+</CustomField>

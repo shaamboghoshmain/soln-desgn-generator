@@ -1,0 +1,49 @@
+<template>
+    <!-- Main layout using lightning-layout for horizontal arrangement and wrapping -->
+    <lightning-layout class="admin-console-container slds-h-full">
+
+        <!-- Navigation Area - minimal space when collapsed -->
+        <lightning-layout-item
+            class={navigationClasses}
+            size={navigationSize}
+            small-device-size="12"
+            medium-device-size={navigationSize}
+            large-device-size={navigationSize}>
+            
+            <!-- Toggle Button - Always visible -->
+            <div class={toggleButtonClasses}>
+                <lightning-button-icon
+                    variant="container"
+                    icon-name={toggleNavigationIcon}
+                    alternative-text={toggleNavigationLabel}
+                    title={toggleNavigationLabel}
+                    onclick={handleToggleNavigation}
+                    class="slds-button_icon-large close-button-icon"
+                ></lightning-button-icon>
+               <span class="menu-text">Menu</span>
+            </div>
+
+            <!-- Navigation Content - Hidden when collapsed -->
+            <div class={navigationContentClasses}>
+                <!-- The adminNavigation LWC -->
+                <c-admin-navigation
+                    is-collapsed={isNavigationCollapsed}
+                    onmenuitemselected={handleMenuItemSelected}>
+                </c-admin-navigation>
+            </div>
+        </lightning-layout-item>
+
+        <!-- Main Content Area - expands to fill remaining space -->
+        <lightning-layout-item
+            class='admin-console-content'
+            size={contentAreaSize}
+            small-device-size="12"
+            medium-device-size={contentAreaSize}
+            large-device-size={contentAreaSize}>
+            <div class="slds-h-full content-wrapper slds-scrollable_y">
+                <!-- The adminContentArea LWC will go here -->
+                <c-admin-content-area></c-admin-content-area>
+            </div>
+        </lightning-layout-item>
+    </lightning-layout>
+</template>

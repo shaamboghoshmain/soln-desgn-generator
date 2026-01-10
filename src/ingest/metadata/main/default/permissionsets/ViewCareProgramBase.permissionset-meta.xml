@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>CareProgramSetup</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <description>Grants read only access to Care Programs and related objects. This permission set is used as a base for the View Care Program PS</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>View Care Program Base</label>
+</PermissionSet>

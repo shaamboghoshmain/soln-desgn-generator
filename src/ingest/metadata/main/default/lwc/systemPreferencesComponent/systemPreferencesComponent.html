@@ -1,0 +1,48 @@
+<template>
+    <!-- Container component that switches between view and edit modes -->
+    <article class="slds-card">
+        <!-- Header with Preferences title and Edit button -->
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <span class="slds-text-heading_medium slds-text-align_left" style="line-height: 32px;">Preferences</span>
+                    </h2>
+                </div>
+            </header>
+            <!-- Edit Button - Visible only in view mode -->
+            <template if:false={isEditMode}>
+                <div class="slds-no-flex">
+                    <lightning-button 
+                        label="Edit" 
+                        onclick={handleEdit} 
+                        variant="neutral"
+                        aria-label="Edit Preferences">
+                    </lightning-button>
+                </div>
+            </template>
+        </div>
+
+        <!-- Card Body -->
+        <div class="slds-card__body">
+            <!-- View Mode - Display viewSystemPreferencesComponent -->
+            <!-- Keep in DOM but hide with class to preserve wire data -->
+            <div class={viewModeClass}>
+                <c-view-system-preferences-component 
+                    record-id={recordId}
+                    onedit={handleEdit}>
+                </c-view-system-preferences-component>
+            </div>
+
+            <!-- Edit Mode - Display editSystemPreferencesComponent -->
+            <!-- Keep in DOM but hide with class to avoid recreating components -->
+            <div class={editModeClass}>
+                <c-edit-system-preferences-component 
+                    record-id={recordId}
+                    oncanceledit={handleCancel}
+                    onsavesuccess={handleSaveSuccess}>
+                </c-edit-system-preferences-component>
+            </div>
+        </div>
+    </article>
+</template>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ValidateRoundDurationUnitRequired</fullName>
+    <active>true</active>
+    <description>Validate Round Duration Unit is not blank if Round Duration is specified</description>
+    <errorConditionFormula>AND(
+    NOT($Permission.SkipAllValidationRules),
+    NOT(ISBLANK(RoundDuration__c)),
+    ISPICKVAL(RoundDurationUnit__c, &quot;&quot;)
+)</errorConditionFormula>
+    <errorDisplayField>RoundDurationUnit__c</errorDisplayField>
+    <errorMessage>Please specify a Round Duration Unit</errorMessage>
+</ValidationRule>

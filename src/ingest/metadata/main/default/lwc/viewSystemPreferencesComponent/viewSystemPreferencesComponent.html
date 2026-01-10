@@ -1,0 +1,46 @@
+<template>
+    <!-- System Preferences View Content -->
+    
+    <!-- Loading Indicator -->
+    <template if:true={isLoading}>
+        <div class="slds-p-around_small">
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </div>
+    </template>
+
+    <!-- Error Notification - Displayed when there's an error -->
+    <template if:true={hasError}>
+        <div class="slds-m-bottom_small">
+            <c-scoped-notification
+                template="error"
+                message={errorMessage}
+                icon-size="small">
+            </c-scoped-notification>
+        </div>
+    </template>
+
+    <!-- Preferences Content - Only shown when not loading and no errors -->
+    <template if:false={hasError}>
+        <div role="region" aria-label="System Preferences Details">
+            <!-- Gender Identity Field -->
+            <div class="slds-form-element slds-m-bottom_small">
+                <label class="slds-form-element__label slds-text-body_small slds-text-color_weak">
+                    Gender Identity
+                </label>
+                <div class="slds-form-element__control">
+                    <div class="slds-text-body_regular">{genderIdentityName}</div>
+                </div>
+            </div>
+
+            <!-- Timezone Field -->
+            <div class="slds-form-element slds-m-bottom_small">
+                <label class="slds-form-element__label slds-text-body_small slds-text-color_weak">
+                    Timezone
+                </label>
+                <div class="slds-form-element__control">
+                    <div class="slds-text-body_regular">{timeZoneDisplay}</div>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

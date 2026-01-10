@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>AdminConsoleClinicalWorkflowsAccessBase</name>
+    </customPermissions>
+    <description>Grants access to clinical configuration such as care plans, pathways, and workflow triggers.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Admin Console Clinical Workflows Access Base</label>
+</PermissionSet>

@@ -1,0 +1,29 @@
+/* Object Label Section */
+.object-label-section {
+    margin-bottom: 0.25rem;
+}
+
+.object-label {
+    color: var(--slds-c-card-text-color, var(--slds-s-container-color));
+}
+
+/* Icon and Combobox Container */
+.icon-combobox-container {
+    display: flex;
+    align-items: flex-end;
+}
+ 
+.iconContainer{
+    --slds-c-icon-color-foreground : var(--slds-g-color-on-surface-3, #181818);
+}
+
+/* Icon Section - Independent, fixed width */
+.icon-section {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.checkIcon{
+    --slds-c-icon-color-foreground-default: var(--slds-g-color-accent-2, #0250d9);
+}

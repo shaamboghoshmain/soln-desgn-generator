@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Access to the User Management component in the Business Admin Console</description>
+    <isLicensed>false</isLicensed>
+    <label>Manage Users and Access</label>
+</CustomPermission>

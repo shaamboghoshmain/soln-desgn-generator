@@ -1,0 +1,213 @@
+<template>
+    <!-- Identifier fields without card wrapper (embedded use) -->
+    <div>
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </template>
+        
+        <template if:true={hasConfigurations}>
+            <template for:each={sortedConfigurations} for:item="config">
+                <div key={config.key} class="slds-m-bottom_large">
+                    <!-- Fields in horizontal layout -->
+                    <div class="slds-grid slds-gutters slds-wrap">
+                        <!-- Sub-type dropdown (if applicable) -->
+                        <template if:true={config.hasSubTypes}>
+                            <div class={config.subTypeColumnClass}>
+                                <div class={config.subTypeFormElementClass}>
+                                    <label class="slds-form-element__label" for={config.subTypeDropdownId}>
+                                        {config.subTypeLabel}
+                                    </label>
+                                    <div class="slds-form-element__control">
+                                        <lightning-combobox
+                                            name={config.subTypeDropdownId}
+                                            value={config.selectedSubType}
+                                            placeholder={config.subTypePlaceholder}
+                                            options={config.subTypeOptions}
+                                            data-config-id={config.Id}
+                                            onchange={handleSubTypeChange}
+                                            variant="label-hidden">
+                                        </lightning-combobox>
+                                    </div>
+                                    
+                                    <!-- Sub-type Error Message -->
+                                    <template if:true={config.subTypeHasError}>
+                                        <div class="slds-form-element__help">
+                                            {config.subTypeErrorMessage}
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                        
+                        <template for:each={config.fields} for:item="field">
+                            <div key={field.Id} class={field.columnClass}>
+                                <div class={field.formElementClass}>
+                                    <label class="slds-form-element__label" for={field.Id}>
+                                        {field.Identifier_Config_Field_Name}
+                                        <template if:true={field.MandatoryValidation}>
+                                            <abbr class="slds-required" title="required">*</abbr>
+                                        </template>
+                                    </label>
+                                    
+                                    <div class="slds-form-element__control">
+                                        <!-- Read-Only Fields -->
+                                        <template if:true={field.Read_Only}>
+                                            <div class="readonly-field-wrapper">
+                                                <!-- Icon (controlled by showIcon - will be per-field in future) -->
+                                                <lightning-icon 
+                                                    if:true={showIcon}
+                                                    icon-name="utility:success" 
+                                                    variant="success"
+                                                    size="x-small" 
+                                                    alternative-text={field.value}>
+                                                </lightning-icon>
+                                                <!-- Value display -->
+                                                <lightning-input
+                                                    name={field.Id}
+                                                    type={field.inputType}
+                                                    value={field.value}
+                                                    readonly
+                                                    variant="label-hidden">
+                                                </lightning-input>
+                                            </div>
+                                        </template>
+                                        
+                                        <!-- Editable Fields (Read_Only = false) -->
+                                        <template if:false={field.Read_Only}>
+                                            <!-- Text/Number Input -->
+                                            <template if:false={field.isPicklist}>
+                                                <template if:false={field.isDateType}>
+                                                    <lightning-input
+                                                        name={field.Id}
+                                                        type={field.inputType}
+                                                        value={field.value}
+                                                        placeholder={field.Placeholder}
+                                                        maxlength={field.MaxLength}
+                                                        minlength={field.MinLength}
+                                                        required={field.MandatoryValidation}
+                                                        disabled={field.isDisabled}
+                                                        data-config-id={config.Id}
+                                                        data-field-id={field.Id}
+                                                        data-field-name={field.IdentifierConfigFieldName}
+                                                        data-display-format={field.DisplayFormat}
+                                                        data-maxlength={field.MaxLength}
+                                                        onkeyup={handleFieldInput}
+                                                        onchange={handleFieldChange}
+                                                        onblur={handleFieldBlur}
+                                                        variant="label-hidden">
+                                                    </lightning-input>
+                                                </template>
+                                                
+                                                <!-- Date Input with custom placeholder -->
+                                                <template if:true={field.isDateType}>
+                                                    <lightning-input
+                                                        name={field.Id}
+                                                        type="date"
+                                                        value={field.value}
+                                                        placeholder={field.Placeholder}
+                                                        max-length={field.MaxLengthValidation}
+                                                        required={field.MandatoryValidation}
+                                                        disabled={field.isDisabled}
+                                                        data-config-id={config.Id}
+                                                        data-field-id={field.Id}
+                                                        data-field-name={field.IdentifierConfigFieldName}
+                                                        onchange={handleFieldChange}
+                                                        onblur={handleFieldBlur}
+                                                        variant="label-hidden">
+                                                    </lightning-input>
+                                                </template>
+                                            </template>
+                                            
+                                            <!-- Picklist Input -->
+                                            <template if:true={field.isPicklist}>
+                                                <lightning-combobox
+                                                    name={field.Id}
+                                                    value={field.value}
+                                                    placeholder="Select"
+                                                    options={field.picklistOptions}
+                                                    required={field.MandatoryValidation}
+                                                    disabled={field.isDisabled}
+                                                    data-config-id={config.Id}
+                                                    data-field-id={field.Id}
+                                                    data-field-name={field.IdentifierConfigFieldName}
+                                                    onchange={handleFieldChange}
+                                                    onblur={handleFieldBlur}
+                                                    variant="label-hidden">
+                                                </lightning-combobox>
+                                            </template>
+                                        </template>
+                                    </div>
+                                    
+                                    <!-- Field Error Message -->
+                                    <template if:true={field.hasError}>
+                                        <div class="slds-form-element__help" id={field.errorId}>
+                                            {field.errorMessage}
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                        
+                        <!-- Action Buttons (inline with fields) -->
+                        <template if:true={config.showActionButtons}>
+                            <div class={config.buttonColumnClass}>
+                                <div class="slds-form-element button-form-element">
+                                    <div class="slds-form-element__control field-align-vertical">
+                                        <div class="slds-button-group" role="group">
+                                            <!-- Verify Button -->
+                                            <template if:true={config.ValidateOnRegistration}>
+                                                <lightning-button
+                                                    variant="neutral"
+                                                    label="Verify"
+                                                    data-config-id={config.Id}
+                                                    onclick={handleVerify}>
+                                                </lightning-button>
+                                            </template>
+                                            
+                                            <!-- Retrieve Button -->
+                                            <template if:true={config.RetrieveOnRegistration}>
+                                                <lightning-button
+                                                    variant="neutral"
+                                                    label="Retrieve"
+                                                    data-config-id={config.Id}
+                                                    onclick={handleRetrieve}>
+                                                </lightning-button>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <!-- Verification Results/Notifications -->
+                    <template if:true={config.hasVerificationResults}>
+                        <div class="slds-m-top_small">
+                            <template for:each={config.verificationNotifications} for:item="notification">
+                                <div key={notification.message} class="slds-m-bottom_x-small">
+                                    <c-reusable-scoped-notification
+                                        template={notification.template}
+                                        message={notification.message}
+                                        icon-size={notification.iconSize}
+                                        action-label={notification.actionLabel}
+                                        action-type={notification.actionType}
+                                        action-data={notification.actionData}
+                                        action-in-new-line={notification.actionInNewLine}
+                                        modal-message={notification.modalMessage}
+                                        onnotificationaction={handleNotificationAction}>
+                                    </c-reusable-scoped-notification>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </template>
+        
+        <template if:false={hasConfigurations}>
+            <div class="slds-text-align_center slds-p-around_medium">
+                <p class="slds-text-body_regular">No identifier configurations found for registration.</p>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>GenderIdentity__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The contact&apos;s internal experience of their gender, which may or may not correspond to their designated sex at birth</description>
+    <label>Gender Identity</label>
+    <referenceTo>CodeSetBundle</referenceTo>
+    <relationshipLabel>Contacts (Gender Identity)</relationshipLabel>
+    <relationshipName>GenderIdentity</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

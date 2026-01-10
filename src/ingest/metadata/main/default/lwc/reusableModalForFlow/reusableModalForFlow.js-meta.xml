@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Reusable Modal for Flow</masterLabel>
+    <description>A reusable modal component for displaying a flow in a modal</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="modalHeaderLabel" type="String" label="Modal Header Label" description="The label for the modal header" required="true" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

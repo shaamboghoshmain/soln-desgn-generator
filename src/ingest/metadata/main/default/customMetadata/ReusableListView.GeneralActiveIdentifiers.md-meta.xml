@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Active Identifiers</label>
+    <protected>false</protected>
+    <values>
+        <field>AppName__c</field>
+        <value xsi:type="xsd:string">Admin Console</value>
+    </values>
+    <values>
+        <field>Default__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>EnableRowSelection__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>EnableSearch__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>FieldstoDisplay__c</field>
+        <value xsi:type="xsd:string">Name,IdValue,th_dev__Type__c,ParentRecord.Name,CreatedDate,Status__c</value>
+    </values>
+    <values>
+        <field>FilterCriteria__c</field>
+        <value xsi:type="xsd:string">Status__c=&apos;Active&apos; AND RecordType.DeveloperName=&apos;General&apos;</value>
+    </values>
+    <values>
+        <field>IconName__c</field>
+        <value xsi:type="xsd:string">standard:identifier</value>
+    </values>
+    <values>
+        <field>IsActive__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>ObjectApiName__c</field>
+        <value xsi:type="xsd:string">Identifier</value>
+    </values>
+    <values>
+        <field>OrderCriteria__c</field>
+        <value xsi:type="xsd:string">ParentRecord.Name ASC</value>
+    </values>
+    <values>
+        <field>RecordTypeName__c</field>
+        <value xsi:type="xsd:string">General</value>
+    </values>
+    <values>
+        <field>RecordsPerPage__c</field>
+        <value xsi:type="xsd:double">10.0</value>
+    </values>
+    <values>
+        <field>RowActions__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>SortOrder__c</field>
+        <value xsi:type="xsd:double">1.0</value>
+    </values>
+    <values>
+        <field>Title__c</field>
+        <value xsi:type="xsd:string">Active Identifiers</value>
+    </values>
+</CustomMetadata>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TargetField__c</fullName>
+    <description>Field to store API name for the target object for saving the data.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Assumption: Field from Identifier object.</inlineHelpText>
+    <label>Target Field</label>
+    <length>80</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

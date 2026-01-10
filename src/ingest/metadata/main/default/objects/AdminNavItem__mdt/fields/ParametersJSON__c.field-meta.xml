@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ParametersJSON__c</fullName>
+    <description>Parameters to pass to the custom LWC defined in Component API Name.  e.g. {“listviewNameFilter”: “orgIdentifiers”} to pass a listviewName to be used for lightning/uiListsApi</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Parameters JSON</label>
+    <length>131072</length>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

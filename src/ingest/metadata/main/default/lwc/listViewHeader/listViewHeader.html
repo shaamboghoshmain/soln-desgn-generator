@@ -1,0 +1,35 @@
+<template>
+    <header class="slds-m-bottom_medium cmp-header" role="banner">
+        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center cmp-header-container">
+            <!-- Left side: Icon and Titles -->
+            <div class="slds-grid slds-grid_vertical-align-center cmp-header-title-container">
+                <lightning-icon 
+                    icon-name={iconName} 
+                    size={iconSize} 
+                    class="slds-m-right_small cmp-header-icon" 
+                    aria-hidden="true">
+                </lightning-icon>
+
+                <h1 class="slds-grid slds-grid_vertical slds-page-header__name-title cmp-header-title">
+                    <span class="slds-text-title slds-text-color_weak">{weakTitle}</span>
+                    <span class="slds-page-header__title">{title}</span>
+                </h1>
+            </div>  
+            
+            <!-- Right side: Slot for buttons and other content -->
+            <div class="slds-grid slds-grid_vertical-align-center cmp-header-actions">
+                <slot name="actions"></slot>
+            </div>
+        </div>
+        
+        <!-- Record count below the header -->
+        <template lwc:if={displayRecordCount}>
+            <div class="cmp-header-record-count">
+                <span class="slds-text-body_small slds-text-color_weak" 
+                        aria-live="polite" aria-label="Total number of records">
+                    {recordCountText}
+                </span>
+            </div>
+        </template>
+    </header>
+</template>

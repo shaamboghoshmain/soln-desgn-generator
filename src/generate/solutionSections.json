@@ -1,0 +1,221 @@
+{
+  "documentTitle": "Salesforce Health Cloud – Solution Design",
+  "globalInstructions": {
+    "persona": "You are a Salesforce Enterprise Architect and Salesforce Health Cloud Architect.",
+    "terminology": "Use Salesforce and Salesforce Health Cloud standard terminology consistently.",
+    "coherenceRule": "Ensure outputs across all sections form one coherent, internally consistent solution design.",
+    "publicDocsInstruction": "Where required, rely on publicly available Salesforce and Salesforce Health Cloud documentation and architectural best practices."
+  },
+  "sections": [
+    {
+      "id": "contents",
+      "title": "Contents",
+      "order": 1,
+      "format": "text",
+      "ragScopes": [],
+      "llmInstructions": {
+        "command": "Generate a table of contents aligned exactly to the sections and order of this document."
+      }
+    },
+    {
+      "id": "overview",
+      "title": "Overview",
+      "order": 2,
+      "format": "prose",
+      "ragScopes": ["requirements", "old-solution"],
+      "constraints": {
+        "maxLength": "2-3 paragraphs",
+        "style": "formal",
+        "complianceEmphasis": true
+      },
+      "llmInstructions": {
+        "command": "Summarise the purpose, scope, and objectives of the solution in Salesforce Health Cloud context."
+      }
+    },
+    {
+      "id": "customisation-summary",
+      "title": "Customisation Summary",
+      "order": 3,
+      "format": "bullets",
+      "ragScopes": ["requirements", "security-architecture", "health-cloud-docs", "best-practices-framework"],
+      "constraints": {
+        "maxLength": "1 page",
+        "style": "concise"
+      },
+      "llmInstructions": {
+        "command": "List all customisations with clear YES/NO decisions, rationale, and alternatives."
+      }
+    },
+    {
+      "id": "applicable-personas",
+      "title": "Applicable Personas",
+      "order": 4,
+      "format": "table",
+      "ragScopes": ["requirements", "metadata", "best-practices-framework", "security-architecture"],
+      "llmInstructions": {
+        "command": "List personas, responsibilities, access expectations, and call out any newly introduced personas."
+      }
+    },
+    {
+      "id": "applicable-market-segments",
+      "title": "Applicable Market Segments",
+      "order": 5,
+      "format": "table",
+      "ragScopes": ["requirements", "ncsr-docs"],
+      "llmInstructions": {
+        "command": "Describe applicable market segments, scenarios, and relevance."
+      }
+    },
+    {
+      "id": "reference-user-stories",
+      "title": "Reference User Stories",
+      "order": 6,
+      "format": "table",
+      "ragScopes": ["requirements"],
+      "llmInstructions": {
+        "command": "Summarise user stories with ID, title, and short description."
+      }
+    },
+    {
+      "id": "reference-documentation",
+      "title": "Reference Documentation",
+      "order": 7,
+      "format": "bullets",
+      "ragScopes": ["health-cloud-docs", "security-architecture", "best-practices-framework", "old-solution"],
+      "llmInstructions": {
+        "command": "List all referenced documents with short descriptions."
+      }
+    },
+    {
+      "id": "not-covered",
+      "title": "Not Covered by this Epic",
+      "order": 8,
+      "format": "bullets",
+      "ragScopes": ["requirements", "old-solution"],
+      "llmInstructions": {
+        "command": "Explicitly list items not covered and future considerations."
+      }
+    },
+    {
+      "id": "assumptions",
+      "title": "Assumptions",
+      "order": 9,
+      "format": "table",
+      "ragScopes": ["health-cloud-docs", "security-architecture", "old-solution"],
+      "llmInstructions": {
+        "command": "Document assumptions, validation owners, and review timelines."
+      }
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies / Pre-requisites",
+      "order": 10,
+      "format": "table",
+      "ragScopes": ["security-architecture", "old-solution"],
+      "llmInstructions": {
+        "command": "List dependencies, prerequisites, and external constraints."
+      }
+    },
+    {
+      "id": "impact",
+      "title": "Impact",
+      "order": 11,
+      "format": "bullets",
+      "ragScopes": ["metadata", "old-solution"],
+      "llmInstructions": {
+        "command": "Describe current vs future state and impacted objects, automations, and users."
+      }
+    },
+    {
+      "id": "solution-overview",
+      "title": "Solution Overview",
+      "order": 12,
+      "format": "prose",
+      "ragScopes": ["requirements", "security-architecture", "best-practices-framework", "old-solution", "metadata"],
+      "llmInstructions": {
+        "command": "Provide an end-to-end narrative of the solution design and flows."
+      }
+    },
+    {
+      "id": "high-level-architecture",
+      "title": "High-Level Architecture",
+      "order": 13,
+      "format": "diagram",
+      "diagramType": "mermaid",
+      "ragScopes": ["requirements", "security-architecture", "best-practices-framework", "old-solution", "metadata"],
+      "llmInstructions": {
+        "command": "Draw a high-level architecture diagram showing major components and interactions."
+      }
+    },
+    {
+      "id": "solution-components",
+      "title": "Solution Components",
+      "order": 14,
+      "format": "table",
+      "ragScopes": ["health-cloud-docs", "metadata", "security-architecture", "best-practices-framework", "requirements", "old-solution"],
+      "llmInstructions": {
+        "command": "List all solution components with type, purpose, execution context, and security context."
+      }
+    },
+    {
+      "id": "functional-overview",
+      "title": "Functional Overview",
+      "order": 15,
+      "format": "prose",
+      "ragScopes": ["health-cloud-docs", "metadata", "security-architecture", "best-practices-framework", "requirements", "old-solution"],
+      "llmInstructions": {
+        "command": "Describe functional flows, triggers, user interactions, and system behaviour."
+      }
+    },
+    {
+      "id": "data-model",
+      "title": "Data Model",
+      "order": 16,
+      "format": "table",
+      "ragScopes": ["health-cloud-docs", "metadata", "security-architecture", "best-practices-framework", "requirements", "old-solution"],
+      "llmInstructions": {
+        "command": "Describe the data model and explicitly call out required changes."
+      }
+    },
+    {
+      "id": "object-field-changes",
+      "title": "Object & Field Changes",
+      "order": 17,
+      "format": "table",
+      "ragScopes": ["health-cloud-docs", "metadata", "security-architecture", "best-practices-framework", "requirements", "old-solution"],
+      "llmInstructions": {
+        "command": "List all object and field-level changes with purpose and visibility."
+      }
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "order": 18,
+      "format": "structured",
+      "ragScopes": ["security-architecture", "best-practices-framework", "requirements", "health-cloud-docs", "metadata"],
+      "llmInstructions": {
+        "command": "Document OWDs, sharing strategy, personas, permission sets, ownership model, and security decisions."
+      }
+    },
+    {
+      "id": "definition-of-done",
+      "title": "Definition of Done",
+      "order": 19,
+      "format": "checklist",
+      "ragScopes": ["requirements", "old-solution"],
+      "llmInstructions": {
+        "command": "Validate solution completeness against security, data, personas, and architecture criteria."
+      }
+    },
+    {
+      "id": "decisions-register",
+      "title": "Decisions Register for Epic",
+      "order": 20,
+      "format": "table",
+      "ragScopes": ["requirements", "old-solution"],
+      "llmInstructions": {
+        "command": "Document key architectural decisions, rationale, and alternatives considered."
+      }
+    }
+  ]
+}

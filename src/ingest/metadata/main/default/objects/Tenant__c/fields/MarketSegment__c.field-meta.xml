@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MarketSegment__c</fullName>
+    <description>The related market segments applicable for this tenant.</description>
+    <label>Market Segment</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>MarketSegment</valueSetName>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

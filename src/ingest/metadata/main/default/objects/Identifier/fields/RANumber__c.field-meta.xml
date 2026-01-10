@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RANumber__c</fullName>
+    <description>Stores the PRODA Registration Authority number returned in every activation / auth response, and used later as the iss claim in JWTs</description>
+    <externalId>false</externalId>
+    <label>RA Number</label>
+    <length>15</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

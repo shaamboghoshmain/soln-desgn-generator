@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ReadOnly__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>To identify fields that need to be displayed as read-only</description>
+    <label>Read Only</label>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

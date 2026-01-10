@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>AdminConsoleOrganisationSetupAccessViewOnlyMode</name>
+    </customPermissions>
+    <description>As part of HZBF-79, Practice/Business user can only able to view fields</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Admin Console Organisation Setup Access View Only</label>
+</PermissionSet>

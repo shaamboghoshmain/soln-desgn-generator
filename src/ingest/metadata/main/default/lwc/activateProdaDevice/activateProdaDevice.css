@@ -1,0 +1,23 @@
+/* Component Styles */
+
+/* Custom modal footer styling for button alignment */
+.custom-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+/* Custom modal container styling */
+.custom-modal-container {
+    width: 100%;
+    max-width: 40rem;
+}
+
+/* Ensure spinner shows above modal backdrop */
+loadingSpinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999 !important;
+}

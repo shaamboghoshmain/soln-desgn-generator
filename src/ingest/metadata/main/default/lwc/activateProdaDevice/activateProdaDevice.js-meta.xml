@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <description>LWC component for PRODA device activation with modal interface</description>
+    <isExposed>true</isExposed>
+    <masterLabel>Activate PRODA Device</masterLabel>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__Tab</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage">
+            <property name="parentRecordId" type="String" default="" description="Parent record ID for the device activation" />
+            <property name="modalTitle" type="String" default="New Device" description="Title displayed in the modal header" />
+            <property name="buttonLabel" type="String" default="Add New Device" description="Label for the main action button" />
+            <property name="buttonVariant" type="String" default="brand" description="Variant for the main action button (brand, neutral, success, etc.)" />
+            <property name="modalSubmitButtonLabel" type="String" default="Add" description="Label for the modal submit button" />
+            <property name="modalSubmitButtonTitle" type="String" default="Add Device" description="Title/tooltip for the modal submit button" />
+            <property name="showButton" type="Boolean" default="false" description="Whether to show the main action button and card" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

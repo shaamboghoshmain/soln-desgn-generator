@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Base custom permission for Admin Console to see Nav bar items.</description>
+    <isLicensed>false</isLicensed>
+    <label>Base</label>
+</CustomPermission>

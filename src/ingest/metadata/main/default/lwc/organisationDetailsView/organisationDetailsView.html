@@ -1,0 +1,139 @@
+<!-- organisationDetailsView.html -->
+<template>
+    <!-- <div>
+        <p>record Id 2: {recordId}</p>
+    </div> -->
+    <!-- Main Container using SLDS v2 -->
+        <div class="slds-container_fluid">
+        <!-- Page Header using SLDS v2 -->
+        <div class="slds-page-header slds-page-header_record-home">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title"> 
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="standard:account" alternative-text="Organisation" title="Organisation"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <h1> 
+                                        <span class="slds-page-header__title slds-truncate">Organisation Details</span>
+                                    </h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-page-header__col-actions">
+                    <div class="slds-page-header__controls">
+                        <div class="slds-page-header__control">
+                            <!-- <button class="slds-button slds-button_neutral" onclick={handleEdit}>Edit</button> -->
+                             <template if:false={isError}>
+                                <template if:false={isEditMode}>
+                                    <lightning-button variant="neutral" label="Edit" data-id="EditButton" onclick={handleEdit}></lightning-button>
+                                </template>
+                             </template>
+                             
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <template if:true={isLoading}>
+            <div class="slds-is-relative slds-m-top_large">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template if:true={isError}>
+            <!-- <div class="slds-illustration slds-illustration_small no-records-container" aria-hidden="true">
+                    <svg class="slds-illustration__svg" viewBox="0 0 454 173" xmlns="http://www.w3.org/2000/svg">
+                        <use xlink:href="/assets/icons/illustrations/empty-state.svg#empty-state"></use>
+                    </svg>
+                    <div class="slds-text-align_center">
+                        <h2 class="slds-text-heading_medium">{isError}</h2>
+                        <p class="slds-text-body_regular slds-m-top_x-small">
+                            There's nothing in your list yet. Try adding a new record.
+                        </p>
+                    </div>
+                </div> -->
+            <div class="slds-scoped-notification slds-media slds-media_center slds-theme_error slds-m-top_medium" role="alert">
+                <div class="slds-media__figure">
+                    <lightning-icon icon-name="utility:error" alternative-text="Error" size="small" variant="inverse"></lightning-icon>
+                </div>
+                <div class="slds-media__body error-message">
+                    <p>{isError}</p>
+                </div>
+            </div>
+        </template>
+
+        <!-- Main Content Area -->
+        <template if:false={isLoading}>
+            <template if:false={isError}>
+                <!-- General Information Card using SLDS v2 -->
+                <article class="slds-card slds-m-top_medium">
+                    <div class="slds-card__header slds-grid">
+                        <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                            <div class="slds-media__figure">
+                                <lightning-icon icon-name="standard:account" alternative-text="General Information" size="small"></lightning-icon>
+                            </div>
+                            <div class="slds-media__body">
+                                <h2 class="slds-card__header-title">
+                                    <span>General Information</span>
+                                </h2>
+                            </div>
+                        </header>
+                    </div>
+                    <div class="slds-card__body slds-card__body_inner">
+                        <c-organisation-general-info 
+                        account-data={accountData} onaccountupdated={handleAccountUpdated} onhandlebuttonvisibility={handleEditVisibility}  sections-expanded={sectionsExpanded} has-view-only-permission={hasViewOnlyPermission}> 
+                        </c-organisation-general-info>
+                    </div>
+                </article>
+  
+                <!-- Related Lists Container -->
+                <div class="slds-grid slds-gutters slds-m-top_medium slds-var-p-left_medium slds-var-p-right_medium">
+                    <div class="slds-col slds-size_1-of-1">
+                        <!-- Identifiers Related List -->
+                        <c-identifier-related-list
+                            parent-record-id={accountData.thOrganisationId}
+                            object-api-name={identifiersConfig.objectApiName}
+                            relationship-field={identifiersConfig.relationshipField}
+                            record-type-filter ={identifiersConfig.recordTypeFilter}
+                            child-object-api-name={identifiersConfig.objectApiName}
+                            fields-to-display={identifiersConfig.fields}
+                            record-type-id={identifiersConfig.recordTypeId}
+                            enable-new-record = "true"
+                            icon-name="standard:identifier"
+                            title="Identifiers">
+                        </c-identifier-related-list>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-gutters slds-m-top_medium">
+                    <div class="slds-col slds-size_1-of-1">
+                       
+                         <c-reusable-related-list
+                            record-id={accountData.thOrganisationId}
+                            object-api-name={deviceConfig.objectApiName}
+                            relationship-field={deviceConfig.relationshipField}
+                            record-type-filter ={deviceConfig.recordTypeFilter}
+                            child-object-api-name={deviceConfig.objectApiName}
+                            fields-to-display={deviceConfig.fields}
+                            record-type-id={deviceConfig.recordTypeId}
+                            enable-new-record = "true"
+                            icon-name="standard:identifier"
+                            title="Devices">
+                        </c-reusable-related-list>
+                    </div>
+                </div>
+
+                
+            </template>
+        </template>
+    </div>
+    
+</template>

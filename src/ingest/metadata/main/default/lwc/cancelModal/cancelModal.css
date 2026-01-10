@@ -1,0 +1,66 @@
+/* Custom styling for the cancel modal to match Salesforce standards */
+
+/* Ensure modal header has proper styling */
+.slds-modal__header h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+/* Modal body text styling */
+.slds-modal__content p {
+    color: #3e3e3c;
+    font-size: 0.875rem;
+    line-height: 1.25;
+}
+
+/* Custom modal footer button spacing */
+.custom-modal-footer-grid {
+    justify-content: flex-end;
+}
+
+/* Custom button spacing with gutters */
+.custom-modal-gutters {
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+}
+
+.custom-modal-col {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+/* Custom modal container sizing */
+.custom-modal-container {
+    width: 32rem;
+    max-width: 32rem;
+}
+
+/* Custom modal backdrop */
+.custom-modal-backdrop {
+    background-color: rgba(8, 7, 7, 0.6);
+}
+
+/* Legacy SLDS overrides - consider migrating to custom classes above */
+.slds-modal__footer .slds-grid {
+    justify-content: flex-end;
+}
+
+.slds-modal__footer .slds-gutters {
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+}
+
+.slds-modal__footer .slds-gutters > .slds-col {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.slds-modal__container {
+    width: 32rem;
+    max-width: 32rem;
+}
+
+.slds-backdrop {
+    background-color: rgba(8, 7, 7, 0.6);
+}

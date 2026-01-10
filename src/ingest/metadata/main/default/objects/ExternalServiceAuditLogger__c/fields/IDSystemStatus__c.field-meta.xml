@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IDSystemStatus__c</fullName>
+    <description>Describes the status of the record in the HI Service system (e.g., &quot;Verified&quot;, &quot;Unverified&quot;). For IHI: ihiRecordStatus, For HPI-I: hpiiRecordStatus, For HPI-O: hpioRecordStatus</description>
+    <externalId>false</externalId>
+    <label>ID System Status</label>
+    <length>50</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

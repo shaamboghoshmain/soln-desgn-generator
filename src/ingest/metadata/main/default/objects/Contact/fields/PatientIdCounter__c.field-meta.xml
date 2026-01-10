@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PatientIdCounter__c</fullName>
+    <description>Internal patient Id counter used to generate the Patient ID. Stores the auto-number value from PatientIdCounter__c object.</description>
+    <externalId>false</externalId>
+    <label>Patient ID Counter</label>
+    <length>20</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

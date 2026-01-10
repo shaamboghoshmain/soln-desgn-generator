@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PatientIDNumber__c</fullName>
+    <description>Patient&apos;s Reference number (e.g., IHI, HPI-I, HPI-O). For IHI verification, mapped from request if 16-digit IHI provided, or from response if search by demographics.</description>
+    <externalId>false</externalId>
+    <label>Patient ID Number</label>
+    <length>16</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

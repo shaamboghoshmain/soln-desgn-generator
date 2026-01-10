@@ -1,0 +1,148 @@
+<template>
+  <lightning-card title="">
+    <lightning-layout-item class="slds-p-around_medium">
+      <c-reusable-scoped-notification template="error" message={errorMessage} if:true={errorMessage}></c-reusable-scoped-notification>
+
+      <lightning-layout-item class="slds-form-element__control">
+        <lightning-layout horizontal-align="start" class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right">
+          <lightning-layout-item size="6" class="slds-form-element">
+            <lightning-input
+              type="text"
+              name="ahpra"
+              data-id="ahpra-input"
+              label={label.LABEL_AHPRA}
+              placeholder={label.LABEL_ENTER_AHPRA}
+              onchange={handleAHPRAChange}
+              field-level-help={label.HELPTEXT_AHPRA}
+              lwc:ref="ahpraInput"
+            ></lightning-input>
+          </lightning-layout-item>
+        </lightning-layout>
+      </lightning-layout-item>
+      
+      <label class="slds-form-element__label slds-form-element slds-var-m-top_small">{label.LABEL_HPII_VALIDATION}</label>
+      
+      <template if:true={hasMidSectionMessage}>
+        <c-reusable-scoped-notification template="error" message={errorMessageMidSection}></c-reusable-scoped-notification>
+      </template>
+      
+      <lightning-layout multiple-rows="true" horizontal-align="start">
+        <template for:each={validationOptions} for:item="option">
+            <lightning-layout-item key={option.value} class="slds-form-element slds-p-top_none">
+                <lightning-input
+                    type="radio"
+                    label={option.label}
+                    value={option.value}
+                    checked={option.checked}
+                    onchange={handleValidationOptionChange}
+                    name="hpiiValidationGroup"
+                    data-value={option.value}
+                ></lightning-input>
+            </lightning-layout-item>
+        </template>
+      </lightning-layout>
+
+      <lightning-layout-item class="slds-form-element__control">
+        <lightning-layout horizontal-align="start" class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right">
+          <lightning-layout-item class="slds-form-element slds-var-m-top_small">
+            <lightning-button
+              label={label.LABEL_RETRIEVE_HPII}
+              onclick={handleValidate}
+              if:true={showAHPRASection}
+            ></lightning-button>
+          </lightning-layout-item>
+        </lightning-layout>
+      </lightning-layout-item>
+      
+      <lightning-layout-item class="slds-form-element slds-var-m-top_small" if:true={showHPIISection}>
+        <lightning-layout-item class="slds-col slds-size_1-of-12 slds-text-align_left"></lightning-layout-item>
+        <lightning-layout-item class="slds-form-element__control">
+          <lightning-layout horizontal-align="start" class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right">
+            <lightning-layout-item size="6" class="slds-form-element">
+              <lightning-input
+                type="text"
+                name="hpii"
+                data-id="hpii-input"
+                label={label.LABEL_HPII}
+                placeholder={label.LABEL_ENTER_HPII}
+                value={hpiiNumber}
+                onchange={handleHPIIChange}
+                field-level-help={label.HELPTEXT_HPII}
+                lwc:ref="hpiiInput"
+              ></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item size="4" flexibility="no-grow" class="slds-p-left_small slds-align-bottom">
+              <lightning-button
+                class="slds-m-left_small"
+                label={label.LABEL_VALIDATE}
+                onclick={handleValidate}
+              ></lightning-button>
+            </lightning-layout-item>
+          </lightning-layout>
+        </lightning-layout-item>
+      </lightning-layout-item>
+
+      <lightning-layout-item class="slds-m-top_small">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text={label.LOADING} size="medium"></lightning-spinner>
+        </template>
+        <lightning-layout multiple-rows="true" class="slds-m-top_medium">
+
+          <lightning-layout-item size="6" medium-device-size="6" if:true={hpiiNumber}>
+            <lightning-layout-item class="slds-form-element__label">{label.LABEL_HPII}</lightning-layout-item><br/>
+              <lightning-layout-item class="slds-var-p-top_xx-small">
+                <span>
+                  <lightning-formatted-text 
+                  value={hpiiNumber}
+                  class="slds-var-p-top_xx-small"
+                  ></lightning-formatted-text>
+                </span>
+              </lightning-layout-item>
+          </lightning-layout-item>
+
+          <lightning-layout-item size="6" medium-device-size="6" if:true={hpiiStatus}>
+            <lightning-layout-item class="slds-form-element__label">{label.LABEL_STATUS}</lightning-layout-item><br/>
+            <lightning-layout-item class="slds-var-p-top_xx-small">
+                <lightning-icon 
+                    icon-name={statusIconName} 
+                    variant={statusIconVariant} 
+                    size="xx-small" 
+                    class={computedIconClasses}
+                ></lightning-icon>
+                    <span>{hpiiStatus}</span>
+              </lightning-layout-item>
+          </lightning-layout-item>
+        </lightning-layout>
+        
+        <lightning-layout-item class="slds-form-element slds-var-m-top_small slds-p-around_medium" if:true={hasResponseMessage}>
+          <c-reusable-scoped-notification
+            template={hpiiResponseStatus}
+            message={hpiiResponseMessage}
+          ></c-reusable-scoped-notification>
+        </lightning-layout-item>
+        <lightning-layout-item class="slds-form-element slds-var-m-top_small slds-p-around_medium" if:true={hasServiceMessages}>
+          <template for:each={serviceMessages} for:item="msg">
+            <c-reusable-scoped-notification
+                key={msg.message}
+                template={msg.status}
+                message={msg.message}
+            ></c-reusable-scoped-notification>
+          </template>
+        </lightning-layout-item>
+      </lightning-layout-item>
+      </lightning-layout-item>
+    </lightning-card>
+    
+    <footer class="slds-grid slds-grid_align-end slds-var-p-horizontal_medium">
+      <lightning-button
+        label={label.LABEL_CANCEL}
+        onclick={handleCancel}
+        class="slds-var-m-right_small"
+      ></lightning-button>
+      <lightning-button
+        variant="brand"
+        label={label.LABEL_SAVE}
+        onclick={handleSave}
+      ></lightning-button>
+    </footer>
+</template>

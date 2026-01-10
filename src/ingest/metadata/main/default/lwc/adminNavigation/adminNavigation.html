@@ -1,0 +1,61 @@
+<template>
+    <nebula-logger></nebula-logger>
+    <div class={navigationContainerClasses}>
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <div class="loading-container">
+                <lightning-spinner alternative-text="Loading navigation..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Navigation Tree -->
+        <template if:false={isLoading}>
+            <template if:false={isCollapsed}>
+                <div class="navigation-container">
+                    <!-- Search Bar -->
+                    <template if:true={hasOriginalItems}>
+                    <div class="search-container">
+                        <lightning-input 
+                            type="search" 
+                            placeholder={searchPlaceholder}
+                            variant="label-hidden"
+                            class={searchInputClasses}
+                            value={searchTerm}
+                            onchange={handleSearchInput}>
+                        </lightning-input>
+                    </div>
+                    </template>
+
+                    <!-- Empty State - No items from Apex -->
+                    <template if:false={hasOriginalItems}>
+                        <div class="empty-state">
+                            <span>No navigation items available</span>
+                        </div>
+                    </template>
+
+                    <!-- Search Result Empty - Only show when there are original items but no search results -->
+                    <template if:true={hasOriginalItems}>
+                        <template if:false={hasItems}>
+                            <div class="empty-state">
+                                <span>No matching items found</span>
+                            </div>
+                        </template>
+                    </template>
+
+                    <!-- Tree Navigation -->
+                    <template if:true={hasItems}>
+                        <div class="tree-container slds-scrollable_y">
+                        <lightning-tree
+                            items={filteredTreeItems}
+                            selected-item={selectedItemName}
+                            onselect={handleSelect}
+                            ontoggle={handleToggle}
+                            class="navigation-tree">
+                        </lightning-tree>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

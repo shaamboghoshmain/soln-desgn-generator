@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SourceSystem__c</fullName>
+    <description>The source system for the details - primarily needed for Population health where data needs to identified when retrieved from Service Australia</description>
+    <externalId>false</externalId>
+    <label>Source System</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

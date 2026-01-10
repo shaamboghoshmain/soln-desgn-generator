@@ -1,0 +1,320 @@
+<!-- 
+    reusableRelatedList.html    
+    DESCRIPTION:
+    -Enhanced metadata configuration for the  Reusable Related List component.
+    -This configuration enables comprehensive App Builder integration with proper
+    related list data table functionality.   
+-->
+<template>
+    <div class="reusable-listview-outer">
+        <div class="slds-page-header" role="banner">
+            <div class="slds-page-header__row">
+                <!-- Left Column: Object Icon, Title-->
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media slds-m-top_small slds-m-left_small">
+                        <div class="slds-media__figure">
+                            <lightning-icon 
+                                icon-name={iconName} 
+                                alternative-text={objectLabel}
+                                size="small"
+                                class="slds-icon_container">
+                            </lightning-icon>
+                        </div>
+                    <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <h3>
+                                        <span class="slds-page-header__title slds-truncate" title={titleWithCount}> {titleWithCount} </span>
+                                    </h3>                                
+                               </div>                                                        
+                            </div>
+                        </div>
+                    </div>
+                </div>            
+                <!-- Right Column: Actions and Controls -->
+                <div class="slds-page-header__col-actions">
+                    <div class="slds-page-header__controls">
+                        <!-- Primary Action Buttons -->
+                        <div class="slds-page-header__control">
+                            <ul class="slds-button-group-list">
+                            <!-- New Record Button -->                            
+                                <li>                                
+                                    <template if:true={enableNewRecord}>
+                                        <button 
+                                            class="slds-button slds-button_outline-brand"
+                                            onclick={handleNewRecord}
+                                            disabled={isLoading}
+                                            data-id="new-record-button"
+                                            title="New">
+                                            New
+                                        </button>
+                                    </template>
+                                </li>                        
+                                <!-- Refresh Icon Only -->
+                                <li>
+                                    <button 
+                                        class="slds-button slds-button_outline-brand"
+                                        onclick={refreshData}
+                                        disabled={isLoading}
+                                        title="Refresh data">
+                                        <lightning-icon icon-name="utility:refresh" alternative-text="Refresh" size="x-small"></lightning-icon>
+                                        <span class="slds-assistive-text">Refresh</span>
+                                    </button>
+                                </li>                            
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>     
+        </div>
+        <!-- MAIN CONTENT AREA -->
+        <div class="slds-card">
+            <!-- Loading State -->
+            <template if:true={isLoading}>
+                <div class="slds-is-relative slds-p-around_large">
+                    <div class="slds-spinner_container">
+                        <div role="status" class="slds-spinner slds-spinner_medium">
+                            <span class="slds-assistive-text">Loading {objectLabel} data</span>                      
+                        </div>
+                    </div>
+                </div>
+            </template>
+            <!-- Error State -->
+            <template if:true={error}>
+                <div class="slds-card__body slds-card__body_inner">
+                    <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <span class="slds-assistive-text">Error</span>
+                    <lightning-icon 
+                        icon-name="utility:error" 
+                        alternative-text="Error" 
+                        size="x-small"
+                        class="slds-m-right_x-small">
+                    </lightning-icon>
+                    <h2 class="slds-text-heading_small">
+                        Unable to load {objectLabel} data
+                    </h2>
+                    <p>{error}</p>
+                    <div class="slds-m-top_small">
+                        <button class="slds-button slds-button_neutral" onclick={refreshData}>
+                            Try Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+            </template>
+            <template if:false={isLoading}>
+                <template if:true={hasData}>
+                    <!-- Responsive Table Container -->
+                    <div class="slds-scrollable_x reusable-listview-scroll">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped slds-table_fixed-layout" 
+                           role="grid" 
+                           aria-label={tableAriaLabel}
+                           aria-rowcount={totalRecords}>                        
+                        <!-- Table Header -->
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <!-- Row Number Column -->
+                                <th scope="col" class="slds-text-title_caps" style="width: 3rem;">
+                                    <div class="slds-truncate slds-text-align_center" title="Row Number">#</div>
+                                </th>
+                                
+                                <!-- Dynamic Data Columns -->
+                                <template for:each={columns} for:item="column">
+                                    <th key={column.fieldName} 
+                                        scope="col"
+                                        class="slds-is-sortable slds-text-title_caps">
+                                        <button 
+                                            class="slds-button slds-th__action"
+                                            data-id="sort-button"
+                                            onclick={handleSort}
+                                            data-field-name={column.fieldName}
+                                            aria-label={column.sortAriaLabel}
+                                            aria-sort={column.ariaSortValue}>
+                                            <span class="slds-assistive-text">Sort by</span>
+                                            <div class="slds-grid slds-grid_vertical-align-center slds-has-flexi-truncate">
+                                                <span class="slds-truncate" title={column.label}>
+                                                    {column.label}
+                                                </span>
+                                                <template if:true={column.showSortIcon}>
+                                                    <lightning-icon 
+                                                        icon-name={column.sortIcon}
+                                                        size="x-small"
+                                                        alternative-text={column.sortDirection}
+                                                        class="slds-icon slds-icon_x-small slds-m-left_xx-small slds-shrink-none">
+                                                    </lightning-icon>
+                                                </template>
+                                            </div>
+                                        </button>
+                                    </th>
+                                </template>                                                              
+                            </tr>
+                        </thead>                        
+                        <!-- Table Body -->
+                        <tbody>
+                            <template for:each={paginatedData} for:item="row" for:index="index">
+                                <tr key={row.Id} 
+                                    class="slds-hint-parent"
+                                    aria-rowindex={row.rowNumber}
+                                    data-record-id={row.Id}>
+                                                                        
+                                    <!-- Row Number -->
+                                    <th scope="row" class="slds-text-align_right" role="gridcell">
+                                        <div class="slds-truncate slds-text-align_center" title="Row {row.rowNumber}">
+                                            {row.rowNumber}
+                                        </div>
+                                    </th>
+                                    
+                                    <!-- Data Columns -->
+                                    <template for:each={row.cells} for:item="cell">
+                                        <td key={cell.fieldName}
+                                            role="gridcell"
+                                            class="slds-cell-wrap"
+                                            data-label={cell.label}>
+                                            <div class="slds-truncate">
+                                                <template lwc:if={cell.isRelationshipNameField}>
+                                                    <a href="#" onclick={handleRecordClick} data-record-id={cell.relatedRecordId} class="slds-text-link">{cell.value} </a>
+                                                </template>
+                                                <template lwc:elseif={cell.isNameField}>
+                                                    <a href="#" onclick={handleRecordClick} data-record-id={row.Id} class="slds-text-link">{cell.value}</a>
+                                                </template>
+                                                <template lwc:elseif={cell.isUrl}>
+                                                    <a href={cell.value} target="_blank" rel="noopener noreferrer" class="slds-text-link">{cell.value}</a>
+                                                </template>
+                                                <template lwc:elseif={cell.isEmail}>
+                                                    <a href={cell.emailHref} class="slds-text-link">{cell.value}</a>
+                                                </template>
+                                                <template lwc:elseif={cell.isPhone}>
+                                                    <a href={cell.phoneHref} class="slds-text-link">{cell.value}</a>
+                                                </template>
+                                                <template lwc:elseif={cell.isCurrency}>
+                                                    <lightning-formatted-number value={cell.value} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                                                </template>
+                                                <template lwc:elseif={cell.isDate}>
+                                                    <lightning-formatted-date-time value={cell.value} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
+                                                </template>
+                                                <template lwc:elseif={cell.isBoolean}>
+                                                    <lightning-icon icon-name={cell.booleanIcon} size="x-small" alternative-text={cell.value}></lightning-icon>
+                                                </template>
+                                                <template lwc:else>
+                                                    {cell.value}
+                                                </template>
+                                            </div>
+                                        </td>
+                                    </template>                                                                                                            
+                                </tr>
+                            </template>
+                        </tbody>
+                        </table>
+                    </div>                
+                <!-- PAGINATION FOOTER -->                
+                    
+                        <div class="slds-card__footer slds-p-around_xx-small">
+                        <div class="slds-grid slds-grid_align-spread">
+                            <!-- Records Per Page (left) -->
+                            <div class="slds-col slds-text-align_left">  
+                                <!--<template if:true={shouldShowRecordsPerPageSelect}-->                                                                 
+                                    <label class="slds-form-element__label slds-text-body_small slds-m-left_small" for="records-per-page">Records per page:</label>
+                                        <select 
+                                            data-id="records-per-page"
+                                            aria-label="records per page"
+                                            class="slds-select slds-size_xx-small"
+                                            onchange={handleRecordsPerPageChange}> 
+                                            <option value="none">None</option>                                   
+                                            <option value="10">10</option>
+                                            <option value="25">25</option>
+                                            <option value="50">50</option>                                    
+                                         </select>                              
+                                <!--</template>-->
+                                
+                                <template if:false={shouldShowRecordsPerPageSelect}>
+                                    <div class="slds-p-around_small slds-p-horizontal_small"></div>
+                                </template>
+                            </div>
+                            <!-- View All (center) -->
+                            <div class="slds-col slds-text-align_center">
+                                <button class="slds-button slds-button_outline-brand slds-text-link reusable-listview-viewall slds-m-left_medium" 
+                                        onclick={handleToggle} 
+                                        title="\{buttonLabel}">
+                                        {buttonLabel}
+                                    </button>                                
+                            </div>                            
+                            <!-- Pagination Info (right) -->
+                            
+                            <div class="slds-col slds-text-align_right slds-m-top_x-small">
+                                <span data-id="pagination-info" class="slds-text-body_regular">
+                                    {paginationInfo}
+                                </span>
+                            </div>
+                            
+                            <!-- Pagination Controls -->
+                            <div class="slds-col slds-no-flex">
+                            <div class="slds-button-group slds-m-right_small" role="group" aria-label="Pagination navigation">
+                                <button 
+                                    class="slds-button slds-button_icon slds-button_icon-border-filled"
+                                    onclick={handleFirst}
+                                    data-id="first-button"
+                                    disabled={isFirstPage}
+                                    title="Go to first page"
+                                    aria-label="Go to first page">
+                                    <lightning-icon 
+                                        icon-name="utility:chevronleft"
+                                        alternative-text="First"
+                                        size="x-small">
+                                    </lightning-icon>
+                                </button>
+                                
+                                <button 
+                                    class="slds-button slds-button_icon slds-button_icon-border-filled"
+                                    onclick={handlePrevious}
+                                    data-id="previous-button"
+                                    disabled={isFirstPage}
+                                    title="Go to previous page"
+                                    aria-label="Go to previous page">
+                                    <lightning-icon 
+                                        icon-name="utility:left"
+                                        alternative-text="Previous"
+                                        size="x-small">
+                                    </lightning-icon>
+                                </button>
+                                
+                                <span class="slds-button slds-button_brand-neutral slds-p-horizontal_small">
+                                    Page {currentPage} of {totalPages}
+                                </span>
+                                
+                                <button 
+                                    class="slds-button slds-button_icon slds-button_icon-border-filled"
+                                    onclick={handleNext}
+                                    data-id="next-button"
+                                    disabled={isLastPage}
+                                    title="Go to next page"
+                                    aria-label="Go to next page">
+                                    <lightning-icon 
+                                        icon-name="utility:right"
+                                        alternative-text="Next"
+                                        size="x-small">
+                                    </lightning-icon>
+                                </button>
+                                
+                                <button 
+                                    class="slds-button slds-button_icon slds-button_icon-border-filled"
+                                    onclick={handleLast}
+                                    data-id="last-button"
+                                    disabled={isLastPage}
+                                    title="Go to last page"
+                                    aria-label="Go to last page">
+                                    <lightning-icon 
+                                        icon-name="utility:chevronright"
+                                        alternative-text="Last"
+                                        size="x-small">
+                                    </lightning-icon>
+                                </button>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                    
+                </template>
+            </template>              
+        </div>        
+    </div>
+</template>

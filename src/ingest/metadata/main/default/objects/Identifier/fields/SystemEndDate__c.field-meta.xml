@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SystemEndDate__c</fullName>
+    <description>Timestamp System Expiry — drives renewal alerts (for Keys, Devices, Identifier Connections) .</description>
+    <label>System End Date</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>DateTime</type>
+</CustomField>

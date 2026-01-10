@@ -1,0 +1,107 @@
+/*
+ * reusableListView.css
+ * Custom styles for Standard Salesforce List View appearance
+ */
+
+/* Container */
+.reusable-list-view-container {
+    background: var(--slds-g-color-surface-container-2, var(--lwc-colorBackground));
+    min-height: calc(100vh - 200px);
+}
+
+/* Page Header */
+.slds-page-header {
+    padding: 1rem 1rem 0.75rem 1rem;  
+}
+
+.slds-input-has-icon_left-right .slds-input {
+    padding-left: 2rem;
+    padding-right: 2.25rem; /* slightly larger to accommodate button */
+}
+
+.slds-has-dividers_left > .slds-item::before{
+    background-color: var(--slds-g-color-on-surface-1, var(--lwc-colorTextWeak)) !important;
+}
+
+/* Content area */
+.list-view-content {
+    background: var(--slds-g-color-surface-container-1, var(--lwc-colorBackgroundAlt));  
+    margin-top: -11px;  
+    border-top-style: outset;    
+    max-height: none !important;    
+    overflow-y: auto;
+}
+/* Loading Spinner Container */
+.slds-is-relative {
+    min-height: 10rem;
+}
+
+/* Empty State */
+.slds-text-align_center {
+    text-align: center;
+}
+.slds-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.slds-text-link {
+    color: var(--slds-g-color-accent-container-1, #0b5cab);
+    text-decoration: none;
+}
+
+.slds-text-link:hover {
+    text-decoration: underline;
+    color: var(--slds-g-color-accent-container-2, #014486);
+}
+
+.slds-checkbox_faux {
+    width: 1rem;
+    height: 1rem;
+}
+
+@media (max-width: 48em) {
+    .slds-table {
+        font-size: 0.875rem;
+    }
+    
+    .slds-page-header__row {
+        flex-direction: column;
+    }
+    
+    .slds-page-header__col-actions {
+        margin-top: 0.5rem;
+    }
+}
+
+.slds-page-header__name-meta {
+    color: var(--lwc-colorTextWeak);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    margin-top: 0.125rem;
+}
+
+.header-text{
+    color: var(--slds-g-color-on-surface-1, var(--lwc-colorTextWeak));
+    font-size: 0.75rem;
+    line-height: 1.5;
+    margin-top: 0.125rem;
+}
+/* Media body alignment */
+.slds-media__body {
+    align-self: center;
+}
+
+/* No Data State */
+.list-view-content .slds-card__body_inner {
+    padding: 2rem 1rem;
+    background: var(--slds-g-color-surface-container-1, var(--lwc-colorBackgroundAlt));
+}
+
+.object-label {
+    font-size: 0.9rem !important;
+    font-weight: 200 !important;
+    margin-top: 0.01rem !important;
+    color : var(--slds-g-color-on-surface-3, #181818);    
+}

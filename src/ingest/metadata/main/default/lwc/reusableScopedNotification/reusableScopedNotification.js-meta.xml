@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Reusable Scoped Notification</masterLabel>
+    <description>A generic reusable scoped notification component for displaying contextual messages in screen flows and LWC</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="template" type="String" label="Template" 
+                description="The template variant for the notification. Possible values: info, success, warning, error. Default is 'info'." 
+                default="info" />
+            <property name="message" type="String" label="Notification Message" 
+                description="The message text to display in the scoped notification." 
+                required="true" />
+            <property name="iconSize" type="String" label="Icon Size" 
+                description="The size of the icon displayed in the notification. Possible values: xx-small, x-small, small, medium, large. Default is 'small'." 
+                default="small" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

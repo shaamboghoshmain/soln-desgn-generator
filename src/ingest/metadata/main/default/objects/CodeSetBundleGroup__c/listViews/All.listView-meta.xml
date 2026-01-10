@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>ValueSetID__c</columns>
+    <columns>ValueSetVersion__c</columns>
+    <columns>CurrentVersion__c</columns>
+    <columns>CodeSetBundleName__c</columns>
+    <columns>CodeSetBundle__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

@@ -1,0 +1,58 @@
+<template>
+    <template lwc:if={showComponent}>
+        <!-- Lightning Card Component -->
+        <lightning-card class="slds-card-title-light slds-m-bottom_none">
+            <div slot="title" class="slds-media slds-media_center slds-m_none slds-p_none">
+                <div class="slds-media__figure slds-m-right_none">
+                    <div class="slds-icon_container slds-icon_container_circle slds-icon-standard-person_name">
+                        <lightning-icon 
+                            icon-name="standard:person_name" 
+                            size="medium">
+                        </lightning-icon>
+                    </div>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title slds-text-heading_medium slds-text-body_regular">Professional Information</h2>
+                </div>
+            </div>
+            
+            <!-- Error Message using Lightning Alert -->
+            <template lwc:if={error}>
+                <div slot="footer">
+                    <lightning-alert variant="error" message={errorMessage}></lightning-alert>
+                </div>
+            </template>
+
+            <!-- Professional Information Content using Lightning Layout -->
+            <template lwc:else>
+                <div class="slds-p-horizontal_medium slds-p-top_none slds-p-bottom_medium">
+                    <!-- Role Field using Lightning Layout Item -->
+                    <lightning-layout multiple-rows="true">
+                        <lightning-layout-item size="12" padding="around-small">
+                            <div class="slds-form-element slds-border_bottom">
+                                <label class="slds-form-element__label slds-text-color_weak">Role</label>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-form-element__static">
+                                        {roleValue}
+                                    </div>
+                                </div>
+                            </div>
+                        </lightning-layout-item>
+                        
+                        <!-- Healthcare Professional Type Field -->
+                        <lightning-layout-item size="12" padding="around-small">
+                            <div class="slds-form-element slds-border_bottom">
+                                <label class="slds-form-element__label slds-text-color_weak">Healthcare Professional Type</label>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-form-element__static">
+                                        {healthcareTypePlaceholder}
+                                    </div>
+                                </div>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </template>
+        </lightning-card>
+    </template>
+</template>

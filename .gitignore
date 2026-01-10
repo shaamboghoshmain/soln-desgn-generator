@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Environment variables (contains API keys)
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Generated runs (optional - you may want to keep these)
+# Uncomment if you don't want to track generated outputs
+# runs/
+
+# Uploads (user-uploaded files)
+uploads/
+
+# Temporary files
+*.tmp
+*.temp
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Test coverage
+coverage/
+
+# Package lock (optional - some prefer to track this)
+# package-lock.json
+

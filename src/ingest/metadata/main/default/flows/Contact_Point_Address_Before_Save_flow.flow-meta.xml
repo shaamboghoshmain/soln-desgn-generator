@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Check account record type is organisation or not</description>
+        <name>Check_Account_Record_Type</name>
+        <label>Check Account Record Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Update_Triggering_record_non_org_record_type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Record Type is not Organisation</defaultConnectorLabel>
+        <rules>
+            <name>Record_Type_is_organisation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Parent_Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Organisation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.AddressType</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Physical</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Triggering_record</targetReference>
+            </connector>
+            <label>Record Type is organisation</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Check account record type is organisation or not</description>
+        <name>Check_Account_Record_Type_for_Both_address_Type</name>
+        <label>Check Account Record Type for Both address Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Update_Triggering_record_non_org_record_type_both</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Record Type is not Organisation</defaultConnectorLabel>
+        <rules>
+            <name>Record_Type_is_organisation_both</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Parent_Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Organisation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.AddressType</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Both</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Triggering_record_of_both_address_type</targetReference>
+            </connector>
+            <label>Record Type is organisation</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Check whether record is created or Updated</description>
+        <name>RecordCreatedorUpdated</name>
+        <label>Record Created or Updated</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Record_is_Created</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>isNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.AddressType</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Both</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Account_Record_Type</targetReference>
+            </connector>
+            <label>Record is Created</label>
+        </rules>
+        <rules>
+            <name>Record_Created_Address_Type_Both</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>isNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.AddressType</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Both</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Account_Record_Type_for_Both_address_Type</targetReference>
+            </connector>
+            <label>Record Created &amp; Address Type Both</label>
+        </rules>
+    </decisions>
+    <description>Flow to initialise fields of Contact Point address record with some default values</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Concatenate: Street, Suburb State Postcode, Country
+Truncate to 80 characters</description>
+        <name>concatenateAddress</name>
+        <dataType>String</dataType>
+        <expression>LEFT(
+  TRIM(
+    (IF(ISBLANK({!$Record.Street}), &apos;&apos;, {!$Record.Street} + &apos;, &apos;)) +
+    (IF(ISBLANK({!$Record.City}), &apos;&apos;, {!$Record.City} + &apos; &apos;)) +
+    (IF(ISBLANK({!$Record.State}), &apos;&apos;, {!$Record.State} + &apos; &apos;)) +
+    (IF(ISBLANK({!$Record.PostalCode}), &apos;&apos;, {!$Record.PostalCode})) +
+    (IF(AND(NOT(ISBLANK({!$Record.Country})), 
+            OR(NOT(ISBLANK({!$Record.Street})), 
+               NOT(ISBLANK({!$Record.City})), 
+               NOT(ISBLANK({!$Record.State})), 
+               NOT(ISBLANK({!$Record.PostalCode})))), 
+        &apos;, &apos; + {!$Record.Country}, 
+        IF(NOT(ISBLANK({!$Record.Country})), {!$Record.Country}, &apos;&apos;)))
+  ),
+  80
+)</expression>
+    </formulas>
+    <formulas>
+        <description>to check whether record is new or not</description>
+        <name>isNewRecord</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Contact Point Address Before Save flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact Point Address - Before Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Get Parent record of triggering contact point address record</description>
+        <name>Get_Parent_Record</name>
+        <label>Get Parent Record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>RecordCreatedorUpdated</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ParentId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Update Triggering record where parent record type is organisation</description>
+        <name>Update_Triggering_record</name>
+        <label>Update Triggering record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>ActiveFromDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>IsPrimary</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>concatenateAddress</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TenantID__c</field>
+            <value>
+                <elementReference>Get_Parent_Record.TenantID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update triggering record where parent record type is not organisation</description>
+        <name>Update_Triggering_record_non_org_record_type</name>
+        <label>Update Triggering record non org record type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>ActiveFromDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>concatenateAddress</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TenantID__c</field>
+            <value>
+                <elementReference>Get_Parent_Record.TenantID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update triggering record where parent record type is not organisation</description>
+        <name>Update_Triggering_record_non_org_record_type_both</name>
+        <label>Update Triggering record non org record type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>ActiveFromDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>concatenateAddress</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TenantID__c</field>
+            <value>
+                <elementReference>Get_Parent_Record.TenantID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update Triggering record where parent record type is organisation</description>
+        <name>Update_Triggering_record_of_both_address_type</name>
+        <label>Update Triggering record of both address type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>ActiveFromDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>IsPrimary</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>concatenateAddress</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TenantID__c</field>
+            <value>
+                <elementReference>Get_Parent_Record.TenantID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Parent_Record</targetReference>
+        </connector>
+        <object>ContactPointAddress</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

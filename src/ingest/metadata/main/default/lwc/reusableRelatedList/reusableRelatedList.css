@@ -1,0 +1,1202 @@
+:host .reusable-listview-viewall {
+    color: #0176d3;
+}
+
+:host .reusable-listview-viewall:hover {
+    text-decoration: underline;
+}
+:host .reusable-listview-outer {
+    border: 1px solid #b7b0b0; /* slightly darker to match standard */
+    border-radius: var(--slds-listview-border-radius);
+    background: var(--slds-listview-bg-primary);
+}
+
+/* Remove extra margin since outer container provides the frame */
+.slds-card.slds-m-top_small {
+    margin-top: 0;
+}
+
+/* Scrollable table area with fixed max height */
+.reusable-listview-scroll {
+    max-height: 20rem; /* ~320px similar to standard related list sections */
+    overflow-y: auto;
+}
+
+/* Ensure sticky header stays visible over scroll */
+.reusable-listview-scroll thead th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
+/*
+ * reusableRelatedList.css
+ * 
+ * DESCRIPTION:
+ * Enhanced SLDS v2 compliant styling specifically designed for the slds-page-header
+ * and slds-table patterns. This stylesheet demonstrates proper implementation of
+ * SLDS v2 design tokens and responsive behavior.
+ * 
+ * SLDS v2 ENHANCEMENTS:
+ * - Complete slds-page-header styling with all variations
+ * - Enhanced slds-table patterns with modern accessibility
+ * - Responsive design following SLDS v2 breakpoints
+ * - Advanced theming with CSS custom properties
+ * - Performance optimizations for large datasets
+ * - Dark mode and high contrast support
+ * 
+ * KEY FEATURES:
+ * - Design token-based theming system
+ * - Mobile-first responsive approach
+ * - Accessibility-compliant focus management
+ * - Print-friendly layouts
+ * - Animation performance optimizations
+ * - Cross-browser compatibility
+ */
+
+/* =============================================================================
+   CSS CUSTOM PROPERTIES - SLDS v2 Design Token System
+   ============================================================================= */
+
+   :host {
+    /* SLDS v2 Design Tokens - Primary Colors */
+    --slds-listview-brand-color: var(--sds-c-color-brand-base, #1589ee);
+    --slds-listview-brand-hover: var(--sds-c-color-brand-base-hover, #0176d3);
+    --slds-listview-brand-active: var(--sds-c-color-brand-base-active, #014486);
+    
+    /* Background Colors */
+    --slds-listview-bg-primary: var(--sds-c-color-background, #ffffff);
+    --slds-listview-bg-secondary: var(--sds-c-color-background-alt, #f3f4f6);
+    --slds-listview-bg-tertiary: var(--sds-c-color-background-alt-2, #fafafa);
+    --slds-listview-bg-hover: var(--sds-c-color-background-row-hover, #f8f9fa);
+    --slds-listview-bg-selected: var(--sds-c-color-background-row-selected, #ecf3fe);
+    
+    /* Border Colors */
+    --slds-listview-border-primary: var(--sds-c-color-border, #e5e5e5);
+    --slds-listview-border-brand: var(--sds-c-color-border-brand, #1589ee);
+    --slds-listview-border-focus: var(--sds-c-color-border-input-active, #1589ee);
+    
+    /* Text Colors */
+    --slds-listview-text-default: var(--sds-c-color-text-default, #181818);
+    --slds-listview-text-label: var(--sds-c-color-text-label, #444444);
+    --slds-listview-text-weak: var(--sds-c-color-text-weak, #706e6b);
+    --slds-listview-text-link: var(--sds-c-color-text-link, #0176d3);
+    
+    /* Spacing and Sizing - SLDS v2 Spacing Scale */
+    --slds-listview-spacing-xx-small: 0.125rem;
+    --slds-listview-spacing-x-small: 0.25rem;
+    --slds-listview-spacing-small: 0.5rem;
+    --slds-listview-spacing-medium: 1rem;
+    --slds-listview-spacing-large: 1.5rem;
+    --slds-listview-spacing-x-large: 2rem;
+    
+    /* Typography */
+    --slds-listview-font-family: var(--sds-c-font-family, "Salesforce Sans", Arial, sans-serif);
+    --slds-listview-font-size-small: 0.75rem;
+    --slds-listview-font-size-medium: 0.875rem;
+    --slds-listview-font-size-large: 1rem;
+    
+    /* Shadow and Effects */
+    --slds-listview-shadow-base: 0 2px 4px rgba(0, 0, 0, 0.07);
+    --slds-listview-shadow-hover: 0 4px 8px rgba(0, 0, 0, 0.12);
+    --slds-listview-border-radius: 0.375rem;
+    
+    /* Animation Properties */
+    --slds-listview-transition-duration: 0.15s;
+    --slds-listview-transition-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* =============================================================================
+   SLDS v2 PAGE HEADER STYLING
+   Complete implementation of the page header pattern
+   ============================================================================= */
+
+/* Main Page Header Container */
+.slds-page-header {
+    background-color: var(--slds-listview-bg-secondary);
+    border: 1px solid var(--slds-listview-border-primary);
+    border-bottom: 0; /* Seamless join with card body below */
+    border-radius: var(--slds-listview-border-radius) var(--slds-listview-border-radius) 0 0;
+    padding: var(--slds-listview-spacing-small);
+    font-family: var(--slds-listview-font-family);
+    position: relative;
+    z-index: 1;
+}
+
+/* Page Header Row Layout */
+.slds-page-header__row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--slds-listview-spacing-medium);
+    min-height: 3rem;
+}
+
+/* Title Column Styling */
+.slds-page-header__col-title {
+    flex: 1 1 auto;
+    min-width: 0; /* Allow text truncation */
+}
+
+.slds-page-header__name-title h1 {
+    margin: 0;
+    line-height: 1.25;
+}
+
+.slds-page-header__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--slds-listview-text-default);
+    line-height: 1.25;
+}
+
+.slds-page-header__name-meta {
+    margin-top: var(--slds-listview-spacing-x-small);
+    color: var(--slds-listview-text-label);
+    font-size: var(--slds-listview-font-size-medium);
+    line-height: 1.5;
+}
+
+.slds-page-header__name-switcher-text {
+    color: var(--slds-listview-text-weak);
+    font-size: var(--slds-listview-font-size-small);
+    text-transform: uppercase;
+    letter-spacing: 0.0625rem;
+    font-weight: 600;
+}
+
+/* Actions Column Styling */
+.slds-page-header__col-actions {
+    flex: 0 0 auto;
+}
+
+.slds-page-header__controls {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--slds-listview-spacing-medium);
+    flex-wrap: wrap;
+}
+
+.slds-page-header__control {
+    display: flex;
+    align-items: center;
+}
+
+/* Search Input in Page Header */
+.slds-page-header .slds-input {
+    background-color: var(--slds-listview-bg-primary);
+    border: 1px solid var(--slds-listview-border-primary);
+    border-radius: 0.375rem;
+    padding: 0.25rem 0.5rem 0.25rem 2rem;
+    font-family: var(--slds-listview-font-family);
+    font-size: var(--slds-listview-font-size-small);
+    transition: border-color var(--slds-listview-transition-duration) var(--slds-listview-transition-easing),
+                box-shadow var(--slds-listview-transition-duration) var(--slds-listview-transition-easing);
+    min-width: 10rem;
+}
+
+.slds-page-header .slds-input:focus {
+    border-color: var(--slds-listview-border-focus);
+    box-shadow: 0 0 0 2px rgba(21, 137, 238, 0.1);
+    outline: none;
+}
+
+.slds-page-header .slds-input::placeholder {
+    color: var(--slds-listview-text-weak);
+}
+
+/* Button Styling in Page Header */
+.slds-page-header .slds-button {
+    font-family: var(--slds-listview-font-family);
+    font-weight: 500;
+    transition: all var(--slds-listview-transition-duration) var(--slds-listview-transition-easing);
+}
+
+.slds-page-header .slds-button_brand {
+    background-color: var(--slds-listview-brand-color);
+    border-color: var(--slds-listview-brand-color);
+    color: white;
+}
+
+.slds-page-header .slds-button_brand:hover:not(:disabled) {
+    background-color: var(--slds-listview-brand-hover);
+    border-color: var(--slds-listview-brand-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--slds-listview-shadow-hover);
+}
+
+.slds-page-header .slds-button_brand:active:not(:disabled) {
+    background-color: var(--slds-listview-brand-active);
+    border-color: var(--slds-listview-brand-active);
+    transform: translateY(0);
+}
+
+.slds-page-header .slds-button_neutral {
+    background-color: var(--slds-listview-bg-primary);
+    border-color: var(--slds-listview-border-primary);
+    color: var(--slds-listview-text-default);
+}
+
+.slds-page-header .slds-button_neutral:hover:not(:disabled) {
+    background-color: var(--slds-listview-bg-hover);
+    border-color: var(--slds-listview-border-brand);
+    color: var(--slds-listview-brand-color);
+    transform: translateY(-1px);
+    box-shadow: var(--slds-listview-shadow-base);
+}
+
+/* Button Group List Styling */
+.slds-button-group-list {
+    display: flex;
+    gap: var(--slds-listview-spacing-x-small);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.slds-button-group-list li {
+    display: flex;
+}
+
+/* Page Header Details Row */
+.slds-page-header__detail-row {
+    margin-top: var(--slds-listview-spacing-medium);
+    padding-top: var(--slds-listview-spacing-medium);
+    border-top: 1px solid var(--slds-listview-border-primary);
+}
+
+.slds-page-header__detail-list {
+    display: flex;
+    gap: var(--slds-listview-spacing-large);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.slds-page-header__detail-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slds-listview-spacing-xx-small);
+}
+
+/* Badge Styling in Page Header */
+.slds-badge_lightest {
+    background-color: var(--slds-listview-bg-tertiary);
+    color: var(--slds-listview-text-label);
+    border: 1px solid var(--slds-listview-border-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--slds-listview-spacing-xx-small);
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.875rem;
+    font-size: var(--slds-listview-font-size-small);
+    font-weight: 500;
+}
+
+/* =============================================================================
+   SLDS v2 DATA TABLE STYLING
+   Enhanced table patterns with modern accessibility
+   ============================================================================= */
+
+/* Main Card Container */
+.slds-card {
+    background-color: var(--slds-listview-bg-primary);
+    border: 1px solid var(--slds-listview-border-primary);
+    border-radius: var(--slds-listview-border-radius);
+    box-shadow: var(--slds-listview-shadow-base);
+    overflow: hidden;
+    font-family: var(--slds-listview-font-family);
+}
+
+/* Card Header with Table Controls */
+.slds-card__header.slds-border_bottom {
+    background-color: var(--slds-listview-bg-tertiary);
+    border-bottom: 1px solid var(--slds-listview-border-primary);
+    padding: var(--slds-listview-spacing-small) var(--slds-listview-spacing-medium);
+}
+
+/* Table Container */
+.slds-scrollable_x {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--slds-listview-border-primary) transparent;
+}
+
+.slds-scrollable_x::-webkit-scrollbar {
+    height: 8px;
+}
+
+.slds-scrollable_x::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.slds-scrollable_x::-webkit-scrollbar-thumb {
+    background-color: var(--slds-listview-border-primary);
+    border-radius: 4px;
+}
+
+.slds-scrollable_x::-webkit-scrollbar-thumb:hover {
+    background-color: var(--slds-listview-text-weak);
+}
+
+/* Table Base Styling */
+.slds-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--slds-listview-font-size-small);
+    font-family: var(--slds-listview-font-family);
+}
+
+.slds-table_fixed-layout {
+    table-layout: fixed;
+}
+
+/* Table Header Styling */
+.slds-table thead th {
+    background-color: var(--slds-listview-bg-tertiary);
+    border-bottom: 2px solid var(--slds-listview-border-primary);
+    border-right: 1px solid var(--slds-listview-border-primary);
+    padding: var(--slds-listview-spacing-x-small) var(--slds-listview-spacing-small);
+    font-weight: 700;
+    color: var(--slds-listview-text-default);
+    text-align: left;
+    vertical-align: middle;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.slds-table thead th:last-child {
+    border-right: none;
+}
+
+/* Sortable Header Actions */
+.slds-th__action {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: var(--slds-listview-spacing-x-small) var(--slds-listview-spacing-small);
+    margin: calc(-1 * var(--slds-listview-spacing-x-small)) calc(-1 * var(--slds-listview-spacing-small));
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    transition: background-color var(--slds-listview-transition-duration) var(--slds-listview-transition-easing);
+}
+
+.slds-th__action:hover {
+    background-color: var(--slds-listview-bg-hover);
+}
+
+.slds-th__action:focus {
+    outline: 2px solid var(--slds-listview-border-focus);
+    outline-offset: -2px;
+    background-color: var(--slds-listview-bg-hover);
+}
+
+.slds-th__action_form {
+    justify-content: center;
+}
+
+/* Table Body Styling */
+.slds-table tbody tr {
+    transition: background-color var(--slds-listview-transition-duration) var(--slds-listview-transition-easing);
+}
+
+.slds-table tbody tr:hover {
+    background-color: var(--slds-listview-bg-hover);
+}
+
+.slds-table tbody tr:focus-within {
+    background-color: var(--slds-listview-bg-selected);
+    outline: 2px solid var(--slds-listview-border-focus);
+    outline-offset: -2px;
+}
+
+.slds-table tbody td,
+.slds-table tbody th {
+    padding: var(--slds-listview-spacing-x-small) var(--slds-listview-spacing-small);
+    border-bottom: 1px solid var(--slds-listview-border-primary);
+    border-right: 1px solid var(--slds-listview-border-primary);
+    vertical-align: middle;
+}
+
+.slds-table tbody td:last-child,
+.slds-table tbody th:last-child {
+    border-right: none;
+}
+
+.slds-table tbody th {
+    font-weight: 500;
+    color: var(--slds-listview-text-label);
+    background-color: var(--slds-listview-bg-tertiary);
+    text-align: right;
+}
+
+/* Table Cell Content */
+.slds-cell-wrap {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.slds-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+/* Links in Table */
+.slds-text-link {
+    color: var(--slds-listview-text-link);
+    text-decoration: none;
+    transition: color var(--slds-listview-transition-duration) var(--slds-listview-transition-easing);
+}
+
+.slds-text-link:hover {
+    color: var(--slds-listview-brand-hover);
+    text-decoration: underline;
+}
+
+.slds-text-link:focus {
+    outline: 2px solid var(--slds-listview-border-focus);
+    outline-offset: 2px;
+}
+
+/* =============================================================================
+   FORM CONTROLS AND ACTIONS
+   ============================================================================= */
+
+/* Checkbox Styling */
+.slds-checkbox {
+    display: inline-flex;
+    align-items: center;
+}
+
+.slds-checkbox input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.slds-checkbox_faux {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid var(--slds-listview-border-primary);
+    border-radius: 0.125rem;
+    background-color: var(--slds-listview-bg-primary);
+    position: relative;
+    transition: all var(--slds-listview-transition-duration) var(--slds-listview-transition-easing);
+}
+
+.slds-checkbox input:checked + .slds-checkbox__label .slds-checkbox_faux {
+    background-color: var(--slds-listview-brand-color);
+    border-color: var(--slds-listview-brand-color);
+}
+
+.slds-checkbox input:checked + .slds-checkbox__label .slds-checkbox_faux::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 0.25rem;
+    height: 0.5rem;
+    border-right: 2px solid white;
+    border-bottom: 2px solid white;
+}
+
+.slds-checkbox input:focus + .slds-checkbox__label .slds-checkbox_faux {
+    box-shadow: 0 0 0 2px var(--slds-listview-bg-primary), 0 0 0 4px var(--slds-listview-border-focus);
+}
+
+/* Action Buttons */
+.slds-button_icon-border-filled {
+    background-color: var(--slds-listview-bg-primary);
+    border: 1px solid var(--slds-listview-border-primary);
+    color: var(--slds-listview-text-default);
+    transition: all var(--slds-listview-transition-duration) var(--slds-listview-transition-easing);
+}
+
+.slds-button_icon-border-filled:hover:not(:disabled) {
+    background-color: var(--slds-listview-brand-color);
+    border-color: var(--slds-listview-brand-color);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: var(--slds-listview-shadow-base);
+}
+
+.slds-button_icon-border-filled:focus {
+    outline: 2px solid var(--slds-listview-border-focus);
+    outline-offset: 2px;
+}
+
+.slds-button_icon-border-filled:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.slds-button_icon-border-filled.slds-is-selected {
+    background-color: var(--slds-listview-brand-color);
+    border-color: var(--slds-listview-brand-color);
+    color: white;
+}
+
+/* Button Groups */
+.slds-button-group {
+    display: inline-flex;
+    border-radius: 0.375rem;
+    overflow: hidden;
+}
+
+.slds-button-group .slds-button {
+    border-radius: 0;
+    margin-left: -1px;
+}
+
+.slds-button-group .slds-button:first-child {
+    border-top-left-radius: 0.375rem;
+    border-bottom-left-radius: 0.375rem;
+    margin-left: 0;
+}
+
+.slds-button-group .slds-button:last-child {
+    border-top-right-radius: 0.375rem;
+    border-bottom-right-radius: 0.375rem;
+}
+
+.slds-button-group .slds-button:hover {
+    z-index: 1;
+}
+
+/* =============================================================================
+   PAGINATION STYLING
+   ============================================================================= */
+
+/* Footer Container */
+.slds-card__footer {
+    background-color: var(--slds-listview-bg-tertiary);
+    border-top: 1px solid var(--slds-listview-border-primary);
+    padding: var(--slds-listview-spacing-x-small) var(--slds-listview-spacing-small);
+    font-family: var(--slds-listview-font-family);
+}
+
+/* Records Per Page Selector */
+.slds-form-element_horizontal .slds-form-element__label {
+    margin-right: var(--slds-listview-spacing-small);
+    line-height: 2;
+    font-size: var(--slds-listview-font-size-medium);
+    color: var(--slds-listview-text-label);
+}
+
+.slds-select_x-small {
+    font-size: var(--slds-listview-font-size-medium);
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--slds-listview-border-primary);
+    border-radius: 0.25rem;
+    background-color: var(--slds-listview-bg-primary);
+    color: var(--slds-listview-text-default);
+    font-family: var(--slds-listview-font-family);
+    transition: border-color var(--slds-listview-transition-duration) var(--slds-listview-transition-easing);
+}
+
+.slds-select_x-small:focus {
+    border-color: var(--slds-listview-border-focus);
+    box-shadow: 0 0 0 2px rgba(21, 137, 238, 0.1);
+    outline: none;
+}
+
+/* Current Page Indicator */
+.slds-card__footer .slds-button_neutral.slds-p-horizontal_small {
+    background-color: var(--slds-listview-brand-color);
+    border-color: var(--slds-listview-brand-color);
+    color: white;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+/* =============================================================================
+   LOADING AND EMPTY STATES
+   ============================================================================= */
+
+/* Loading Spinner */
+.slds-spinner_container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(2px);
+    z-index: 10;
+}
+
+.slds-spinner_medium .slds-spinner__dot-a,
+.slds-spinner_medium .slds-spinner__dot-b {
+    background-color: var(--slds-listview-brand-color);
+}
+
+/* Empty State */
+.slds-align_absolute-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 20rem;
+    padding: var(--slds-listview-spacing-x-large);
+}
+
+.slds-illustration_small {
+    max-width: 300px;
+    opacity: 0.7;
+}
+
+.slds-illustration__svg {
+    width: 100%;
+    height: auto;
+}
+
+/* Error State */
+.slds-alert_error {
+    background-color: #fef7f7;
+    border-left: 4px solid #ea001e;
+    color: #8c2022;
+}
+
+/* =============================================================================
+   RESPONSIVE DESIGN - SLDS v2 Breakpoints
+   ============================================================================= */
+
+/* Mobile Devices (up to 768px) */
+@media (max-width: 768px) {
+    /* Page Header Mobile Adaptations */
+    .slds-page-header__row {
+        flex-direction: column;
+        gap: var(--slds-listview-spacing-medium);
+        align-items: stretch;
+    }
+    
+    .slds-page-header__col-actions {
+        width: 100%;
+    }
+    
+    .slds-page-header__controls {
+        flex-direction: column;
+        gap: var(--slds-listview-spacing-small);
+        width: 100%;
+    }
+    
+    .slds-page-header__control {
+        width: 100%;
+    }
+    
+    .slds-page-header .slds-input {
+        min-width: 100%;
+        width: 100%;
+    }
+    
+    .slds-button-group-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .slds-button-group-list li {
+        flex: 1 1 auto;
+        min-width: 120px;
+    }
+    
+    .slds-button-group-list .slds-button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* Page Header Title Mobile */
+    .slds-page-header__title {
+        font-size: 1.25rem;
+    }
+    
+    .slds-page-header__name-meta {
+        font-size: var(--slds-listview-font-size-small);
+    }
+    
+    /* Table Mobile Adaptations */
+    .slds-table {
+        min-width: 40rem;
+        font-size: var(--slds-listview-font-size-small);
+    }
+    
+    .slds-table thead th,
+    .slds-table tbody td,
+    .slds-table tbody th {
+        padding: var(--slds-listview-spacing-x-small) var(--slds-listview-spacing-small);
+    }
+    
+    .slds-th__action {
+        padding: var(--slds-listview-spacing-x-small) var(--slds-listview-spacing-small);
+        margin: calc(-1 * var(--slds-listview-spacing-x-small)) calc(-1 * var(--slds-listview-spacing-small));
+    }
+    
+    /* Card Controls Mobile */
+    .slds-card__header .slds-grid {
+        flex-direction: column;
+        gap: var(--slds-listview-spacing-small);
+        align-items: stretch;
+    }
+    
+    .slds-card__header .slds-col {
+        width: 100%;
+    }
+    
+    .slds-button-group[role="group"] {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    /* Pagination Mobile */
+    .slds-card__footer .slds-grid {
+        flex-direction: column;
+        gap: var(--slds-listview-spacing-medium);
+        text-align: center;
+    }
+    
+    .slds-card__footer .slds-col {
+        width: 100%;
+    }
+    
+    .slds-card__footer .slds-button-group {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: var(--slds-listview-spacing-x-small);
+    }
+    
+    .slds-form-element_horizontal {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--slds-listview-spacing-x-small);
+    }
+    
+    .slds-form-element_horizontal .slds-form-element__label {
+        margin-right: 0;
+        margin-bottom: var(--slds-listview-spacing-x-small);
+    }
+    
+    /* Page Header Details Mobile */
+    .slds-page-header__detail-list {
+        flex-direction: column;
+        gap: var(--slds-listview-spacing-small);
+        text-align: center;
+    }
+    
+    /* Reduce padding for mobile */
+    .slds-page-header,
+    .slds-card__footer {
+        padding: var(--slds-listview-spacing-small);
+    }
+}
+
+/* Tablet Devices (769px to 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .slds-page-header__controls {
+        gap: var(--slds-listview-spacing-small);
+    }
+    
+    .slds-page-header .slds-input {
+        min-width: 16rem;
+    }
+    
+    .slds-table {
+        font-size: var(--slds-listview-font-size-medium);
+    }
+    
+    .slds-button-group-list {
+        gap: var(--slds-listview-spacing-x-small);
+    }
+    
+    .slds-card__header .slds-grid {
+        gap: var(--slds-listview-spacing-small);
+    }
+}
+
+/* Large Screens (1025px and up) */
+@media (min-width: 1025px) {
+    .slds-page-header .slds-input {
+        min-width: 24rem;
+    }
+    
+    .slds-table {
+        font-size: var(--slds-listview-font-size-medium);
+    }
+    
+    /* Enhanced hover effects on larger screens */
+    .slds-table tbody tr:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--slds-listview-shadow-base);
+    }
+    
+    .slds-button:hover {
+        transform: translateY(-1px);
+    }
+    
+    /* Larger spacing for desktop */
+    .slds-page-header__controls {
+        gap: var(--slds-listview-spacing-large);
+    }
+}
+
+/* =============================================================================
+   ACCESSIBILITY ENHANCEMENTS
+   ============================================================================= */
+
+/* Focus Management */
+*:focus {
+    outline: 2px solid var(--slds-listview-border-focus);
+    outline-offset: 2px;
+}
+
+/* Remove outline for mouse users */
+*:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Ensure focus is visible for keyboard users */
+*:focus-visible {
+    outline: 2px solid var(--slds-listview-border-focus);
+    outline-offset: 2px;
+}
+
+/* Skip Link for Accessibility */
+.slds-assistive-text {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    :host {
+        --slds-listview-border-primary: #000000;
+        --slds-listview-border-focus: #0000ff;
+        --slds-listview-text-default: #000000;
+        --slds-listview-bg-primary: #ffffff;
+        --slds-listview-bg-hover: #cccccc;
+    }
+    
+    .slds-table tbody tr:hover {
+        background-color: #e6e6e6;
+        border: 2px solid #000000;
+    }
+    
+    .slds-button {
+        border-width: 2px;
+    }
+    
+    .slds-text-link {
+        text-decoration: underline;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        transform: none !important;
+        animation: none !important;
+    }
+    
+    .slds-spinner {
+        animation: none !important;
+    }
+    
+    .slds-spinner__dot-a,
+    .slds-spinner__dot-b {
+        animation: none !important;
+    }
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+    :host {
+        --slds-listview-bg-primary: #1a1a1a;
+        --slds-listview-bg-secondary: #2c2c2c;
+        --slds-listview-bg-tertiary: #363636;
+        --slds-listview-bg-hover: #404040;
+        --slds-listview-bg-selected: #1e3a8a;
+        --slds-listview-border-primary: #4c4c4c;
+        --slds-listview-text-default: #ffffff;
+        --slds-listview-text-label: #cccccc;
+        --slds-listview-text-weak: #999999;
+        --slds-listview-text-link: #60a5fa;
+        --slds-listview-brand-color: #3b82f6;
+        --slds-listview-brand-hover: #60a5fa;
+        --slds-listview-brand-active: #2563eb;
+    }
+    
+    .slds-alert_error {
+        background-color: #451a1a;
+        border-left-color: #dc2626;
+        color: #fca5a5;
+    }
+    
+    .slds-badge_lightest {
+        background-color: var(--slds-listview-bg-tertiary);
+        color: var(--slds-listview-text-label);
+        border-color: var(--slds-listview-border-primary);
+    }
+}
+
+/* =============================================================================
+   FORCE STANDARD SALESFORCE LIGHT THEME (ignore OS dark mode)
+   ============================================================================= */
+
+:host {
+    color-scheme: light;
+    --slds-listview-bg-primary: #ffffff;
+    --slds-listview-bg-secondary: #f3f4f6; /* related list header grey */
+    --slds-listview-bg-tertiary: #fafafa;  /* table header grey */
+    --slds-listview-bg-hover: #f8f9fa;
+    --slds-listview-bg-selected: #ecf3fe;
+    --slds-listview-border-primary: #e5e5e5;
+    --slds-listview-text-default: #181818;
+    --slds-listview-text-label: #444444;
+    --slds-listview-text-weak: #706e6b;
+    --slds-listview-text-link: #0176d3;
+}
+
+/* =============================================================================
+   PRINT STYLES
+   ============================================================================= */
+
+@media print {
+    /* Hide interactive elements */
+    .slds-page-header__col-actions,
+    .slds-card__header,
+    .slds-card__footer,
+    .slds-button,
+    .slds-dropdown {
+        display: none !important;
+    }
+    
+    /* Simplify page header for print */
+    .slds-page-header {
+        background: white !important;
+        border: none !important;
+        padding: 1rem 0 !important;
+    }
+    
+    .slds-page-header__title {
+        font-size: 1.5rem !important;
+        color: black !important;
+    }
+    
+    .slds-page-header__name-meta {
+        color: #666 !important;
+    }
+    
+    /* Table print optimization */
+    .slds-card {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+    
+    .slds-table {
+        page-break-inside: auto;
+        border-collapse: collapse !important;
+    }
+    
+    .slds-table thead {
+        display: table-header-group;
+    }
+    
+    .slds-table tbody {
+        display: table-row-group;
+    }
+    
+    .slds-table tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+    
+    .slds-table th,
+    .slds-table td {
+        border: 1px solid #ccc !important;
+        padding: 0.5rem !important;
+    }
+    
+    /* Force black text and white backgrounds */
+    * {
+        color: black !important;
+        background: white !important;
+        text-shadow: none !important;
+        box-shadow: none !important;
+    }
+    
+    /* Show URLs for links */
+    .slds-text-link[href]:after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+        color: #666 !important;
+    }
+    
+    /* Page break controls */
+    .slds-page-header {
+        page-break-after: avoid;
+    }
+    
+    .slds-card {
+        page-break-inside: avoid;
+    }
+}
+
+/* =============================================================================
+   PERFORMANCE OPTIMIZATIONS
+   ============================================================================= */
+
+/* GPU Acceleration for Animations */
+.slds-button,
+.slds-table tbody tr {
+    will-change: transform;
+}
+
+/* Optimize scrolling performance */
+.slds-scrollable_x {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+}
+
+/* Contain layout and paint for table rows */
+.slds-table tbody tr {
+    contain: layout style paint;
+}
+
+/* =============================================================================
+   UTILITY CLASSES
+   ============================================================================= */
+
+/* Component-specific utility classes */
+.reusable-listview-hidden {
+    display: none !important;
+}
+
+.reusable-listview-loading {
+    pointer-events: none;
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.reusable-listview-error {
+    border-color: #ea001e !important;
+    background-color: #fef7f7 !important;
+}
+
+.reusable-listview-success {
+    border-color: #04844b !important;
+    background-color: #f3fff3 !important;
+}
+
+/* Animation classes */
+.reusable-listview-fade-in {
+    animation: fadeIn 0.3s var(--slds-listview-transition-easing);
+}
+
+.reusable-listview-slide-up {
+    animation: slideUp 0.3s var(--slds-listview-transition-easing);
+}
+
+/* Keyframe animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Text utilities */
+.slds-text-color_success {
+    color: #04844b !important;
+}
+
+.slds-text-color_error {
+    color: #ea001e !important;
+}
+
+.slds-text-color_warning {
+    color: #fe9339 !important;
+}
+
+/* Spacing utilities for fine-tuning */
+.slds-m-top_xx-small {
+    margin-top: var(--slds-listview-spacing-xx-small) !important;
+}
+
+.slds-m-bottom_xx-small {
+    margin-bottom: var(--slds-listview-spacing-xx-small) !important;
+}
+
+.slds-p-horizontal_xx-small {
+    padding-left: var(--slds-listview-spacing-xx-small) !important;
+    padding-right: var(--slds-listview-spacing-xx-small) !important;
+}
+
+/* =============================================================================
+   BROWSER COMPATIBILITY FIXES
+   ============================================================================= */
+
+/* Safari fixes */
+@supports (-webkit-appearance: none) {
+    .slds-select_x-small {
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Cpath fill='%23666' d='m2 0-2 2h4zm0 5 2-2h-4z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.5rem center;
+        background-size: 0.75rem;
+        padding-right: 2rem;
+    }
+}
+
+/* Firefox fixes */
+@-moz-document url-prefix() {
+    .slds-scrollable_x {
+        scrollbar-width: thin;
+        scrollbar-color: var(--slds-listview-border-primary) transparent;
+    }
+}
+
+/* Edge fixes */
+@supports (-ms-ime-align: auto) {
+    .slds-table {
+        border-collapse: separate;
+    }
+    
+    .slds-button {
+        border: 1px solid transparent;
+    }
+}

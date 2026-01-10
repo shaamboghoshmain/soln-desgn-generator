@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Add_Error_Message</name>
+        <label>Add Error Message</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>An active Identifier Configuration already exists for this Identifier Type and Identifier Sub Type combination. Please deactivate the existing record before activating this one.</errorMessage>
+            <fieldSelection>Active__c</fieldSelection>
+            <isFieldError>true</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Check_For_Duplicates</name>
+        <label>Check For Duplicates</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>No Duplicates</defaultConnectorLabel>
+        <rules>
+            <name>Duplicates_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Find_Duplicate_Active_Records</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Add_Error_Message</targetReference>
+            </connector>
+            <label>Duplicates Found</label>
+        </rules>
+    </decisions>
+    <description>Validates that only one active IdentifierConfiguration record exists for each IdType + IdSubType combination</description>
+    <environments>Default</environments>
+    <interviewLabel>Identifier Configuration - Validate Unique Active Combo {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Identifier Configuration - Validate Unique Active Combo</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Find_Duplicate_Active_Records</name>
+        <label>Find Duplicate Active Records</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_For_Duplicates</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Active__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>IdType__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.IdType__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IdSubType__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.IdSubType__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>IdentifierConfiguration__c</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Find_Duplicate_Active_Records</targetReference>
+        </connector>
+        <filterFormula>{!$Record.Active__c} = TRUE</filterFormula>
+        <object>IdentifierConfiguration__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

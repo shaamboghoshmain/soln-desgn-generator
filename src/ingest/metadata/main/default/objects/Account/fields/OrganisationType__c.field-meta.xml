@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OrganisationType__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Type of organisation</description>
+    <inlineHelpText>Your Organisation Type determines your MHR classification</inlineHelpText>
+    <label>Organisation Type</label>
+    <referenceTo>CodeSetBundle</referenceTo>
+    <relationshipLabel>Accounts (Organisation Type)</relationshipLabel>
+    <relationshipName>AccountOrganisationType</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SkipUserManagementAPI__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If true then User Management APIs (Accessed in via methods of UserManagementActions class) will not do an actual callout but will generate mock responses</description>
+    <inlineHelpText>Should only be true in an org where the cognito connection is not setup or can&apos;t be setup</inlineHelpText>
+    <label>Skip User Management API</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

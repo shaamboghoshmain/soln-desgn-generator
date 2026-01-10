@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CreatedHCPractitionerFacilityIds__c</fullName>
+    <description>Comma separate values of HC practitioner Facility created</description>
+    <externalId>false</externalId>
+    <label>Created HC Practitioner Facility Ids</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

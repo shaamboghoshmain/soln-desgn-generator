@@ -1,0 +1,9 @@
+# PM2 Record Triggered Flows VS Apex Trigger 041225 021505
+
+*Source: PM2-Record Triggered Flows VS Apex Trigger-041225-021505.pdf*
+
+---
+
+Record Tr i ggered Flows VS Apex Tr i gger When do i ng mult i package development w i th 2nd Generat i on Managed Packages , wh i ch are the cons i derat i ons we need to keep i n m i nd w i th Apex Tr i ggers and Record Tr i ggered Flows i n order to p i ck up the r i ght Approach ? Summary Table In summary , we should always prefer Record Tr i gger Flows except : If the log i c we want to bu i ld i s too complex (or we foresee i t w i ll become very complex) If we foresee there w i ll be record tr i ggered flows bu i lt i n other packages for the same ob j ect We do not recommend m i x i ng Apex Tr i ggers and Record Tr i ggered Flows for the same ob j ect as i t w i ll be d i ff i cult for developers to control and understand the order of execut i on wh i le we keep extend i ng the automat i on on th i s ob j ect . Th i s should always be our preferred solut i on as i t i s the declarat i ve way to create automat i on . However th i s approach has some CONS that need to be rev i ewed Flows can become very complex to understand i f the log i c i s too complex . Apex Tr i ggers then become eas i er to scale and understand . Flows should be used for s i mple automat i ons . There i s no way to control orchestrat i on of flows across d i fferent packages for the same ob j ect and event . Not the preferred default opt i on because i t i s more complex and i t not “ declarat i ve ” More flex i b i l i ty to support complex log i c Supports mult i package development w i th managed packages Record Tr i ggered Flow Apex Tr i gger
+
+Flows are a l i ttle b i t complex to bu i ld w i th managed packages because related components need to be def i ned somet i mes w i th or w i thout namespace , and there i s no reason i ng (source from and documented ) here here

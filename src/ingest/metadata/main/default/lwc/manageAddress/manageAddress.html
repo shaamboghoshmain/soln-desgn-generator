@@ -1,0 +1,108 @@
+<template>
+    <!-- With Card Wrapper (standalone use) -->
+    <template if:false={hideCard}>
+        <div class="slds-card">
+            <template if:true={showTitle}>
+                <div class="slds-card__header slds-grid">
+                    <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                        <div class="slds-media__body">
+                            <h2 class="slds-card__header-title">
+                                <span class="slds-text-heading_small">{title}</span>
+                            </h2>
+                        </div>
+                    </header>
+                </div>
+            </template>
+
+            <div class="slds-card__body slds-card__body_inner">
+                <!-- Validation Error Messages -->
+                <!-- COMMENTED OUT: Pending UI/UX alignment - errors shown in parent toast only -->
+                <!-- Error tracking is still active in JS, just not displayed inline -->
+                <!-- To re-enable: uncomment this section after UI/UX review -->
+                <!--
+                <template if:true={shouldShowValidationErrors}>
+                    <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_medium" role="alert">
+                        <span class="slds-icon_container slds-m-right_x-small">
+                            <lightning-icon icon-name="utility:error" size="x-small" variant="error"></lightning-icon>
+                        </span>
+                        <div class="slds-text-body_small">
+                            <strong>Address Validation Error:</strong><br/>
+                            {validationErrorMessage}
+                        </div>
+                    </div>
+                </template>
+                -->
+
+                <!-- Address Form -->
+                <div class="slds-form-element">
+                    <lightning-input-address
+                        show-address-lookup="true"
+                        address-lookup-placeholder="Start typing..."
+                        variant="label-hidden"
+                        address-lookup-label="Address Search"
+                        street-label="Street"
+                        city-label="City/Suburb"
+                        province-label="State"
+                        postal-code-label="Postcode"
+                        country-label="Country"
+                        street={addressData.street}
+                        city={addressData.city}
+                        province={addressData.state}
+                        postal-code={addressData.postalCode}
+                        country={addressData.country}
+                        onchange={handleAddressLookupChange} 
+                        required={isAddressRequired}>
+                    </lightning-input-address>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Without Card Wrapper (embedded use) -->
+    <template if:true={hideCard}>
+        <div>
+            <template if:true={showTitle}>
+                <h3 class="slds-text-heading_small slds-m-bottom_small">{title}</h3>
+            </template>
+
+            <!-- Validation Error Messages -->
+            <!-- COMMENTED OUT: Pending UI/UX alignment - errors shown in parent toast only -->
+            <!-- Error tracking is still active in JS, just not displayed inline -->
+            <!-- To re-enable: uncomment this section after UI/UX review -->
+            <!--
+            <template if:true={shouldShowValidationErrors}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_medium" role="alert">
+                    <span class="slds-icon_container slds-m-right_x-small">
+                        <lightning-icon icon-name="utility:error" size="x-small" variant="error"></lightning-icon>
+                    </span>
+                    <div class="slds-text-body_small">
+                        <strong>Address Validation Error:</strong><br/>
+                        {validationErrorMessage}
+                    </div>
+                </div>
+            </template>
+            -->
+
+            <!-- Address Form -->
+            <lightning-input-address
+                show-address-lookup="true"
+                address-lookup-placeholder="Start typing..."
+                variant="label-hidden"
+                address-lookup-label="Address Search"
+                street-label="Street"
+                city-label="City/Suburb"
+                province-label="State"
+                postal-code-label="Postcode"
+                country-label="Country"
+                street={addressData.street}
+                city={addressData.city}
+                province={addressData.state}
+                postal-code={addressData.postalCode}
+                country={addressData.country}
+                onchange={handleAddressLookupChange}
+                class="no-padding"
+                required={isAddressRequired}>
+            </lightning-input-address>
+        </div>
+    </template>
+</template>

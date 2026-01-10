@@ -1,0 +1,252 @@
+<!-- organisationGeneralInfo.html -->
+<template>
+    <!-- Using SLDS v2 Accordion for collapsible sections -->
+    
+    <div class="slds-accordion">
+        
+        <lightning-accordion allow-multiple-sections-open
+                            active-section-name={sectionsExpanded}> 
+                            <!-- onsectiontoggle={handleSectionToggle} -->
+            <lightning-accordion-section name="NamesType" label="Names & Type"  class="customheader">
+                
+                <div class="slds-form slds-form-element_stacked">
+                    <div class="slds-grid slds-gutters slds-p-vertical_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-form-element">
+                                <template if:false={isReadOnly}>
+                                    <abbr title="required" class="slds-required">*</abbr>
+                                </template>
+                                <label class="slds-form-element__label">Entity Name</label>
+                                        <lightning-helptext content="Contact support to edit"></lightning-helptext>
+                                <div class="slds-form-element__control">
+                                    <template if:true={isReadOnly}> 
+                                        <div class="slds-form-element__static slds-form-element_readonly">{accountData.legalName}</div>
+                                    </template>
+                                    <template if:false={isReadOnly}>
+                                        <lightning-input type="text" variant="label-hidden" value={editData.legalName} onchange={handleFieldChange} data-field="legalName"></lightning-input>
+                                    </template>                              
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-form-element">
+                                <template if:true={isEditModeState}>
+                                    <abbr title="required" class="slds-required">*</abbr>
+                                </template>
+                                
+                                <label class="slds-form-element__label">Business Name</label>
+                                <div class="slds-form-element__control">
+                                    <template if:false={isEditModeState}>
+                                        <div class="slds-form-element__static slds-form-element_readonly">{accountData.businessName}</div>
+                                    </template>
+                                    <template if:true={isEditModeState}>
+                                        <lightning-input type="text" variant="label-hidden" value={editData.businessName} onchange={handleFieldChange} data-field="businessName"></lightning-input>
+                                    </template>                                      
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slds-grid slds-gutters slds-p-vertical_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-form-element">
+                                <span class="slds-form-element__label">Organisation Type</span>
+                                <div class="slds-form-element__control">
+                                    <template if:false={isEditModeState}>
+                                        <div class="slds-form-element__static slds-form-element_readonly">{accountData.organisationTypeName}</div>
+                                    </template>
+                                    <template if:true={isEditModeState}>
+                                        <c-terminology-selector label="Organisation Type" variant="label-hidden" value-set-id="OrganisationType" 
+                                            data-field="organisationType" placeholder="Start typing to search" 
+                                            onready={handleChildReady} onselectionchange={handleFieldChange} onpicklistvalidation={handlePicklistValidation}>
+                                        </c-terminology-selector>
+            
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-form-element">
+                                <span class="slds-form-element__label">TH Organisation ID</span>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-form-element__static slds-form-element_readonly">{accountData.thOrganisationId}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </lightning-accordion-section>
+            <lightning-accordion-section name="AddressDetails" label="Address Details" class="customheader">
+                <!-- Address Details Section -->
+                <template if:false={isEditModeState}>
+                    <div class="slds-form slds-form-element_stacked">
+                        <div class="slds-grid slds-gutters slds-p-vertical_small">
+                            <div class="slds-col slds-size_1-of-2">
+                                <div class="slds-form-element">
+                                    <label class="slds-form-element__label">Physical Address</label>
+                                    <div class="slds-form-element__control">
+                                        <div class="slds-form-element__static slds-form-element_readonly">{accountData.physicalAddress}</div> 
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <div class="slds-form-element">
+                                    <label class="slds-form-element__label">Mailing Address</label>
+                                    <div class="slds-form-element__control">
+                                        <div class="slds-form-element__static slds-form-element_readonly">{accountData.mailingAddress}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>      
+                    </div>
+                </template>
+                <template if:true={isEditModeState}>
+                    <div class="slds-grid slds-gutters slds-p-vertical_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-address
+                                    address-label="Physical Address"
+                                    street-label="Billing Street"
+                                    city-label="Billing City"
+                                    country-label="Billing Country"
+                                    province-label="Billing State/Province"
+                                    postal-code-label="Billing Zip/Postal Code"
+                                    street={editData.billingAddress.street}
+                                    city={editData.billingAddress.city}
+                                    country={editData.billingAddress.country}
+                                    province={editData.billingAddress.state}
+                                    postal-code={editData.billingAddress.postalCode}
+                                    data-field="billingAddress"
+                                    onchange={handleFieldChange}>
+                            </lightning-input-address>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-address
+                                    address-label="Mailing Address"
+                                    street-label="Shipping Street"
+                                    city-label="Shipping City"
+                                    country-label="Shipping Country"
+                                    province-label="Shipping State/Province"
+                                    postal-code-label="Shipping Zip/Postal Code"
+                                    street={editData.shippingAddress.street}
+                                    city={editData.shippingAddress.city}
+                                    country={editData.shippingAddress.country}
+                                    province={editData.shippingAddress.state}
+                                    postal-code={editData.shippingAddress.postalCode}
+                                    data-field="shippingAddress"
+                                    onchange={handleFieldChange}>
+                            </lightning-input-address>
+                        </div>
+                    </div>
+                </template>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="ContactDetails" label="Contact Details" class="customheader">
+                <!-- Contact Details Section -->
+                <div class="slds-form slds-form-element_stacked">
+                    <div class="slds-grid slds-gutters slds-p-vertical_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label">Phone Number</label>
+                                <div class="slds-form-element__control">
+                                    <template if:false={isEditModeState}>
+                                        <div class="slds-form-element__static slds-form-element_readonly">{accountData.phone}</div>
+                                    </template>
+                                    <template if:true={isEditModeState}>
+                                        <lightning-input variant="label-hidden" type="tel" value={editData.phone} onchange={handleFieldChange} data-field="phone"></lightning-input>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label">Fax Number</label>
+                                <div class="slds-form-element__control">
+                                    <template if:false={isEditModeState}>
+                                        <div class="slds-form-element__static slds-form-element_readonly">{accountData.fax}</div>
+                                    </template>
+                                    <template if:true={isEditModeState}>
+                                        <lightning-input variant="label-hidden" type="tel" value={editData.fax} onchange={handleFieldChange} data-field="fax"></lightning-input>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                  
+                    <div class="slds-grid slds-gutters slds-p-vertical_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label">Email</label>
+                                <div class="slds-form-element__control">
+                                    <template if:false={isEditModeState}>
+                                        <div class="slds-form-element__static slds-form-element_readonly">{accountData.email}</div>
+                                    </template>
+                                    <template if:true={isEditModeState}>
+                                        <lightning-input variant="label-hidden" type="email" value={editData.email} onchange={handleFieldChange} data-field="email"></lightning-input>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label">Website</label>
+                                <div class="slds-form-element__control">
+                                    <template if:false={isEditModeState}>
+                                        <div class="slds-form-element__static slds-form-element_readonly">{accountData.website}</div>
+                                    </template>
+                                    <template if:true={isEditModeState}>
+                                        <lightning-input variant="label-hidden" type="url" value={editData.website} onchange={handleFieldChange} data-field="website"></lightning-input>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                   
+                </div>
+            </lightning-accordion-section>
+            <lightning-accordion-section name="Settings" label="Settings" class="customheader">
+                    <!-- Settings Section -->
+                <div class="slds-form slds-form-element_stacked">
+                    <div class="slds-grid slds-gutters slds-p-vertical_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-form-element"> 
+                                <template if:false={isReadOnly}>
+                                    <abbr title="required" class="slds-required">*</abbr>
+                                </template>
+                                <label class="slds-form-element__label">Organisation Country</label>
+                                    <lightning-helptext content="Contact support to edit"></lightning-helptext>
+                                <div class="slds-form-element__control">
+                                    <template if:true={isReadOnly}> 
+                                        <div class="slds-form-element__static">{accountData.organisationCountryName}</div>
+                                    </template>
+                                    <template if:false={isReadOnly}>
+                                       <c-terminology-selector label="Organisation Country" variant="label-hidden" value-set-id="OrganisationCountry" 
+                                            data-field="organisationCountry" placeholder="Start typing to search" 
+                                            onready={handleChildReady} onselectionchange={handleFieldChange} onpicklistvalidation={handlePicklistValidation}>
+                                        </c-terminology-selector>
+                                    </template>
+                                </div>                               
+                            </div>  
+                        </div>
+                    </div>                    
+                </div>
+            </lightning-accordion-section>
+        </lightning-accordion>
+        <lightning-card>
+            
+            <template if:true={isEditModeState}>
+                <div class="slds-p-around_small slds-grid slds-grid_align-end ">
+                    <lightning-button variant="neutral" label="Cancel" data-id="CancelButton" onclick={handleCancelClick}></lightning-button>
+                    <lightning-button variant="brand" label="Save" class="slds-m-left_small" data-id="SaveButton" onclick={handleSaveClick} disabled={isInValidInput}></lightning-button>
+                </div>
+            </template>
+       
+        </lightning-card>
+       
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <div class="slds-is-relative slds-m-top_large">
+                <lightning-spinner alternative-text="Saving..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+    </div>
+</template>

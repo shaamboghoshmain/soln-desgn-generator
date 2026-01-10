@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ValidateRoundDurationUnitBlankForNonCycl</fullName>
+    <active>true</active>
+    <description>Validate Round Duration Unit is blank if Round Cycle is Non-Cyclical</description>
+    <errorConditionFormula>AND(
+    NOT($Permission.SkipAllValidationRules),
+    TEXT(RoundCycle__c) = &quot;Non-Cyclical&quot;,
+    NOT(ISPICKVAL(RoundDurationUnit__c, &quot;&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>RoundDurationUnit__c</errorDisplayField>
+    <errorMessage>Duration Unit must be blank if Round Cycle is “Non-cyclical”</errorMessage>
+</ValidationRule>

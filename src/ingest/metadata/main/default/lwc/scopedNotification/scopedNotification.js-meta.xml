@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Scoped Notification</masterLabel>
+    <description>Reusable component to display scoped notification messages with configurable types (info, success, warning, error), icons, and themes. Can be embedded in LWC parent components and Flow screens. Supports Custom Labels for internationalization.</description>
+    <targets> 
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="template" type="String" label="Notification Template" description="The notification type/template: base,info, success, warning, or error" default="info" />
+            <property name="message" type="String" label="Message" description="The notification message text to display (supports Custom Labels like {!$Label.LabelName})" required="true" />
+            <property name="iconSize" type="String" label="Icon Size" description="The size of the notification icon: x-small, small, medium, or large" default="small" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

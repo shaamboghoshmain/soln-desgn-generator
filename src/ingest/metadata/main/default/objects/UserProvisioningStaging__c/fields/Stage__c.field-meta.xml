@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stage__c</fullName>
+    <description>Drive orchestration and guardrails</description>
+    <label>Stage</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Create User in IDP</fullName>
+                <default>false</default>
+                <label>Create User in IDP</label>
+            </value>
+            <value>
+                <fullName>User Created in IDP</fullName>
+                <default>false</default>
+                <label>User Created in IDP</label>
+            </value>
+            <value>
+                <fullName>Create Person Account</fullName>
+                <default>false</default>
+                <label>Create Person Account</label>
+            </value>
+            <value>
+                <fullName>Create User in HC</fullName>
+                <default>false</default>
+                <label>Create User in HC</label>
+            </value>
+            <value>
+                <fullName>Update User Persona</fullName>
+                <default>false</default>
+                <label>Update User Persona</label>
+            </value>
+            <value>
+                <fullName>Create HC Provider</fullName>
+                <default>false</default>
+                <label>Create HC Provider</label>
+            </value>
+            <value>
+                <fullName>User Activated in IDP</fullName>
+                <default>false</default>
+                <label>User Activated in IDP</label>
+            </value>
+            <value>
+                <fullName>Send Welcome Email</fullName>
+                <default>false</default>
+                <label>Send Welcome Email</label>
+            </value>
+            <value>
+                <fullName>Completed</fullName>
+                <default>false</default>
+                <label>Completed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

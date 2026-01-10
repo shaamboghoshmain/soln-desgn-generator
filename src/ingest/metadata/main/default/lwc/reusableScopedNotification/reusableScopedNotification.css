@@ -1,0 +1,9 @@
+/*
+ * reusableScopedNotification.css
+ * Custom styles for reusable scoped notification component
+ */
+
+/* Preserve line breaks in message text */
+.message-text {
+    white-space: pre-line;
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ColumnSize__c</fullName>
+    <description>Defines the column size for the field in the UI using a numeric value (1-10) that represents columns in a 12-column grid. Leave blank for auto-sizing. Valid range: 1-10.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Specify column width (1-10) for the 12-column grid. Examples: 2 (compact, 16.67%), 3 (small, 25%), 4 (medium, 33.33%), 6 (large, 50%). Leave blank for auto-sizing.</inlineHelpText>
+    <label>Column Size</label>
+    <precision>2</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

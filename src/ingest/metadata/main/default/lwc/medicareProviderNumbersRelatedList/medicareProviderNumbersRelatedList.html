@@ -1,0 +1,22 @@
+<!--
+    medicareProviderNumbersRelatedList.html
+    DESCRIPTION:
+    Displays Medicare Provider Numbers for a User Account with filtering by tenant and IdType.
+-->
+<template>
+    <c-reusable-record-list-component
+        records={identifiers}
+        field-to-title-mapping={fieldToTitleMapping}
+        related-list-title="Medicare Provider Numbers"
+        related-list-icon="standard:identifier">
+        
+        <!-- Actions Slot: New Button -->
+        <div slot="actions">
+            <lightning-button 
+                label="New" 
+                onclick={handleNewRecord}
+                disabled={isLoading}>
+            </lightning-button>
+        </div>
+    </c-reusable-record-list-component>
+</template>

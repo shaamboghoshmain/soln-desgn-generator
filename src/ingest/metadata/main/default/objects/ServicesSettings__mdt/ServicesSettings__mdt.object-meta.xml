@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Custom metadata to access configuration details for various external service integrations from a single, well-structured, and manageable source,</description>
+    <label>Services Settings</label>
+    <pluralLabel>Services Settings</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

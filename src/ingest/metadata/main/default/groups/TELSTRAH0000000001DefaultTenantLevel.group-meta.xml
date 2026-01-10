@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Group xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>This is the default tenant-level public group used to share all records in this tenant.</description>
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <name>TELSTRAH0000000001DefaultTenantLevel</name>
+</Group>

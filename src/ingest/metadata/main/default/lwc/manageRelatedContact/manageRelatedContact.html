@@ -1,0 +1,241 @@
+<!-- ManageRelatedContact.html -->
+<template>
+
+    <!-- With Card Wrapper (standalone use) -->
+    <template if:false={hideCard}>
+        <div class="slds-card" >
+            <template if:true={showTitle}>
+            <div class="slds-card__header slds-grid">
+                <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                    <div class="slds-media__body">
+                        <h2 class="slds-card__header-title">
+                            <span class="slds-text-heading_small">{title}</span>
+                        </h2>
+                    </div>
+                </header>
+            </div>
+            </template>
+            <div class="slds-card__body slds-card__body_inner">
+
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-text-align_center slds-p-around_medium">
+                    <lightning-spinner
+                        alternative-text="Loading contact..."
+                        size="small">
+                    </lightning-spinner>
+                    <p class="slds-m-top_small">Loading contact...</p>
+                </div>
+            </template>
+
+            <!-- Contact Form -->
+            <template if:false={isLoading}>
+
+
+                <!-- Contact Information Section -->
+                <div class="slds-section slds-is-open slds-m-bottom_medium"  >
+                    <h3 class="slds-section__title slds-theme_shade">
+                        <span class="slds-text-heading_small slds-p-horizontal_small">Contact Information</span>
+                    </h3>
+
+                    <div  lwc:ref = "ManageContactForm" class="slds-section__content slds-p-horizontal_small">
+                        <!-- First Row: Name and Relationship -->
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                                <lightning-input
+                                    type="text"
+                                    label="First Name"
+                                    value={contactData.firstName}
+                                    onchange={handleContactFieldChange}
+                                    data-field="firstName">
+                                </lightning-input>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                                <lightning-input
+                                    type="text"
+                                    label="Last Name"
+                                    required={isFieldRequired}
+                                    value={contactData.lastName}
+                                    onchange={handleContactFieldChange}
+                                    data-field="lastName">
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                                <c-terminology-selector
+                                    lwc:ref="relationshipSelector"
+                                    value-set-id="related-person-relationship-type-1"
+                                    label="Relationship"
+                                    placeholder="Select Relationship"
+                                    onselectionchange={handleRelationshipFieldChange}
+                                    help-text="Choose your relationship"
+                                    data-field="relationship"
+                                
+                                    required={isFieldRequired}>
+
+                                </c-terminology-selector>
+                            </div>
+                       </div>
+
+                        <!-- Second Row: Contact Numbers and Email -->
+                        <div class="slds-grid slds-wrap slds-gutters slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                                <lightning-input
+                                    type="tel"
+                                    label="Primary Contact Number"
+                                    value={contactData.primaryPhone}
+                                    required={isFieldRequired}
+                                    onchange={handleContactFieldChange}
+                                    data-field="primaryPhone">
+                                </lightning-input>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                                <lightning-input
+                                    type="tel"
+                                    label="Alternate Contact Number"
+                                    value={contactData.alternatePhone}
+                                    onchange={handleContactFieldChange}
+                                    data-field="alternatePhone">
+                                </lightning-input>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                                <lightning-input
+                                    type="email"
+                                    label="Email"
+                                    value={contactData.email}
+                                    onchange={handleContactFieldChange}
+                                    data-field="email">
+                                </lightning-input>
+                            </div>
+                        </div>
+
+                        <!-- Third Row: Address Component -->
+                        <div class="slds-m-top_small">
+                            <!-- Reused Address LWC Component -->
+                            <!-- suppress-inline-errors prevents duplicate error messages (errors shown at top of this component instead) -->
+                            <!-- hide-card="true" removes card wrapper for seamless embedding -->
+                            <c-manage-address
+                                lwc:ref="ManageAddressForm"
+                                person-account-id={personAccountId}
+                                suppress-inline-errors="true"
+                                hide-card="true">
+                            </c-manage-address>
+                        </div>
+                    </div>
+                </div>
+               <!--- <lightning-button label="Save" onclick={saveRelatedContact}></lightning-button> -->
+
+            </template>
+        </div>
+    </div>
+    </template>
+
+    <!-- Without Card Wrapper (embedded use) -->
+    <template if:true={hideCard}>
+        <div>
+            <template if:true={showTitle}>
+                <h3 class="slds-text-heading_small slds-m-bottom_small">{title}</h3>
+            </template>
+
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-text-align_center slds-p-around_medium">
+                    <lightning-spinner
+                        alternative-text="Loading contact..."
+                        size="small">
+                    </lightning-spinner>
+                    <p class="slds-m-top_small">Loading contact...</p>
+                </div>
+            </template>
+
+            <!-- Contact Form -->
+            <template if:false={isLoading}>
+
+                <div lwc:ref="ManageContactForm">
+                    <!-- First Row: Name and Relationship -->
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                            <lightning-input
+                                type="text"
+                                label="First Name"
+                                value={contactData.firstName}
+                                onchange={handleContactFieldChange}
+                                data-field="firstName">
+                            </lightning-input>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                            <lightning-input
+                                type="text"
+                                label="Last Name"
+                                required={isFieldRequired}
+                                value={contactData.lastName}
+                                onchange={handleContactFieldChange}
+                                data-field="lastName">
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                            <c-terminology-selector
+                                lwc:ref="relationshipSelector"
+                                value-set-id="related-person-relationship-type-1"
+                                label="Relationship"
+                                placeholder="Select Relationship"
+                                onselectionchange={handleRelationshipFieldChange}
+                                help-text="Choose your relationship"
+                                required={isFieldRequired}>
+
+                            </c-terminology-selector>
+                        </div>
+                   </div>
+
+                    <!-- Second Row: Contact Numbers and Email -->
+                    <div class="slds-grid slds-wrap slds-gutters slds-m-top_small">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                            <lightning-input
+                                type="tel"
+                                label="Primary Contact Number"
+                                value={contactData.primaryPhone}
+                                required={isFieldRequired}
+                                onchange={handleContactFieldChange}
+                                data-field="primaryPhone">
+                            </lightning-input>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                            <lightning-input
+                                type="tel"
+                                label="Alternate Contact Number"
+                                value={contactData.alternatePhone}
+                                onchange={handleContactFieldChange}
+                                data-field="alternatePhone">
+                            </lightning-input>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                            <lightning-input
+                                type="email"
+                                label="Email"
+                                value={contactData.email}
+                                onchange={handleContactFieldChange}
+                                data-field="email">
+                            </lightning-input>
+                        </div>
+                    </div>
+
+                    <!-- Third Row: Address Component -->
+                    <div class="slds-m-top_small">
+                        <c-manage-address
+                            lwc:ref="ManageAddressForm"
+                            person-account-id={personAccountId}
+                            suppress-inline-errors="true"
+                            hide-card="true">
+                        </c-manage-address>
+                    </div>
+                </div>
+
+            </template>
+        </div>
+    </template>
+</template>

@@ -1,0 +1,36 @@
+<!--
+  identifierListViewActions.html
+
+  PURPOSE
+  - Template for Identifier list view actions. Renders:
+    - Optional "New" action (guarded by {showNew}) that opens the standard New modal
+      for the configured object/record type.
+    - "Active Proda Devices" action that invokes the public method of the embedded
+      child `c-activate-proda-device` to open its modal.
+
+  IMPORTANT DETAILS
+  - The child component is included with data-id="activateProdaDevice" so the
+    controller can locate it and call its @api method `handleAddNewDevice()`.
+  - The object API name comes from design property `objectApiName` (or can be
+    overridden via `targetObjectApiName` when set in code).
+-->
+<template>    
+    <div class="slds-grid slds-grid_align-end slds-m-bottom_medium">
+        <div class="actionsWrapper resize-reflow_max-width-100 slds-col slds-no-flex slds-grid slds-align-top slds-p-bottom--xx-small">           
+            <ul id="visible-actions" class="branding-actions slds-button-group slds-m-left--xx-small resize-reflow_flex-wrap oneActionsRibbon forceActionsContainer" lwc-bbqdsgjtbq="">                
+                <template if:true={showNew}>
+                    <li class="slds-button slds-button--neutral slds-button_neutral">
+                        <div title="New" class="slds-p-left_medium slds-p-right_medium" onclick={handleNew}>New</div>                 
+                    </li>                
+                </template>
+                <template if:true={showNewDevice}> 
+                 <li class="slds-button slds-button--neutral slds-button_neutral">
+                     <div title="NewDevice" class="slds-p-left_medium slds-p-right_medium" onclick={handleActiveProdaDevices}>New Device</div>  
+                 </li>
+                 </template>
+            </ul>
+            <c-activate-proda-device data-id="activateProdaDevice" showbutton="false"></c-activate-proda-device>
+            <c-add-identifier-form data-id="addIdentifierForm"></c-add-identifier-form>                            
+        </div>    
+    </div>    
+</template>

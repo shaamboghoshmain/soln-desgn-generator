@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CreatedHealthCloudUser__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Set when the Salesforce User is created.</description>
+    <label>Created HealthCloud User</label>
+    <referenceTo>User</referenceTo>
+    <relationshipName>UserProvisioningStaging</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

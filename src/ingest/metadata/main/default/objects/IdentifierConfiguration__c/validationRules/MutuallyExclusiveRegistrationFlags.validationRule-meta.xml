@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MutuallyExclusiveRegistrationFlags</fullName>
+    <active>true</active>
+    <description>Ensures that only one of Verify or Retrieve can be checked at a time. Both flags cannot be active simultaneously.</description>
+    <errorConditionFormula>AND(
+    NOT($Permission.SkipAllValidationRules),
+    AND(Verify__c, Retrieve__c)
+)</errorConditionFormula>
+    <errorDisplayField>Verify__c</errorDisplayField>
+    <errorMessage>Only one registration action can be enabled at a time. Please choose either &quot;Verify&quot; or &quot;Retrieve&quot;, but not both.</errorMessage>
+</ValidationRule>

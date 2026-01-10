@@ -1,0 +1,220 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <Nebula-logger></Nebula-logger>
+    <lightning-card title="Terminology Picklist Selection" icon-name="standard:picklist">
+            <div class="slds-var-p-around_medium terminology-card-body">
+                <!-- Value Set ID Input -->
+                <div class="slds-form-element">
+                    <lightning-input
+                        type="search"
+                        label="Value Set ID"
+                        value={valueSetId}
+                        oncommit={handleValueSetIdChange}
+                        placeholder="e.g., marital-status"
+                        required>
+                    </lightning-input>
+                </div>
+                
+                <!-- Picklist Options -->
+                <div class="slds-var-p-vertical_medium" if:true={options.length}>
+                    <div class="slds-form-element">
+                        <div class="slds-size_1-of-1 slds-is-relative slds-form-element__control terminology-form-control">
+                            <!-- Search Input -->
+                            <div class="slds-size_1-of-1 slds-is-relative slds-input-has-icon slds-input-has-icon_right terminology-input-container">
+                                <lightning-input
+                                    type="search"
+                                    placeholder="Search Code Set Bundle Names..."
+                                    label="Code Set Bundle Name"
+                                    value={inputDisplayValue}
+                                    onchange={handleSearchInput}
+                                    onfocus={handleInputFocus}>
+                                </lightning-input>
+                            </div>
+                            
+                            <!-- Options Dropdown -->
+                            <div class="slds-show slds-var-m-top_xx-small slds-size_1-of-1 slds-is-relative dropdown-container" if:true={shouldShowDropdown}>
+                                <div class="slds-dropdown terminology-dropdown" role="listbox">
+                                <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                    <!-- Show More Results Option -->
+                                    <li role="presentation" if:true={hasMoreResults}>
+                                        <div class="slds-size_1-of-1 slds-media slds-listbox__option slds-listbox__option_entity terminology-listbox-option" 
+                                             role="option" 
+                                             onclick={showLookupModal}>
+                                            <span class="slds-media__figure slds-listbox__option-icon">
+                                                <span class="slds-icon_container">
+                                                    <lightning-icon icon-name="utility:search" size="x-small"></lightning-icon>
+                                                </span>
+                                            </span>
+                                            <span class="slds-size_1-of-1 slds-media__body terminology-media-body">
+                                                <span class="slds-show option-text">
+                                                    Show more results for "{searchTerm}"
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                    
+                                    <template for:each={filteredOptions} for:item="option">
+                                        <li role="presentation" key={option.value}>
+                                            <div class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta terminology-listbox-option" 
+                                                 role="option" 
+                                                 onclick={handleOptionSelect} 
+                                                 data-value={option.value}>
+                                                <span class="slds-media__figure slds-listbox__option-icon">
+                                                    <span class="slds-icon_container">
+                                                        <lightning-icon icon-name="standard:picklist" size="x-small"></lightning-icon>
+                                                    </span>
+                                                </span>
+                                                <span class="slds-media__body terminology-media-body">
+                                                    <span class="slds-show option-text">{option.label}</span>
+                                                    <span class="slds-listbox__option-meta">
+                                                        Version: {option.valueSetVersion} | Current: {option.currentVersion}
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Loading Spinner -->
+            <div class="slds-var-p-vertical_medium" if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading options..." size="small"></lightning-spinner>
+            </div>
+            
+            <!-- Error Message -->
+            <div class="slds-var-p-vertical_medium" if:true={error}>
+                <div class="slds-alert slds-alert_error" role="alert">
+                    <span class="slds-assistive-text">error</span>
+                    <lightning-icon icon-name="utility:error" size="x-small" class="slds-var-m-right_x-small"></lightning-icon>
+                    <h2>{error}</h2>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+    
+    <!-- Lookup Modal -->
+    <template if:true={showModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close" 
+                            title="Close" 
+                            onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium slds-hyphenate">Advanced Search</h2>
+                </header>
+                
+                <!-- Modal Body -->
+                <div class="slds-modal__content terminology-modal-content">
+                    <!-- Fixed Header Section -->
+                    <div class="modal-header-section">
+                        <!-- Search Input -->
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label">Search Name</label>
+                            <div class="slds-form-element__control">
+                                <div class="slds-input-has-icon slds-input-has-icon_right">
+                                    <lightning-input
+                                        type="search"
+                                        placeholder="Search for CodeSetBundle names..."
+                                        value={modalSearchTerm}
+                                        onchange={handleModalSearchChange}>
+                                    </lightning-input>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Results Summary -->
+                        <div class="slds-text-body_small modal-results-summary">
+                            {paginationInfo} 
+                        </div>
+                    </div>
+                    
+                    <!-- Scrollable Content Section -->
+                    <div class="modal-scrollable-content">
+                        <!-- Loading Overlay -->
+                        <div class="slds-grid slds-media_center slds-grid_align-center slds-is-absolute modal-loading-overlay" if:true={modalLoading}>
+                            <lightning-spinner alternative-text="Searching..." size="small"></lightning-spinner>
+                        </div>
+                        
+                        <!-- Results Table or No Results Message -->
+                        <div class="slds-is-relative modal-table-container" if:false={hasNoResults}>
+                            <lightning-datatable
+                                data={modalResults}
+                                columns={modalColumns}
+                                key-field="Id"
+                                onrowselection={handleRowSelection}
+                                max-row-selection="1"
+                                selected-rows={selectedRows}>
+                            </lightning-datatable>
+                        </div>
+                        
+                        <!-- No Results Message -->
+                        <div class="slds-var-p-vertical_large slds-text-align_center" if:true={hasNoResults}>
+                            <div class="slds-alert slds-alert_info" role="alert">
+                                <span class="slds-assistive-text">info</span>
+                                <div class="slds-grid slds-grid_align-center slds-grid_vertical-align-center">
+                                    <lightning-icon icon-name="utility:info" size="x-small" class="slds-var-m-right_x-small"></lightning-icon>
+                                    <h2>{noResultsMessage}</h2>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pagination Controls -->
+                        <div class="slds-var-p-vertical_medium" if:true={modalResults.length}>
+                            <div class="slds-grid slds-grid_align-center slds-grid_vertical-align-center">
+                                <div class="slds-col slds-grow-none">
+                                    <lightning-button 
+                                        label="Previous" 
+                                        onclick={goToPreviousPage}
+                                        variant="neutral"
+                                        disabled={isPreviousDisabled}
+                                        icon-name="utility:chevronleft">
+                                    </lightning-button>
+                                </div>
+                                <div class="slds-col slds-grow-none slds-var-m-horizontal_small">
+                                    <span class="slds-text-body_small">
+                                        Page {currentPage} of {totalPages}
+                                    </span>
+                                </div>
+                                <div class="slds-col slds-grow-none">
+                                    <lightning-button 
+                                        label="Next" 
+                                        onclick={goToNextPage}
+                                        variant="neutral"
+                                        disabled={isNextDisabled}
+                                        icon-name="utility:chevronright"
+                                        icon-position="right">
+                                    </lightning-button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer">
+                    <lightning-button 
+                        label="Cancel" 
+                        onclick={closeModal}
+                        variant="neutral"
+                        class="slds-var-m-right_small">
+                    </lightning-button>
+                    <lightning-button 
+                        label="Select" 
+                        onclick={confirmModalSelection}
+                        variant="brand"
+                        disabled={isSelectDisabled}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" onclick={handleBackdropClick}></div>
+    </template>
+</template>

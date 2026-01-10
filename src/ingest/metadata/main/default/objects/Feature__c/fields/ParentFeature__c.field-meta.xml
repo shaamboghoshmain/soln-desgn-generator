@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ParentFeature__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Reference to the parent Feature. This is used to represent Feature hierarchy.</description>
+    <label>Parent Feature</label>
+    <referenceTo>Feature__c</referenceTo>
+    <relationshipLabel>Child Features</relationshipLabel>
+    <relationshipName>ChildFeatures</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

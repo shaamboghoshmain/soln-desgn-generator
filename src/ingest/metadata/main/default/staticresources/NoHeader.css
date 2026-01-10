@@ -1,0 +1,11 @@
+.header{
+    display:none;
+}
+.slds-template_default, .slds-template--default{
+    padding:0;
+}
+/* Target the flexipage header component */
+c-app_flexipage-header,
+app_flexipage-header{
+    margin: 0 !important;
+}

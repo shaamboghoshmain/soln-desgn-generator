@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>ManagePseudonymPermission</name>
+    </customPermissions>
+    <description>Packages Permission set to provide access to all the new components involved in patient&apos;s pseudonym</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Contact.PseudonymousName__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>PersonName.MiddleName__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Manage Patient Pseudonym Base</label>
+</PermissionSet>

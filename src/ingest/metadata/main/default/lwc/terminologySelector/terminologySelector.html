@@ -1,0 +1,261 @@
+<!-- Clean terminology selector without card wrapper -->
+<template>
+    <nebula-logger></nebula-logger>
+
+    <!-- Main container - clean div without card -->
+    <div class="terminology-selector">
+
+        <!-- EXACT COPY of original structure -->
+        <div class="slds-form-element">
+          <!---  <template if:true={required}>
+        <div class="slds-var-m-bottom_xx-small">
+                    <abbr class="slds-required" title="required">*</abbr>
+                    <span>{label}</span>
+                    <template if:true={helpText}>
+                        <lightning-helptext content={helpText} class="slds-m-left_xx-small"></lightning-helptext>
+                    </template>
+                </div>
+            </template>-->
+            
+            <div class="slds-is-relative terminology-form-control">
+                <lightning-input
+                    type="text"
+                    label={label}
+                    placeholder={placeholder}
+                    value={inputDisplayValue}
+                    disabled={disabled}
+                    variant={variant}
+                    field-level-help={helpTextForInput}
+                    onchange={handleSearchInput}
+                    onfocus={handleInputFocus}
+                    onblur={handleInputBlur}
+                    onkeydown={handleInputKeyDown}
+                    data-required={required}
+                    required={required}
+                    aria-activedescendant={activeDescendantId}
+                    class="terminology-input">
+                </lightning-input>
+
+                <!-- Clear Selection Button -->
+                <template if:true={selectedValue}>
+                    <button
+                        class="slds-button slds-button_icon slds-input__icon slds-input__icon_right terminology-clear-btn slds-p-top_xx-small"
+                        title="Clear selection"
+                        onclick={handleClearSelection}>
+                        <lightning-icon icon-name="utility:clear" size="x-small"></lightning-icon>
+                        <span class="slds-assistive-text">Clear selection</span>
+                    </button>
+                </template>
+
+                <!-- Options Dropdown - EXACT COPY from original -->
+                <div class="slds-show slds-var-m-top_xx-small slds-size_1-of-1 slds-is-relative dropdown-container" if:true={shouldShowDropdown}>
+                    <div class="slds-dropdown slds-dropdown_length-5 terminology-dropdown" role="listbox">
+                        <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+
+                            <!-- Show More Results Option -->
+                            <li role="presentation" if:true={hasMoreResults}>
+                                <div class="slds-size_1-of-1 slds-media slds-listbox__option slds-listbox__option_entity terminology-listbox-option"
+                                     role="option"
+                                     onclick={showAdvancedSearch}
+                                     onmousedown={handleOptionMouseDown}>
+                                    <span class="slds-media__figure slds-listbox__option-icon">
+                                        <span class="slds-icon_container">
+                                            <lightning-icon icon-name="utility:search" size="x-small"></lightning-icon>
+                                        </span>
+                                    </span>
+                                    <span class="slds-size_1-of-1 slds-media__body terminology-media-body">
+                                        <span class="slds-show option-text">
+                                            Show more results for "{searchTerm}"
+                                        </span>
+                                    </span>
+                                </div>
+                            </li>
+
+                            <template for:each={filteredOptions} for:item="option" for:index="optionIndex">
+                                <li role="presentation" key={option.value}>
+                                    <div class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta terminology-listbox-option"
+                                         role="option"
+                                         id={option.optionId}
+                                         data-index={optionIndex}
+                                         data-value={option.value}
+                                         aria-selected={option.isSelected}
+                                         onclick={handleOptionSelect}
+                                         onmousedown={handleOptionMouseDown}
+                                         onkeydown={handleOptionKeyDown}>
+                                        <span class="slds-media__figure slds-listbox__option-icon">
+                                            <span class="slds-icon_container">
+                                                <lightning-icon icon-name="standard:picklist" size="x-small"></lightning-icon>
+                                            </span>
+                                        </span>
+                                        <span class="slds-media__body terminology-media-body">
+                                            <span class="slds-show option-text">{option.label}</span>
+                                        </span>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <div class="slds-text-align_center slds-var-p-vertical_small">
+                <lightning-spinner alternative-text="Loading options..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error Message -->
+        <template if:true={error}>
+            <div class="slds-notify slds-notify_alert slds-theme_error slds-var-m-top_x-small" role="alert">
+                <span class="slds-assistive-text">Error</span>
+                <lightning-icon icon-name="utility:error" size="x-small" class="slds-var-m-right_x-small"></lightning-icon>
+                <h2>{error}</h2>
+            </div>
+        </template>
+
+        <!-- Validation Error Message -->
+        <!-- COMMENTED OUT: Pending UI/UX alignment - errors shown in parent toast only -->
+        <!-- Error tracking is still active in JS, just not displayed inline -->
+        <!-- To re-enable: uncomment this section after UI/UX review -->
+        <!--
+        <template if:true={showValidationError}>
+            <div class="slds-form-element__help slds-var-m-top_xx-small" style="color: #c23934;">
+                {validationError}
+            </div>
+        </template>
+        -->
+    </div>
+
+    <!-- Advanced Search Modal -->
+    <template if:true={showModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open terminology-modal">
+            <div class="terminology-modal-container">
+
+                <!-- Modal Header -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close"
+                            title="Close"
+                            onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium slds-hyphenate">Advanced Search</h2>
+                </header>
+
+                <!-- Modal Body -->
+                <div class="slds-modal__content terminology-modal-body">
+
+                    <!-- Search Header Section -->
+                    <div class="terminology-modal-header">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label">Search Name</label>
+                            <div class="slds-form-element__control">
+                                <lightning-input
+                                    type="search"
+                                    placeholder="Search for terminology options..."
+                                    value={modalSearchTerm}
+                                    onchange={handleModalSearchChange}>
+                                </lightning-input>
+                            </div>
+                        </div>
+
+                        <!-- Results Summary -->
+                        <div class="slds-text-body_small terminology-results-summary">
+                            {paginationInfo}
+                        </div>
+                    </div>
+
+                    <!-- Scrollable Results Section -->
+                    <div class="terminology-modal-content">
+
+                        <!-- Loading Overlay -->
+                        <template if:true={modalLoading}>
+                            <div class="slds-spinner_container terminology-modal-loading">
+                                <div class="slds-spinner slds-spinner_medium">
+                                    <span class="slds-assistive-text">Loading</span>
+                                    <div class="slds-spinner__dot-a"></div>
+                                    <div class="slds-spinner__dot-b"></div>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Results Table -->
+                        <template if:false={hasNoResults}>
+                            <lightning-datatable
+                                data={modalResults}
+                                columns={modalColumns}
+                                key-field="Id"
+                                onrowselection={handleRowSelection}
+                                max-row-selection="1"
+                                selected-rows={selectedRows}
+                                class="terminology-modal-table">
+                            </lightning-datatable>
+                        </template>
+
+                        <!-- No Results Message -->
+                        <template if:true={hasNoResults}>
+                            <div class="slds-var-p-vertical_large slds-text-align_center">
+                                <div class="slds-notify slds-notify_alert slds-theme_info" role="alert">
+                                    <span class="slds-assistive-text">Info</span>
+                                    <lightning-icon icon-name="utility:info" size="x-small" class="slds-var-m-right_x-small"></lightning-icon>
+                                    <h2>{noResultsMessage}</h2>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Pagination Controls -->
+                        <template if:true={modalResults.length}>
+                            <div class="slds-var-p-vertical_medium">
+                                <div class="slds-grid slds-grid_align-center slds-grid_vertical-align-center">
+                                    <div class="slds-col slds-grow-none">
+                                        <lightning-button
+                                            label="Previous"
+                                            onclick={goToPreviousPage}
+                                            variant="neutral"
+                                            disabled={isPreviousDisabled}
+                                            icon-name="utility:chevronleft">
+                                        </lightning-button>
+                                    </div>
+                                    <div class="slds-col slds-grow-none slds-var-m-horizontal_small">
+                                        <span class="slds-text-body_small">
+                                            Page {currentPage} of {totalPages}
+                                        </span>
+                                    </div>
+                                    <div class="slds-col slds-grow-none">
+                                        <lightning-button
+                                            label="Next"
+                                            onclick={goToNextPage}
+                                            variant="neutral"
+                                            disabled={isNextDisabled}
+                                            icon-name="utility:chevronright"
+                                            icon-position="right">
+                                        </lightning-button>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        label="Cancel"
+                        onclick={closeModal}
+                        variant="neutral"
+                        class="slds-var-m-right_small">
+                    </lightning-button>
+                    <lightning-button
+                        label="Select"
+                        onclick={confirmModalSelection}
+                        variant="brand"
+                        disabled={isSelectDisabled}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

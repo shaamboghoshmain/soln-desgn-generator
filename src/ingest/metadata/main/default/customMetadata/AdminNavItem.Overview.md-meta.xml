@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Overview</label>
+    <protected>false</protected>
+    <values>
+        <field>ComponentAPIName__c</field>
+        <value xsi:type="xsd:string">OverviewDetails</value>
+    </values>
+    <values>
+        <field>DefaultSelected__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Description__c</field>
+        <value xsi:type="xsd:string">Top Level Element for Organisation Management</value>
+    </values>
+    <values>
+        <field>IsActive__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Order__c</field>
+        <value xsi:type="xsd:double">1.0</value>
+    </values>
+    <values>
+        <field>ParametersJSON__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>RequiredPermission__c</field>
+        <value xsi:type="xsd:string">AdminConsoleOrganisationSetupAccessBase</value>
+    </values>
+    <values>
+        <field>Section__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>SubSection__c</field>
+        <value xsi:nil="true"/>
+    </values>
+</CustomMetadata>

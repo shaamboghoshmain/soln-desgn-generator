@@ -1,0 +1,16 @@
+<template>
+    <div class={computedThemeClass} role="status">
+        <div class="slds-media slds-media_center">
+            <div class="slds-media__figure">
+                <lightning-icon 
+                    icon-name={computedIconName} 
+                    size={iconSize}
+                    >
+                </lightning-icon>
+            </div>
+            <div class="slds-media__body">
+                <p>{message}</p>
+            </div>
+        </div>
+    </div>
+</template>

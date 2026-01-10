@@ -1,0 +1,68 @@
+/* organisationDetailsView.css */
+.slds-container_fluid {
+    padding: 0;
+}
+
+.slds-page-header_record-home {
+    background: #f3f3f3;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 1rem;
+}
+
+.slds-accordion__section {
+    border-top: 1px solid #e5e5e5;
+}
+
+.slds-accordion__section:first-child {
+    border-top: none;
+}
+
+/* organisationGeneralInfo.css */
+.slds-form_horizontal .slds-form-element {
+    margin-bottom: 0.75rem;
+}
+
+.slds-form-element__static {
+    min-height: calc(1.875rem + 2px);
+    display: flex;
+    align-items: center;
+}
+
+/* reusableRelatedList.css */
+.slds-card {
+    margin-bottom: 1rem;
+}
+
+.slds-table_striped tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3;
+}
+
+.slds-card__footer {
+    text-align: centre;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #e5e5e5;
+}
+
+/* Responsive Design for Mobile */
+@media (max-width: 480px) {
+    .slds-form_horizontal .slds-form-element__label {
+        float: none;
+        width: 100%;
+        margin-bottom: 0.25rem;
+    }
+    
+    .slds-form_horizontal .slds-form-element__control {
+        margin-left: 0;
+    }
+}
+
+@media (min-width: 768px) {
+    .slds-form_horizontal .slds-form-element__label {
+        float: left;
+        width: 33%;
+    }
+    
+    .slds-form_horizontal .slds-form-element__control {
+        margin-left: 33%;
+    }
+}

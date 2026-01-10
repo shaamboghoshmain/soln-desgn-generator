@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Update demographic details based on phone or online interactions. - Assist patients in correcting outdated or incorrect information.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Follow Up Officer</label>
+    <permissionSets>force__HealthCloudFoundation</permissionSets>
+    <permissionSets>th_dev__Base</permissionSets>
+    <permissionSets>th_dev__ManageDemographicPS</permissionSets>
+    <permissionSets>th_dev__ManageDemographicPSBase</permissionSets>
+    <permissionSets>th_dev__OutboundIntegrationBase</permissionSets>
+    <permissionSets>th_dev__OutboundIntegrationStd</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

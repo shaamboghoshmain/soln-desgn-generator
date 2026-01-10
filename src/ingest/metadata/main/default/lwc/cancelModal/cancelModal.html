@@ -1,0 +1,68 @@
+<!-- Generic Confirmation Modal -->
+<template>
+    <nebula-logger></nebula-logger>
+
+    <!-- Modal -->
+    <template if:true={showModal}>
+        <section role="dialog"
+                 tabindex="-1"
+                 class="slds-modal slds-fade-in-open"
+                 onkeydown={handleKeyDown}>
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close"
+                            title="Close"
+                            aria-label="Close modal"
+                            onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" size="small" alternative-text="Close"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium slds-hyphenate">{modalHeader}</h2>
+                </header>
+
+                <!-- Modal Body -->
+                <div class="slds-modal__content slds-var-p-around_medium">
+                    <p class="slds-text-body_regular">
+                        {modalMessage}
+                    </p>
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer">
+                    <div class="slds-grid slds-grid_align-end slds-gutters">
+                        <!-- Continue Editing Button -->
+                        <div class="slds-col slds-no-flex">
+                            <lightning-button
+                                label={continueButtonLabel}
+                                onclick={handleContinue}
+                                variant="neutral">
+                            </lightning-button>
+                        </div>
+
+                        <!-- Discard Changes Button -->
+                        <div class="slds-col slds-no-flex">
+                            <lightning-button
+                                label={discardButtonLabel}
+                                onclick={handleDiscard}
+                                variant="neutral">
+                            </lightning-button>
+                        </div>
+
+                        <!-- Save Button -->
+                        <div class="slds-col slds-no-flex">
+                            <lightning-button
+                                label={saveButtonLabel}
+                                onclick={handleSave}
+                                variant="brand">
+                            </lightning-button>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </section>
+
+        <!-- Backdrop -->
+        <div class="slds-backdrop slds-backdrop_open" onclick={handleBackdropClick}></div>
+    </template>
+</template>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DefaultSelected__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If true, this is the first item loaded when the Console opens. Only one record should be flagged in practice.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Default Selected</label>
+    <type>Checkbox</type>
+</CustomField>

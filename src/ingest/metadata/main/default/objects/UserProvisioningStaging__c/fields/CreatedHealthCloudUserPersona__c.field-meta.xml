@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CreatedHealthCloudUserPersona__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Set when persona link is created</description>
+    <label>Created HealthCloud User Persona</label>
+    <referenceTo>UserPersona__c</referenceTo>
+    <relationshipLabel>UserProvisioningStaging</relationshipLabel>
+    <relationshipName>UserProvisioningStaging</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>IdType__c</columns>
+    <columns>IdSubType__c</columns>
+    <columns>Verify__c</columns>
+    <columns>Retrieve__c</columns>
+    <columns>DisplayDefault__c</columns>
+    <columns>DisplayOrder__c</columns>
+    <columns>Active__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

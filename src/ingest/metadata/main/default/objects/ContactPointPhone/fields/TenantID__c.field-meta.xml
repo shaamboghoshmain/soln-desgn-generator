@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TenantID__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The Tenant ID associated for this record</description>
+    <label>TenantID</label>
+    <referenceTo>Tenant__c</referenceTo>
+    <relationshipLabel>Contact Point Phones</relationshipLabel>
+    <relationshipName>Contact_Point_Phones</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

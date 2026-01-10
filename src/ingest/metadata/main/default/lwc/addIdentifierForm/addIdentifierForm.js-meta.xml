@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <description>Custom modal form for creating new Identifier records with client-side and server-side validation including HPI-O format, Luhn algorithm, and duplicate checks.</description>
+    <masterLabel>Add Identifier Form</masterLabel>
+</LightningComponentBundle>

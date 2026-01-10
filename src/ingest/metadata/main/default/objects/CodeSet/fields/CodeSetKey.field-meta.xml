@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CodeSetKey</fullName>
+    <description>Represents a unique key that identifies the concept represented by code sets across different systems and versions. This key isn’t case-sensitive.  This is set automatically.</description>
+    <trackHistory>false</trackHistory>
+</CustomField>

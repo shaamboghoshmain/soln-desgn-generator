@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PathwayRecalculationRules__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Link to the Expression Set to define the Care Program pathway recalculation rules.</description>
+    <label>Pathway Recalculation Rules</label>
+    <referenceTo>ExpressionSet</referenceTo>
+    <relationshipLabel>Care Programs (Pathway Recalculation Rules)</relationshipLabel>
+    <relationshipName>CarePrograms1</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    reusableRecordListComponent.js-meta.xml
+    DESCRIPTION:
+    Metadata configuration for the Reusable Record List Component.
+    This component is designed to be used as a child component within other LWCs,
+    not directly placed on record pages via App Builder.
+    
+    FEATURES:
+    - Accepts data from parent components
+    - Displays records in a Related List format
+    - Customizable through @api properties
+    - Slot-based action button integration
+-->
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Reusable Record List Component</masterLabel>
+    <description>A reusable component for displaying records in a related list format with customizable fields and actions</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+</LightningComponentBundle>

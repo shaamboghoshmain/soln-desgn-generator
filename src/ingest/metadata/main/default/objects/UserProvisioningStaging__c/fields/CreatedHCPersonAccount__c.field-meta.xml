@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CreatedHCPersonAccount__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Populated when PersonAccount is created.</description>
+    <label>Created HC Person Account</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>UserProvisioningStaging</relationshipLabel>
+    <relationshipName>UserProvisioningStaging</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

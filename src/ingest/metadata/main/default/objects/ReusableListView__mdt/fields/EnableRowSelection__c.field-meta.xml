@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EnableRowSelection__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Enable multi-row selection capability for bulk actions</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Enable Row Selection</label>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,99 @@
+<template>
+    <!-- System Preferences Edit Content -->
+    <!-- Permission Error -->
+    <template if:true={showPermissionError}>
+        <lightning-layout>
+            <lightning-layout-item size="12" padding="around-small">
+                <c-reusable-scoped-notification 
+                    template="error" 
+                    message={permissionErrorMessage}>
+                </c-reusable-scoped-notification>
+            </lightning-layout-item>
+        </lightning-layout>
+    </template>
+
+    <!-- Loading Indicator -->
+    <template if:true={isLoading}>
+        <div class="slds-p-around_small">
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </div>
+    </template>
+
+    <!-- Saving Indicator -->
+    <template if:true={isSaving}>
+        <div class="slds-p-around_small">
+            <lightning-spinner alternative-text="Saving" size="medium"></lightning-spinner>
+        </div>
+    </template>
+
+    <!-- Edit Form -->
+    <template if:false={isLoading}>
+        <template if:false={showPermissionError}>
+            <template if:false={isSaving}>
+                <h3 class="slds-assistive-text edit-form-heading" tabindex="-1">Edit Preferences</h3>
+                <!-- Error Message -->
+                <template if:true={saveError}>
+                    <lightning-layout>
+                        <lightning-layout-item size="12">
+                            <c-reusable-scoped-notification 
+                                template="error" 
+                                message={saveError}>
+                            </c-reusable-scoped-notification>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </template>
+                <!-- Gender Identity Field - Takes 1/3 width (4 out of 12 columns) -->
+                <lightning-layout>
+                    <lightning-layout-item size="4">
+                        <c-terminology-selector
+                            label="Gender Identity"
+                            value-set-id="Gender"
+                            value={selectedGenderIdentity}
+                            data-field="genderIdentity"
+                            placeholder="Search or select..."
+                            onselectionchange={handleGenderIdentityChange}>
+                        </c-terminology-selector>
+                    </lightning-layout-item>
+                </lightning-layout>
+
+                <!-- Timezone Field - Takes 1/3 width (4 out of 12 columns) in separate row -->
+                <lightning-layout class="slds-m-top_small">
+                    <lightning-layout-item size="4">
+                        <lightning-combobox
+                            label="Timezone"
+                            value={selectedTimeZone}
+                            options={timeZoneOptions}
+                            onchange={handleTimeZoneChange}
+                            required>
+                        </lightning-combobox>
+                    </lightning-layout-item>
+                </lightning-layout>
+
+            <!-- Action Buttons - Bottom Right Aligned -->
+            <lightning-layout class="slds-m-top_small">
+                <lightning-layout-item size="12" padding="around-small">
+                    <lightning-layout horizontal-align="end">
+                        <lightning-layout-item flexibility="no-flex">
+                            <div class="slds-button-group" role="group">
+                                <lightning-button 
+                                    label="Cancel" 
+                                    onclick={handleCancel} 
+                                    variant="neutral"
+                                    aria-label="Cancel Preferences Edit"
+                                    class="slds-p-right_xx-small">
+                                </lightning-button>
+                                <lightning-button 
+                                    label="Save" 
+                                    onclick={handleSave} 
+                                    variant="brand"
+                                    aria-label="Save Preferences Changes">
+                                </lightning-button>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </lightning-layout-item>
+            </lightning-layout>
+            </template>
+        </template>
+    </template>
+</template>

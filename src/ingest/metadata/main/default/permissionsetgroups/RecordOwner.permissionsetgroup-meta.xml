@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Record owner for all records</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Record Owner</label>
+    <permissionSets>force__HealthCloudFoundation</permissionSets>
+    <permissionSets>th_dev__RecordOwnerBase</permissionSets>
+    <permissionSets>th_dev__RecordOwnerStd</permissionSets>
+    <permissionSets>th_dev__SfCoreBase</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

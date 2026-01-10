@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    reusableListView.js-meta.xml
+    DESCRIPTION:
+    Metadata configuration for the Reusable List View component.
+    
+    FEATURES CONFIGURED:
+    - Configurable object API name
+    - Custom column definitions
+    - Search and filtering capabilities
+    - Row selection
+    - Custom action items    
+-->
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- Component Information -->
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Reusable List View</masterLabel>
+    <description>Configurable data table component for displaying records with search, sorting, row selection, and actions</description>
+    
+    <!-- Deployment Targets -->
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>        
+    </targets>
+    
+    <!-- Target Configurations -->
+    <targetConfigs>
+        <!-- APP PAGE / HOME PAGE CONFIGURATION -->
+        <targetConfig targets="lightning__AppPage,lightning__HomePage">
+            <property 
+                name="sourceObjectApiName"
+                type="String"
+                required="true"
+                default="Account"
+                label="Source Object API Name"
+                description="SObject API name for data source" />
+            
+            <property 
+                name="fieldsToDisplay"
+                type="String"
+                required="true"
+                default="Name,Id"
+                label="Fields to Display"
+                description="Comma-separated list of fields to display (e.g., Name,Type,Phone,Email)" />
+            
+            <property 
+                name="recordsPerPage"
+                type="Integer"
+                default="10"
+                min="5"
+                max="100"
+                label="Records Per Page"
+                description="Number of records to display per page" />
+                                    
+            <property 
+                name="title"
+                type="String"
+                default="Records"
+                label="Title"
+                description="Page header title" />
+            
+            <property 
+                name="iconName"
+                type="String"
+                default="standard:account"
+                label="Icon Name"
+                description="Page header icon" />
+            
+            <property 
+                name="whereClause"
+                type="String"
+                label="WHERE Clause"
+                description="SOQL WHERE clause filter (e.g., Type = 'Hospital' AND IsActive = true)" />
+            
+            <property 
+                name="orderByClause"
+                type="String"
+                default="Name ASC"
+                label="Order By Clause"
+                description="SOQL ORDER BY clause (e.g., Name ASC)" />
+            
+            <property 
+                name="recordTypeId"
+                type="String"
+                label="Record Type Id"
+                description="Filter records by RecordTypeId; leave blank for all" />
+            
+            <property 
+                name="rowActions"
+                type="String"
+                label="Row Actions"
+                default="Edit"
+                description="Comma-separated list of row actions (e.g., 'Edit,Delete)" />
+            
+            <property 
+                name="enableRowSelection"
+                type="Boolean"
+                default="true"
+                label="Enable Row Selection"
+                description="Boolean for selection capability. Use rowActions instead." />
+              
+            <property 
+                name="enableSearch"
+                type="Boolean"
+                default="true"
+                label="Enable Search"
+                description="Enable search functionality" />
+
+            <property 
+                name="hideTitle"
+                type="Boolean"
+                default="false"
+                label="Hide Title"
+                description="Hide the page header title" />
+
+            <property 
+                name="hideButtons"
+                type="Boolean"
+                default="false"
+                label="Hide Header Buttons"
+                description="Hide the header action buttons" />
+            
+            <property 
+                name="isChildComponent"
+                type="Boolean"
+                default="false"
+                label="Child Component Mode"
+                description="Optimize for embedding; suppress initial loading spinner" />            
+        </targetConfig>       
+    </targetConfigs>
+</LightningComponentBundle>

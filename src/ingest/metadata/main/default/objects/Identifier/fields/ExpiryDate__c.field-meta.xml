@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ExpiryDate__c</fullName>
+    <description>Expiry date for Medicare Card, Credit is in format MM/YYYY. There is a compliance requirement to hold the data as added by the user</description>
+    <externalId>false</externalId>
+    <label>Expiry Date</label>
+    <length>10</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

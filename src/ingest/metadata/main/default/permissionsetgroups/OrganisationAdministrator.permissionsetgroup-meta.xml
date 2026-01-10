@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Permission set group for Customer Organisation Admin</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Organisation Administrator</label>
+    <permissionSets>force__ActionPlans</permissionSets>
+    <permissionSets>force__HealthCloudFoundation</permissionSets>
+    <permissionSets>th_dev__AdminConsoleOrganisationSetupAccess</permissionSets>
+    <permissionSets>th_dev__AdminConsoleOrganisationSetupAccessBase</permissionSets>
+    <permissionSets>th_dev__AdministrationConsoleAccess</permissionSets>
+    <permissionSets>th_dev__Base</permissionSets>
+    <permissionSets>th_dev__HPPRunFlows</permissionSets>
+    <permissionSets>th_dev__ManageDemographicPS</permissionSets>
+    <permissionSets>th_dev__ManageDemographicPSBase</permissionSets>
+    <permissionSets>th_dev__ManagePatientPseudonym</permissionSets>
+    <permissionSets>th_dev__ManagePatientPseudonymBase</permissionSets>
+    <permissionSets>th_dev__ManageUsersAndAccessBase</permissionSets>
+    <permissionSets>th_dev__ManageUsersAndAccessStd</permissionSets>
+    <permissionSets>th_dev__OutboundIntegrationBase</permissionSets>
+    <permissionSets>th_dev__OutboundIntegrationStd</permissionSets>
+    <permissionSets>th_dev__SfCoreBase</permissionSets>
+    <permissionSets>th_dev__ViewCareProgramBase</permissionSets>
+    <permissionSets>th_dev__ViewCareProgramStd</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

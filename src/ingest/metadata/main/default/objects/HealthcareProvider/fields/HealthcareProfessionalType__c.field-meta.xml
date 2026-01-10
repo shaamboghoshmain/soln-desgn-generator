@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HealthcareProfessionalType__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The health professional type sourced out of the terminology server.</description>
+    <label>Healthcare Professional Type</label>
+    <referenceTo>CodeSetBundle</referenceTo>
+    <relationshipLabel>Healthcare Providers</relationshipLabel>
+    <relationshipName>Healthcare_Providers</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

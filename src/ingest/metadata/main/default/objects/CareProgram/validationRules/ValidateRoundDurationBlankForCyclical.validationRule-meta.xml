@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ValidateRoundDurationBlankForCyclical</fullName>
+    <active>true</active>
+    <description>Validate Round Duration is not blank if Round Cycle is Cyclical</description>
+    <errorConditionFormula>AND(
+    NOT($Permission.SkipAllValidationRules),
+    ISPICKVAL(RoundCycle__c, &quot;Cyclical&quot;),
+    ISBLANK(RoundDuration__c)
+)</errorConditionFormula>
+    <errorDisplayField>RoundDuration__c</errorDisplayField>
+    <errorMessage>Duration must be populated if Round Cycle is “Cyclical&quot;</errorMessage>
+</ValidationRule>

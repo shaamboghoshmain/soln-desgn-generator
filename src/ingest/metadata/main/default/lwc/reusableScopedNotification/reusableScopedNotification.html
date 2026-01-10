@@ -1,0 +1,41 @@
+<template>
+    <div class={containerClass} role="status">
+        <div class="slds-media slds-media_center">
+            <div class="slds-media__figure">
+                <lightning-icon 
+                    icon-name={iconName}
+                    size={iconSize}
+                    alternative-text={iconAlternativeText}>
+                </lightning-icon>
+            </div>
+            <div class="slds-media__body">
+                <!-- Action on new line -->
+                <template if:true={actionInNewLine}>
+                    <p class="slds-text-body_regular message-text">
+                        {message}
+                    </p>
+                    <template if:true={hasAction}>
+                        <br>
+                        <p class="slds-text-body_regular">
+                            <a href="#" onclick={handleActionClick}>
+                                {actionLabel}
+                            </a>
+                        </p>
+                    </template>
+                </template>
+                
+                <!-- Action inline with message (default) -->
+                <template if:false={actionInNewLine}>
+                    <p class="slds-text-body_regular message-text">
+                        {message}
+                        <template if:true={hasAction}>
+                            <a href="#" class="slds-m-left_xx-small" onclick={handleActionClick}>
+                                {actionLabel}
+                            </a>
+                        </template>
+                    </p>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

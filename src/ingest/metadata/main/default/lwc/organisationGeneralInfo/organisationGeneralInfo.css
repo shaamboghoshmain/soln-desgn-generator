@@ -1,0 +1,6 @@
+.customheader {
+  
+    --slds-c-accordion-summary-color-background: #f3f3f3;  /* background */
+    --slds-c-accordion-summary-heading-color-background: rgb(21, 255, 79); /* Example: Change header text color */
+   
+}

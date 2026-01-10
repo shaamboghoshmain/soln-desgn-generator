@@ -1,0 +1,83 @@
+.slds-page-header__row .header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 85px;
+}
+
+.slds-page-header__row .header .icon {
+    padding-right: 12px;
+}
+
+.slds-page-header__row .header .header-label .label {
+    font-size: 13px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 18px;
+    letter-spacing: 0;
+}
+
+.slds-page-header__row .header .header-label .name {
+    font-size: 28px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 35px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.slds-card {
+    width: 100%;
+    height: 393px;
+}
+
+.slds-accordion__summary-content {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    letter-spacing: 0;
+    --slds-s-button-color: #2E2E2E;
+}
+
+.accordion-title {
+    --slds-c-accordion-summary-color-background: #F3F3F3;
+    border-radius: 8px;
+}
+
+.chevron {
+    transition: transform 0.2s ease;
+    margin-right: 0.5rem;
+}
+
+.rotate {
+    transform: rotate(90deg);
+}
+
+.slds-form-element__static {
+    border-bottom: 1px solid #C9C9C9;
+    padding-bottom: 4px;
+    display: block;
+}
+
+.info-panel {
+    display: flex;
+    align-items: center;
+}
+
+.slds-form .left-section,
+.slds-form .right-section {
+    width: 50%;
+}
+
+.slds-form-element__label,
+.slds-form-element__static {
+    font-size: 13px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 18px;
+    letter-spacing: 0;
+}
+
+.slds-form-element {
+    margin-top: 25px;
+}

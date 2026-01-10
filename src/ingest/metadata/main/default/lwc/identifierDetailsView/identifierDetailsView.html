@@ -1,0 +1,94 @@
+<template>
+    <div class="slds-m-around_medium">
+        <!-- PAGE HEADER -->
+        <header class="slds-page-header slds-page-header_record-home">
+            <div class="slds-page-header__row">
+                <div class="header">
+                    <div class="icon">
+                        <lightning-icon icon-name="standard:identifier" alternative-text="Identifier" size="medium">
+                        </lightning-icon>
+                    </div>
+                    <div class="header-label">
+                        <p class="label">{$Labels.title}</p>
+                        <p class="name">{identifierDetals.Name}</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- MAIN CARD -->
+        <article class="slds-card slds-m-around_medium">
+            <div class="slds-card__body slds-card__body_inner">
+                <div class="slds-accordion">
+                    <section class={sectionClass}>
+                        <div class="slds-accordion__summary accordion-title">
+                            <h3 class="slds-accordion__summary-heading">
+                                <button class="slds-button slds-button_reset slds-accordion__summary-action"
+                                    aria-controls="section1" aria-expanded={isOpen} onclick={toggleSection}>
+                                    <lightning-icon icon-name="utility:chevronright" size="x-small"
+                                        class={chevronClass}>
+                                    </lightning-icon>
+                                    <span class="slds-truncate slds-accordion__summary-content">
+                                        {$Labels.generalSection}
+                                    </span>
+                                </button>
+                            </h3>
+                        </div>
+                        <div id="section1" class="slds-accordion__content" if:true={isOpen}>
+                            <div class="info-container">
+                                <div class="slds-form slds-form_stacked info-panel">
+                                    <div class="left-section">
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="name">{$Labels.name}</label>
+                                            <div class="slds-form-element__control">
+                                                <span class="slds-form-element__static">{identifierDetals.Name}</span>
+                                            </div>
+                                        </div>
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="name">{$Labels.type}</label>
+                                            <div class="slds-form-element__control">
+                                                <span class="slds-form-element__static">{identifierDetals.th_dev__Type__c}</span>
+                                            </div>
+                                        </div>
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="name">{$Labels.related}</label>
+                                            <div class="slds-form-element__control">
+                                                <template lwc:if={hasParentRecordAccess}>
+                                                    <span class="slds-form-element__static"><a onclick={openParentRecordPage}>{identifierDetals.parentName}</a></span>
+                                                </template>
+                                                <template lwc:else>
+                                                    <span class="slds-form-element__static">{identifierDetals.parentName}</span>
+                                                </template>
+                                            </div>
+                                        </div>
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label"
+                                                for="name">{$Labels.CreatedDate}</label>
+                                            <div class="slds-form-element__control">
+                                                <span class="slds-form-element__static">{identifierDetals.CreatedDate}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="right-section">
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="name">{$Labels.value}</label>
+                                            <div class="slds-form-element__control">
+                                                <span class="slds-form-element__static">{identifierDetals.IdValue}</span>
+                                            </div>
+                                        </div>
+                                        <div class="slds-form-element">
+                                            <label class="slds-form-element__label" for="name">{$Labels.status}</label>
+                                            <div class="slds-form-element__control">
+                                                <span class="slds-form-element__static">{identifierDetals.th_dev__Status__c}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </section>
+                </div>
+            </div>
+        </article>
+    </div>
+</template>

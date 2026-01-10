@@ -1,0 +1,1328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>AHPRAAndHPIIUpsertedSuccessfully</fullName>
+        <categories>Info_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AHPRAAndHPIIUpsertedSuccessfully</shortDescription>
+        <value>AHPRA and HPI-I identifiers upserted successfully</value>
+    </labels>
+    <labels>
+        <fullName>AHPRADoesNotMatch</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AHPRADoesNotMatch</shortDescription>
+        <value>Provided AHPRA does not match validation result. Please retrieve/validate again.</value>
+    </labels>
+    <labels>
+        <fullName>AHPRAUpsertedSuccessfully</fullName>
+        <categories>Info_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AHPRAUpsertedSuccessfully</shortDescription>
+        <value>AHPRA identifier upserted successfully</value>
+    </labels>
+    <labels>
+        <fullName>AHPRAorHPIIRequired</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AHPRAorHPIIRequired</shortDescription>
+        <value>Either AHPRA or HPI-I value is required</value>
+    </labels>
+    <labels>
+        <fullName>AHPRAorValidatedHPIIRequired</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AHPRAorValidatedHPIIRequired</shortDescription>
+        <value>AHPRA or a validated HPI-I is required.</value>
+    </labels>
+    <labels>
+        <fullName>AccessDeniedRegisterPatients</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Access denied for patient registration</shortDescription>
+        <value>You do not have permission to register patients. Please contact your administrator.</value>
+    </labels>
+    <labels>
+        <fullName>AccessNotGranted</fullName>
+        <categories>Professional_Information</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error message when user do have access to ManageUsersandAccess permission for Pr</shortDescription>
+        <value>You do not have permission to view Professional Information</value>
+    </labels>
+    <labels>
+        <fullName>AccountRecordCreated</fullName>
+        <categories>SuccessMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Success message on account creation</shortDescription>
+        <value>Account {0} was created.</value>
+    </labels>
+    <labels>
+        <fullName>AddIdentifierCompleteField</fullName>
+        <categories>AddIdentifier</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Identifier Complete Field</shortDescription>
+        <value>Complete this field.</value>
+    </labels>
+    <labels>
+        <fullName>AddIdentifierCreateFailed</fullName>
+        <categories>AddIdentifier</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Identifier Create Failed Error</shortDescription>
+        <value>Failed to create Identifier record:</value>
+    </labels>
+    <labels>
+        <fullName>AddIdentifierDuplicateIdentifier</fullName>
+        <categories>AddIdentifier</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Identifier Duplicate Identifier Error</shortDescription>
+        <value>This identifier value already exists.</value>
+    </labels>
+    <labels>
+        <fullName>AddIdentifierDuplicateType</fullName>
+        <categories>AddIdentifier</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Identifier Duplicate Type</shortDescription>
+        <value>This Identifier Type already exists.</value>
+    </labels>
+    <labels>
+        <fullName>AddIdentifierDuplicateValue</fullName>
+        <categories>AddIdentifier</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Identifier Duplicate Value</shortDescription>
+        <value>This Identifier Value already exists.</value>
+    </labels>
+    <labels>
+        <fullName>AddIdentifierFixErrorsBelow</fullName>
+        <categories>AddIdentifier</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Identifier Fix Errors Below Message</shortDescription>
+        <value>Please fix the errors below.</value>
+    </labels>
+    <labels>
+        <fullName>AddIdentifierHPIOConnectionError</fullName>
+        <categories>AddIdentifier</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Identifier HPIO Connection Error</shortDescription>
+        <value>Unable to connect to HI Service.</value>
+    </labels>
+    <labels>
+        <fullName>AddIdentifierHPIODeactivated</fullName>
+        <categories>AddIdentifier</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Identifier HPIO Deactivated Error</shortDescription>
+        <value>HPI-O record was deactivated.</value>
+    </labels>
+    <labels>
+        <fullName>AddIdentifierHPIOGenericError</fullName>
+        <categories>AddIdentifier</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Identifier HPIO Generic Error</shortDescription>
+        <value>Please try again.</value>
+    </labels>
+    <labels>
+        <fullName>AddIdentifierHPIOInvalidStatus</fullName>
+        <categories>AddIdentifier</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Identifier HPIO Invalid Status</shortDescription>
+        <value>Invalid status received from HI Service.</value>
+    </labels>
+    <labels>
+        <fullName>AddIdentifierHPIORetired</fullName>
+        <categories>AddIdentifier</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Identifier HPIO Retired Error</shortDescription>
+        <value>HPI-O record was retired.</value>
+    </labels>
+    <labels>
+        <fullName>AddIdentifierInvalidChecksum</fullName>
+        <categories>AddIdentifier</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Identifier Invalid Checksum</shortDescription>
+        <value>This identifier value is invalid.</value>
+    </labels>
+    <labels>
+        <fullName>AddIdentifierInvalidLength</fullName>
+        <categories>AddIdentifier</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Identifier Invalid Length</shortDescription>
+        <value>Must be 16 digits, starting with 800362.</value>
+    </labels>
+    <labels>
+        <fullName>AddIdentifierTypeAlreadyExists</fullName>
+        <categories>AddIdentifier</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Identifier Type Already Exists</shortDescription>
+        <value>This identifier type already exists.</value>
+    </labels>
+    <labels>
+        <fullName>AddIdentifierValidationError</fullName>
+        <categories>AddIdentifier</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Identifier Validation Error Banner</shortDescription>
+        <value>We couldn&apos;t add this identifier.</value>
+    </labels>
+    <labels>
+        <fullName>AddMedicareProviderNumberFlowHeader</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Medicare Provider Number Flow Header</shortDescription>
+        <value>Add Medicare Provider Number</value>
+    </labels>
+    <labels>
+        <fullName>AnErrorOccurredWhileSaving</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>An error occurred while saving</shortDescription>
+        <value>An error occurred while saving</value>
+    </labels>
+    <labels>
+        <fullName>ChangesDiscarded</fullName>
+        <categories>InfoMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Changes discarded message</shortDescription>
+        <value>Changes discarded</value>
+    </labels>
+    <labels>
+        <fullName>CreateMedicareProviderNumber</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CreateMedicareProviderNumber</shortDescription>
+        <value>You do not have permission to Add Medicare Provider Number</value>
+    </labels>
+    <labels>
+        <fullName>DVACardTypeInvalid</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Invalid DVA card type error</shortDescription>
+        <value>Invalid DVA card type. Must be white, gold, or orange</value>
+    </labels>
+    <labels>
+        <fullName>DVANumberRequiredWhenProvided</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DVA number required when provided</shortDescription>
+        <value>DVA number is required when DVA information is provided</value>
+    </labels>
+    <labels>
+        <fullName>DVATypeMustBeSelected</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DVA type must be selected</shortDescription>
+        <value>Type must be selected when DVA number or expiry date is provided</value>
+    </labels>
+    <labels>
+        <fullName>DateFormatMMYYYY</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Message for MM/YYYY date format</shortDescription>
+        <value>Date format must be MM/YYYY</value>
+    </labels>
+    <labels>
+        <fullName>DeceasedDateBeforeBirth</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Message when Deceased date is before birthdate</shortDescription>
+        <value>Deceased Date cannot be before Date of Birth</value>
+    </labels>
+    <labels>
+        <fullName>DeceasedDateFuture</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Message when Deceased date is in future</shortDescription>
+        <value>Deceased Date cannot be later than today</value>
+    </labels>
+    <labels>
+        <fullName>DemographicsInformationIncomplete</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Demographics information incomplete</shortDescription>
+        <value>Demographics information incomplete</value>
+    </labels>
+    <labels>
+        <fullName>DemographicsMustBeEnteredBeforeAdding</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Demographics must be entered before adding identifier</shortDescription>
+        <value>Demographics ({0}) must be entered before adding {1} details</value>
+    </labels>
+    <labels>
+        <fullName>DuplicateDVAErrMsg</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate DVA Err Msg</shortDescription>
+        <value>DVA number matches another record in the system. Please update the DVA number and try again.</value>
+    </labels>
+    <labels>
+        <fullName>DuplicateDVARecordFoundError</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate DVA Record Found Error</shortDescription>
+        <value>DVA number matches another record in the system. Please update the DVA number and try again, or</value>
+    </labels>
+    <labels>
+        <fullName>DuplicateIHIErrMsg</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate IHI Err Msg</shortDescription>
+        <value>IHI matches another record in the system. You can&apos;t save this record using an existing IHI number.</value>
+    </labels>
+    <labels>
+        <fullName>DuplicateIHIRecordFoundError</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate IHI Record Found Error</shortDescription>
+        <value>IHI matches another record in the system. You can&apos;t save this record using an existing IHI number, please</value>
+    </labels>
+    <labels>
+        <fullName>DuplicateMedicareErrMsg</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate Medicare Err Msg</shortDescription>
+        <value>Medicare details match another patient record in the system. Please update the Medicare number or IRN and try again.</value>
+    </labels>
+    <labels>
+        <fullName>DuplicateMedicareRecordFoundError</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate Medicare Record Found Error</shortDescription>
+        <value>Medicare details match another patient record in the system. Please update the Medicare number or IRN and try again, or</value>
+    </labels>
+    <labels>
+        <fullName>DuplicateUserWarning</fullName>
+        <categories>CreateUser</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate User Warning</shortDescription>
+        <value>We found a user with similar information. Please check email and try again</value>
+    </labels>
+    <labels>
+        <fullName>EndDateValidationError</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error message for PersonName EndDate fields</shortDescription>
+        <value>End date has to be today. Cannot be past or future date</value>
+    </labels>
+    <labels>
+        <fullName>ErrorAHPRAIdConfigNotFound</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ErrorAHPRAIdConfigNotFound</shortDescription>
+        <value>AHPRA Identifier Configuration not found</value>
+    </labels>
+    <labels>
+        <fullName>ErrorAHPRAorValidateHPIIRequired</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ErrorAHPRAorValidateHPIIRequired</shortDescription>
+        <value>AHPRA number is required to lookup HPI-I</value>
+    </labels>
+    <labels>
+        <fullName>ErrorHPIIIdConfigNotFound</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ErrorHPIIIdConfigNotFound</shortDescription>
+        <value>HPI-I Identifier Configuration not found</value>
+    </labels>
+    <labels>
+        <fullName>ErrorInvalidAHPRAFormatMessage</fullName>
+        <categories>Error_Message, Format_Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ErrorInvalidAHPRAFormatMessage</shortDescription>
+        <value>Invalid AHPRA number format. Must be 3 uppercase letters followed by 10 digits</value>
+    </labels>
+    <labels>
+        <fullName>ErrorInvalidAHPRANumber</fullName>
+        <categories>Error_Message, Format_Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Invalid AHPRA Number</shortDescription>
+        <value>Please enter a valid AHPRA</value>
+    </labels>
+    <labels>
+        <fullName>ErrorInvalidHPIIFormatValidation</fullName>
+        <categories>Error_Message,Format_Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ErrorInvalidHPIIFormatValidation</shortDescription>
+        <value>Invalid HPI-I number format. Must be 16 digits starting with 800361</value>
+    </labels>
+    <labels>
+        <fullName>ErrorInvalidHPIINumber</fullName>
+        <categories>Error_Message,Format_Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Invalid HPII Number</shortDescription>
+        <value>Please enter a valid HPI-I</value>
+    </labels>
+    <labels>
+        <fullName>ErrorInvalidHPIIServiceResponse</fullName>
+        <categories>Error_Message,Format_Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Invalid HPII Service Response</shortDescription>
+        <value>Invalid Response format for HPII Service.</value>
+    </labels>
+    <labels>
+        <fullName>ErrorInvalidHPIIServiceResponseStatus</fullName>
+        <categories>Error_Message,Format_Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Invalid HPII Service Response Status</shortDescription>
+        <value>Invalid status returned:</value>
+    </labels>
+    <labels>
+        <fullName>ErrorInvalidHPIONumber</fullName>
+        <categories>Error_Message,Format_Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Invalid HPIO Number</shortDescription>
+        <value>Invalid HPI-O Number.</value>
+    </labels>
+    <labels>
+        <fullName>ErrorMissingMandatoryAttribute</fullName>
+        <categories>Error_Message,HI_Attribute_Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Missing Mandatory Attribute</shortDescription>
+        <value>Missing mandatory attribute:</value>
+    </labels>
+    <labels>
+        <fullName>ErrorMissingOptionalMandatoryAttribute</fullName>
+        <categories>Error_Message, HI_Attribute_Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Missing Optional Mandatory Attribute</shortDescription>
+        <value>Missing at least 1 amongst the following optional mandatory headers:</value>
+    </labels>
+    <labels>
+        <fullName>ErrorMissingParametersForIdentifier</fullName>
+        <categories>Error_Message,HI_Attribute_Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ErrorMissingParametersForIdentifier</shortDescription>
+        <value>Missing required parameters for identifier upsert</value>
+    </labels>
+    <labels>
+        <fullName>ErrorNoPractitionerHCareProvider</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ErrorNoPractitionerHCareProvider</shortDescription>
+        <value>No Practitioner Healthcare Provider found for the given Account</value>
+    </labels>
+    <labels>
+        <fullName>ErrorRetrievingHPII</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ErrorRetrievingHPII</shortDescription>
+        <value>Error retrieving HPI-I</value>
+    </labels>
+    <labels>
+        <fullName>ErrorSystemPreferences</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ErrorSystemPreferences</shortDescription>
+        <value>Error updating System Preferences</value>
+    </labels>
+    <labels>
+        <fullName>ErrorUpdatingProfessionalIdentifiers</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ErrorUpdatingProfessionalIdentifiers</shortDescription>
+        <value>Something went wrong updating Professional Identifiers</value>
+    </labels>
+    <labels>
+        <fullName>ErrorValidateHPIIBeforeSaving</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ErrorValidateHPIIBeforeSaving</shortDescription>
+        <value>Please validate HPI-I before saving</value>
+    </labels>
+    <labels>
+        <fullName>FailedToLoadIdentifierConfigurations</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Failed to load identifier configurations error</shortDescription>
+        <value>Failed to load identifier configurations</value>
+    </labels>
+    <labels>
+        <fullName>FailedToLoadIdentifiers</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Failed to load identifiers error</shortDescription>
+        <value>Failed to load identifiers</value>
+    </labels>
+    <labels>
+        <fullName>GenericRequiredRecordError</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>This error message is displayed when a required record is not found</shortDescription>
+        <value>Unable to create Medicare Provider Number. Required information is missing. Please try again.</value>
+    </labels>
+    <labels>
+        <fullName>GenericValidationError</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Generic validation error message</shortDescription>
+        <value>Validation error: {0}</value>
+    </labels>
+    <labels>
+        <fullName>HPIIDoesNotMatch</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>HPIIDoesNotMatch</shortDescription>
+        <value>Provided HPI-I does not match validation result. Please retrieve/validate again.</value>
+    </labels>
+    <labels>
+        <fullName>HPIIStatusDoesNotMatch</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>HPIIStatusDoesNotMatch</shortDescription>
+        <value>Provided HPI-I status does not match validation result. Please retrieve/validate again.</value>
+    </labels>
+    <labels>
+        <fullName>HPIIUpsertedSuccessfully</fullName>
+        <categories>Info_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>HPIIUpsertedSuccessfully</shortDescription>
+        <value>HPI-I identifier upserted successfully</value>
+    </labels>
+    <labels>
+        <fullName>HPIIValidationFailedInHIService</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>HPIIValidationFailedInHIService</shortDescription>
+        <value>Failed to validate HPI-I details against HI Service.</value>
+    </labels>
+    <labels>
+        <fullName>HPIIdentifierNotFound</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>HPIIdentifierNotFound</shortDescription>
+        <value>HPIO Identifier Not Found</value>
+    </labels>
+    <labels>
+        <fullName>HPIONumber</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>HPIO Number</shortDescription>
+        <value>8003621566684083</value>
+    </labels>
+    <labels>
+        <fullName>HPTErrorMessage</fullName>
+        <categories>CreateUser</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>HPTErrorMessage</shortDescription>
+        <value>Error updating Healthcare Professional Type.</value>
+    </labels>
+    <labels>
+        <fullName>HPTPermissionMessage</fullName>
+        <categories>CreateUser</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>HPTPermissionMessage</shortDescription>
+        <value>You do not have permission to update Healthcare Professional Type.</value>
+    </labels>
+    <labels>
+        <fullName>HasBeenVerifiedMsg</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Has Been Verified Msg</shortDescription>
+        <value>has been verified.</value>
+    </labels>
+    <labels>
+        <fullName>HelpTextAHPRA</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>HelpTextAHPRA</shortDescription>
+        <value>Alpha numeric 13 characters, first 3 uppercase letters + up to 10 numeric digits</value>
+    </labels>
+    <labels>
+        <fullName>HelpTextHPII</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>HelpTextHPII</shortDescription>
+        <value>Numeric 16 digit starting with 800361</value>
+    </labels>
+    <labels>
+        <fullName>IHIMustStartWith800360</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>IHI must start with 800360</shortDescription>
+        <value>IHI must start with 800360</value>
+    </labels>
+    <labels>
+        <fullName>IHINotVerifiedMsg</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>IHI Not Verified Msg</shortDescription>
+        <value>The returned IHI does not have an IHI Record Status of &apos;Verified&apos; and is therefore not supported by the system</value>
+    </labels>
+    <labels>
+        <fullName>IHINumberLength</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>IHI number length validation error</shortDescription>
+        <value>IHI must be 16 numeric characters</value>
+    </labels>
+    <labels>
+        <fullName>IHIVerified</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>IHI Verified</shortDescription>
+        <value>IHI has been verified.</value>
+    </labels>
+    <labels>
+        <fullName>IdConfigNotFoundForProvidedIdType</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>IdConfigNotFoundForProvidedIdType</shortDescription>
+        <value>Identifier configuration not found for the provided Identifier Type</value>
+    </labels>
+    <labels>
+        <fullName>InsufficientDetailsForIHI</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Insufficient Details For IHI</shortDescription>
+        <value>Insufficient details to retrieve IHI</value>
+    </labels>
+    <labels>
+        <fullName>InvalidEventDataReceived</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Invalid event data received error</shortDescription>
+        <value>Invalid event data received</value>
+    </labels>
+    <labels>
+        <fullName>InvalidFormat</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Message for invalid field format</shortDescription>
+        <value>Invalid Format</value>
+    </labels>
+    <labels>
+        <fullName>InvalidIHINumberChecksum</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Invalid IHI checksum validation</shortDescription>
+        <value>Invalid IHI number (failed checksum validation)</value>
+    </labels>
+    <labels>
+        <fullName>LabelAHPRA</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LabelAHPRA</shortDescription>
+        <value>AHPRA</value>
+    </labels>
+    <labels>
+        <fullName>LabelCancel</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LabelCancel</shortDescription>
+        <value>Cancel</value>
+    </labels>
+    <labels>
+        <fullName>LabelEnterAHPRA</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LabelEnterAHPRA</shortDescription>
+        <value>Enter AHPRA</value>
+    </labels>
+    <labels>
+        <fullName>LabelEnterHPII</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LabelEnterHPII</shortDescription>
+        <value>Enter HPI-I</value>
+    </labels>
+    <labels>
+        <fullName>LabelHPII</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LabelHPII</shortDescription>
+        <value>HPI-I</value>
+    </labels>
+    <labels>
+        <fullName>LabelHPIIValidation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LabelHPIIValidation</shortDescription>
+        <value>HPI-I Validation</value>
+    </labels>
+    <labels>
+        <fullName>LabelLookupWithAHPRA</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LabelLookupWithAHPRA</shortDescription>
+        <value>Lookup with AHPRA</value>
+    </labels>
+    <labels>
+        <fullName>LabelRetrieveHPII</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LabelRetrieveHPII</shortDescription>
+        <value>Retrieve HPI-I</value>
+    </labels>
+    <labels>
+        <fullName>LabelSave</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LabelSave</shortDescription>
+        <value>Save</value>
+    </labels>
+    <labels>
+        <fullName>LabelStatus</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LabelStatus</shortDescription>
+        <value>Status</value>
+    </labels>
+    <labels>
+        <fullName>LabelUseHPII</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LabelUseHPII</shortDescription>
+        <value>Use HPI-I</value>
+    </labels>
+    <labels>
+        <fullName>LabelValidate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LabelValidate</shortDescription>
+        <value>Validate</value>
+    </labels>
+    <labels>
+        <fullName>Loading</fullName>
+        <categories>Professional_Information</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Default value for Loading in LWC</shortDescription>
+        <value>Loading...</value>
+    </labels>
+    <labels>
+        <fullName>MandatoryFieldError</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error message for mandatory fields</shortDescription>
+        <value>Complete this field</value>
+    </labels>
+    <labels>
+        <fullName>MedicareFieldsRequiredWhenProvided</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Medicare fields required when provided</shortDescription>
+        <value>{0} {1} required when Medicare information is provided</value>
+    </labels>
+    <labels>
+        <fullName>MedicareIRNLength</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Medicare IRN length validation error</shortDescription>
+        <value>Medicare IRN must be 1 numeric character</value>
+    </labels>
+    <labels>
+        <fullName>MedicareNumberLength</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Medicare number length validation error</shortDescription>
+        <value>Medicare number must be 10 numeric characters</value>
+    </labels>
+    <labels>
+        <fullName>MedicareProviderNumberAlreadyExistsForDifferentUser</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Message when Medicare Provider Number already exists for different user</shortDescription>
+        <value>This Medicare Provider number already exists against a different user</value>
+    </labels>
+    <labels>
+        <fullName>MedicareProviderNumberAlreadyExistsForThisUser</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Message when Medicare Provider Number already exists for this user</shortDescription>
+        <value>This Medicare Provider number has already been provided for this user</value>
+    </labels>
+    <labels>
+        <fullName>MedicareProviderNumberUpsertFailed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Message when Medicare Provider Number upsert fails in Flow</shortDescription>
+        <value>Medicare Provider number upsert failed. Please try again</value>
+    </labels>
+    <labels>
+        <fullName>MedicareReverificationMsg</fullName>
+        <categories>InfoMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Medicare reverification message</shortDescription>
+        <value>Medicare requires reverification as patient information has changed.</value>
+    </labels>
+    <labels>
+        <fullName>MessageProfessionalIdentifiersUpdated</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>MessageProfessionalIdentifiersUpdated</shortDescription>
+        <value>Professional Identifiers Updated</value>
+    </labels>
+    <labels>
+        <fullName>MessageValidationSuccessHPIIHas</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>MessageValidationSuccessHPIIHas</shortDescription>
+        <value>Validation successful. HPI-I number has been</value>
+    </labels>
+    <labels>
+        <fullName>MessageValidationSuccessHPIIis</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>MessageValidationSuccessHPIIis</shortDescription>
+        <value>Validation successful. HPI-I number is</value>
+    </labels>
+    <labels>
+        <fullName>MessageValidityHPII</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>MessageValidityHPII</shortDescription>
+        <value>Please enter a valid HPI-I</value>
+    </labels>
+    <labels>
+        <fullName>NameUsageTypeErrorValidation</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Name Usage Type Error Validation</shortDescription>
+        <value>Cannot update NameUsageType</value>
+    </labels>
+    <labels>
+        <fullName>NoChangesNeeded</fullName>
+        <categories>Info_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>NoChangesNeeded</shortDescription>
+        <value>No changes were needed</value>
+    </labels>
+    <labels>
+        <fullName>NoDataToSavePleaseFillInFormFields</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No data to save error</shortDescription>
+        <value>No data to save. Please fill in the form fields.</value>
+    </labels>
+    <labels>
+        <fullName>NoHPIOIdConfigFound</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>NoHPIOIdConfigFound</shortDescription>
+        <value>No Identifier Configuration found for HPI-O</value>
+    </labels>
+    <labels>
+        <fullName>NoIdConfigFound</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>NoIdConfigFound</shortDescription>
+        <value>No Identifier Configurations Found</value>
+    </labels>
+    <labels>
+        <fullName>NoListView</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>NoListView</shortDescription>
+        <value>No Listview to select</value>
+    </labels>
+    <labels>
+        <fullName>NoPractionerHealthCareProviderFound</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>NoPractionerHealthCareProviderFound</shortDescription>
+        <value>No Practitioner Healthcare Provider found for the given Account</value>
+    </labels>
+    <labels>
+        <fullName>NoRecTypeFoundForName</fullName>
+        <categories>Error_Message</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>NoRecTypeFoundForName</shortDescription>
+        <value>No record type found for the name</value>
+    </labels>
+    <labels>
+        <fullName>NoSuggestionDataAvailableToUpdate</fullName>
+        <categories>WarningMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No suggestion data available to update warning</shortDescription>
+        <value>No suggestion data available to update</value>
+    </labels>
+    <labels>
+        <fullName>OfficialPersonNameError</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Message for Official Name record insert</shortDescription>
+        <value>An Official Name Type already exists. You can only have one Official Name.</value>
+    </labels>
+    <labels>
+        <fullName>PatientSavedButIdentifiersFailedToSave</fullName>
+        <categories>WarningMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Patient saved but identifiers failed to save warning</shortDescription>
+        <value>Patient saved but identifiers failed to save: {0}</value>
+    </labels>
+    <labels>
+        <fullName>PatientSavedSuccessfullyPleaseNavigateManually</fullName>
+        <categories>InfoMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Patient saved successfully please navigate manually</shortDescription>
+        <value>Patient saved successfully. Please navigate to the record manually if needed.</value>
+    </labels>
+    <labels>
+        <fullName>PermissionVerificationError</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Permission verification failed</shortDescription>
+        <value>Unable to verify permissions. Please try again or contact your administrator.</value>
+    </labels>
+    <labels>
+        <fullName>PleaseCheckInformationReturned</fullName>
+        <categories>InfoMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please check information returned message</shortDescription>
+        <value>Please check the information returned and update your records</value>
+    </labels>
+    <labels>
+        <fullName>PleaseCloseTabManuallyOrNavigateUsingApp</fullName>
+        <categories>InfoMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please close tab manually or navigate using app</shortDescription>
+        <value>Please close this tab manually or navigate using the app navigation</value>
+    </labels>
+    <labels>
+        <fullName>PleaseEnterIdentifierDetailsToVerify</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please enter identifier details to verify error</shortDescription>
+        <value>Please enter {0} details to verify</value>
+    </labels>
+    <labels>
+        <fullName>PleaseFixIdentifierValidationErrorsBeforeSaving</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please fix identifier validation errors before saving</shortDescription>
+        <value>Please fix identifier validation errors before saving</value>
+    </labels>
+    <labels>
+        <fullName>PreferenceUpdateSuccess</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PreferenceUpdateSuccess</shortDescription>
+        <value>Preferences updated</value>
+    </labels>
+    <labels>
+        <fullName>PreferencesError</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PreferencesError</shortDescription>
+        <value>You do not have permission to edit Preferences</value>
+    </labels>
+    <labels>
+        <fullName>ProfessionalInformationSuccessMessage</fullName>
+        <categories>CreateUser</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ProfessionalInformationSuccessMessage</shortDescription>
+        <value>Professional Information updated successfully.</value>
+    </labels>
+    <labels>
+        <fullName>PseudonymErrorValidation</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Psuedonym Error Validation</shortDescription>
+        <value>Only one pseudonym can be active at one time</value>
+    </labels>
+    <labels>
+        <fullName>PvmClientId</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PVM Client ID</shortDescription>
+        <value>54a544764825c02c3734c0b4d2dc967a</value>
+    </labels>
+    <labels>
+        <fullName>PvmCorrelationId</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PVM Default Correlation ID</shortDescription>
+        <value>57d54e1d-057d-49e9-9726-a914b3a5f65b</value>
+    </labels>
+    <labels>
+        <fullName>PvmDeviceName</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PVM Device Name</shortDescription>
+        <value>th-horizon-pch-test-ah</value>
+    </labels>
+    <labels>
+        <fullName>PvmLocationId</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PVM Location ID</shortDescription>
+        <value>TEH00000</value>
+    </labels>
+    <labels>
+        <fullName>PvmOrgId</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PVM Organization ID</shortDescription>
+        <value>3669068358</value>
+    </labels>
+    <labels>
+        <fullName>PvmProductId</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PVM Product ID</shortDescription>
+        <value>Program Horizon 0.1</value>
+    </labels>
+    <labels>
+        <fullName>PvmTenantId</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PVM Tenant ID</shortDescription>
+        <value>tenant1</value>
+    </labels>
+    <labels>
+        <fullName>RecordIDIsRequired</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RecordIDIsRequired</shortDescription>
+        <value>RecordIDIsRequired</value>
+    </labels>
+    <labels>
+        <fullName>RecordOwnerNotFound</fullName>
+        <categories>CreateUser</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Record Owner Not Found</shortDescription>
+        <value>Error creating user - No owner user found</value>
+    </labels>
+    <labels>
+        <fullName>RetrieveOrValidateAgain</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RetrieveOrValidateAgain</shortDescription>
+        <value>Unable to validate HPI-I. Please retrieve/validate again.</value>
+    </labels>
+    <labels>
+        <fullName>SavePatientDetailsFailed</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Failed to save patient details error</shortDescription>
+        <value>Failed to save patient details</value>
+    </labels>
+    <labels>
+        <fullName>SelectListView</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectListView</shortDescription>
+        <value>Select a Listview</value>
+    </labels>
+    <labels>
+        <fullName>SubTypeSelectionRequired</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sub-type selection required error</shortDescription>
+        <value>{0} Type must be selected when entering {0} details</value>
+    </labels>
+    <labels>
+        <fullName>TenantIdForIHI</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Tenant Id For IHI</shortDescription>
+        <value>d7e8f9a0-b1c2-3d4e-5f6a-7b8c9d0e1f2g</value>
+    </labels>
+    <labels>
+        <fullName>TenantNotFound</fullName>
+        <categories>CreateUser</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>TenantNotFound</shortDescription>
+        <value>Error creating user - Tenant not found</value>
+    </labels>
+    <labels>
+        <fullName>UnableToDisplayDuplicateRecords</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Unable to display duplicate records error</shortDescription>
+        <value>Unable to display duplicate records</value>
+    </labels>
+    <labels>
+        <fullName>UnableToFindIdentifiersComponent</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Unable to find identifiers component error</shortDescription>
+        <value>Unable to find identifiers component</value>
+    </labels>
+    <labels>
+        <fullName>UnableToPrepareFormDataForSave</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Unable to prepare form data for save error</shortDescription>
+        <value>Unable to prepare form data for save. Please refresh and try again.</value>
+    </labels>
+    <labels>
+        <fullName>UnableToUpdatePatientDetails</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Unable to update patient details error</shortDescription>
+        <value>Unable to update patient details: {0}</value>
+    </labels>
+    <labels>
+        <fullName>UnknownError</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Unknown error message</shortDescription>
+        <value>Unknown error</value>
+    </labels>
+    <labels>
+        <fullName>UnknownIdentifierType</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Unknown identifier type error</shortDescription>
+        <value>Unknown identifier type: {0}</value>
+    </labels>
+    <labels>
+        <fullName>UnknownMessage</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Unknown message error</shortDescription>
+        <value>Unknown message</value>
+    </labels>
+    <labels>
+        <fullName>UpdatePracticeFlowError</fullName>
+        <categories>UpdatePracticeFlowError</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>UpdatePracticeFlowError</shortDescription>
+        <value>Error Updating Practices</value>
+    </labels>
+    <labels>
+        <fullName>UpdatePracticeNote</fullName>
+        <categories>UpdatePracticeFlow</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>UpdatePracticeNote</shortDescription>
+        <value>Please add Medicare Provider Numbers for  the selected practices</value>
+    </labels>
+    <labels>
+        <fullName>UpdatePracticePermission</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>UpdatePracticePermission</shortDescription>
+        <value>You do not have permission to update Practices</value>
+    </labels>
+    <labels>
+        <fullName>UpdatePracticeTenantError</fullName>
+        <categories>UpdatePractice</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Update Practice Tenant Error</shortDescription>
+        <value>Context User does not have Tenant Id set. Please set the Tenant Id on the Context User</value>
+    </labels>
+    <labels>
+        <fullName>UpdateProfessionalIdentifiersFlowHeader</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>UpdateProfessionalIdentifiersFlowHeader</shortDescription>
+        <value>Update Professional Identifiers</value>
+    </labels>
+    <labels>
+        <fullName>UpdateRecord</fullName>
+        <categories>ActionLabel</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Update record action label</shortDescription>
+        <value>Update Record</value>
+    </labels>
+    <labels>
+        <fullName>UpdateRoleErrorUpdatingRole</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Update Role Error Updating Role</shortDescription>
+        <value>Error Updating Role</value>
+    </labels>
+    <labels>
+        <fullName>UpdateRoleLastOrgAdminError</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Update Role Last Org Admin Error</shortDescription>
+        <value>is the only active Organisation Administrator. Please add another Organisation Administrator and try again</value>
+    </labels>
+    <labels>
+        <fullName>UpdateRolePersmissionError</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Update Role Persmission Error</shortDescription>
+        <value>You do not have permission to update User Role</value>
+    </labels>
+    <labels>
+        <fullName>UpdateRoleSameRoleErrorMessage</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Update Role Same Role Error Message</shortDescription>
+        <value>New Role cannot be the same as current role</value>
+    </labels>
+    <labels>
+        <fullName>UserCreationError</fullName>
+        <categories>CreateUser</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>User Creation Error</shortDescription>
+        <value>Error creating user - something went wrong</value>
+    </labels>
+    <labels>
+        <fullName>UserManagementErrorLoadingUsers</fullName>
+        <categories>UserManagement</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>User Management Error Loading Users</shortDescription>
+        <value>Unable to load user list. Please try again later</value>
+    </labels>
+    <labels>
+        <fullName>UserManagementNoUsersFound</fullName>
+        <categories>UserManagement</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>User Management No Users Found</shortDescription>
+        <value>No users found</value>
+    </labels>
+    <labels>
+        <fullName>UserManagementUserCreatedSuccess</fullName>
+        <categories>UserManagement</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>User Management User Created Success</shortDescription>
+        <value>Account &quot;{0}&quot; was created.</value>
+    </labels>
+    <labels>
+        <fullName>UserProvisioningError</fullName>
+        <categories>CreateUser</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>User Provisioning Error - HZCM-910</shortDescription>
+        <value>An error occurred while creating the user. Please try again or contact support.</value>
+    </labels>
+    <labels>
+        <fullName>ValidateMedicareProviderNumberError</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>This error message is displayed when the Medicare Provider Number is invalid</shortDescription>
+        <value>Please verify the format of the identifier and try again</value>
+    </labels>
+    <labels>
+        <fullName>VerificationFailed</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Verification failed error</shortDescription>
+        <value>Verification failed</value>
+    </labels>
+    <labels>
+        <fullName>VerificationSuccessful</fullName>
+        <categories>SuccessMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Verification successful message</shortDescription>
+        <value>Verification successful</value>
+    </labels>
+    <labels>
+        <fullName>ViewPreferencesError</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ViewPreferencesError</shortDescription>
+        <value>You do not have permission to view System Preferences</value>
+    </labels>
+    <labels>
+        <fullName>YearRangeError</fullName>
+        <categories>ErrorMessage</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Year must be in valid range</shortDescription>
+        <value>Year must be between {0} and {1}</value>
+    </labels>
+</CustomLabels>

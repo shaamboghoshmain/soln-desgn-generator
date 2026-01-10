@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>DevOps</label>
+    <permissionSets>force__HealthCloudFoundation</permissionSets>
+    <permissionSets>th_dev__AdminConsoleOrganisationSetupAccess</permissionSets>
+    <permissionSets>th_dev__AdminConsoleOrganisationSetupAccessBase</permissionSets>
+    <permissionSets>th_dev__AdministrationConsoleAccess</permissionSets>
+    <permissionSets>th_dev__DevOpsBase</permissionSets>
+    <permissionSets>th_dev__DevOpsECAAccess</permissionSets>
+    <permissionSets>th_dev__DevOpsFoundation</permissionSets>
+    <permissionSets>th_dev__DevOpsStd</permissionSets>
+    <permissionSets>th_dev__HPPAssignPermissionSets</permissionSets>
+    <permissionSets>th_dev__HPPAuthorApex</permissionSets>
+    <permissionSets>th_dev__HPPCustomizeApplication</permissionSets>
+    <permissionSets>th_dev__HPPManageCustomPermissions</permissionSets>
+    <permissionSets>th_dev__HPPManageProfilesPermissionSets</permissionSets>
+    <permissionSets>th_dev__HPPModifyMetadata</permissionSets>
+    <permissionSets>th_dev__HPPViewRoles</permissionSets>
+    <permissionSets>th_dev__HPPViewSetup</permissionSets>
+    <permissionSets>th_dev__ManageUsersAndAccessBase</permissionSets>
+    <permissionSets>th_dev__ManageUsersAndAccessStd</permissionSets>
+    <permissionSets>th_dev__SkipRecordAssignTenantID</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

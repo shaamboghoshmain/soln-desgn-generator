@@ -1,0 +1,115 @@
+<template>
+<div class="slds-page-header_joined slds-page-header_bleed slds-shrink-none slds-is-relative">
+    <div class="list-view-picker slds-grid slds-wrap">
+        <!-- Loader Spinner -->
+        <template if:true={isLoading}>
+            <lightning-spinner 
+                alternative-text="Loading" 
+                size="small">
+            </lightning-spinner>
+        </template>
+
+        <div class="slds-page-header__name-title slds-col slds-has-flexi-truncate">
+            <div class="slds-media slds-no-space slds-grow icon-combobox-container">
+               
+                <!-- Row 2: Icon and Combobox Container -->
+                        <!-- Icon (independent) -->
+                        <div class="icon-section slds-var-m-right_small">
+                            <template if:true={hasObjectIcon}>
+                                <lightning-icon 
+                                    icon-name={objectIconName} 
+                                    size="medium"
+                                    alternative-text={displayTitle}>
+                                </lightning-icon>
+                            </template>
+                        </div>
+                    
+            <div class="slds-media__body slds-align-middle">
+                    <!-- Row 1: Object Label -->
+                    <div class="object-label-section slds-breadcrumb slds-list_horizontal slds-wrap">
+                        <h1 class="object-label" title={displayTitle} aria-hidden="false">
+    
+                            {displayTitle}
+                        </h1>
+                    </div>
+                        
+                        <!-- Combobox (independent) -->
+                        <div class="combobox-section slds-grid slds-wrap">
+                            <template if:true={hasNoListViews}>
+                                <h1 class="slds-page-header__title slds-truncate" title={noListViewLabel}>{noListViewLabel}</h1>
+                            </template>
+                            <template if:false={hasNoListViews}>
+                                <div class={dropdownTriggerClass} aria-expanded={isDropdownOpen} data-test-id="lvd-trigger">
+                                    <div
+                                        class="slds-button slds-button_reset slds-type-focus slds-truncate"
+                                        aria-haspopup="listbox"
+                                        aria-expanded={isDropdownOpen}
+                                        aria-controls="lvd-menu"
+                                        aria-label={triggerAriaLabel}
+                                        onclick={toggleDropdown}
+                                        onkeydown={handleTriggerKeydown}
+                                        title={selectedTitle}
+                                    >
+                                        <h1 class="slds-page-header__title slds-truncate" style="display: inline;" title={selectedTitle}>
+                                            {selectedTitle}
+                                        </h1>
+                                        <lightning-button-icon icon-name="utility:down" variant="container" size="small" class="slds-m-left_xx-small iconContainer" title={listViewAriaLabel}></lightning-button-icon>
+                                    </div>
+                
+                                    <!-- Dropdown Menu (inside trigger container as per SLDS pattern) -->
+                                    <div class="slds-listbox slds-listbox_vertical slds-dropdown slds-dropdown_fluid slds-dropdown_left slds-dropdown_length-with-icon-7"
+                                         if:true={isDropdownOpen}
+                                         id="lvd-menu"
+                                         role="listbox"
+                                        >
+                                        <ul class="slds-dropdown__list" aria-label="List Views" role="group">
+                                            <!-- Iterate over list views -->
+                                            <template for:each={listViews} for:item="listView" for:index="index">
+                                                <li
+                                                    class="slds-listbox__item"
+                                                    role="presentation"
+                                                    key={listView.id}
+                                                >
+                                                    <a
+                                                        href="javascript:void(0);"
+                                                        role="option"
+                                                        aria-selected={listView.ariaSelected}
+                                                        tabindex={listView.tabIndex}
+                                                        data-id={listView.id}
+                                                        title={listView.title}
+                                                        onclick={handleListViewSelect}
+                                                        onkeydown={handleMenuKeydown}
+                                                        onmouseenter={handleMenuFocus}
+                                                        class={listView.itemClass}
+                                                    >
+                                                        <span class="slds-truncate">
+                                                            <template if:true={listView.isSelected}>
+                                                                <lightning-icon
+                                                                    icon-name="utility:check"
+                                                                    size="x-small"
+                                                                    class="slds-m-right_x-small slds-listbox__option-icon checkIcon"
+                                                                ></lightning-icon>
+                                                            </template>
+                                                            {listView.title}
+                                                        </span>
+                                                    </a>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+               
+                    
+                </div>
+            </div>
+        </div>
+        <div></div>
+        <!-- Buttons placeholder -->
+        <div class="slds-align_absolute-center">
+        </div>
+    </div>
+</div>
+
+</template>

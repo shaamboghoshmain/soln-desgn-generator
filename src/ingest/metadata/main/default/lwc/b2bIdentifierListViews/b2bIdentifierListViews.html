@@ -1,0 +1,15 @@
+<template>
+  <div>
+    <div class="slds-grid slds-grid action-button-align-end slds-gutters slds-page-header slds-page-header_joined slds-page-header--object-home slds-page-header_object-home slds-shrink-none test-headerRegion slds-is-relative" style="align-items: flex-end;">
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+        <c-list-view-selector app-name="Admin Console"  object-name="Identifier" record-type="NonTerminology"></c-list-view-selector>
+      </div>
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+        <c-identifier-list-view-actions show-new={isNewVisible} show-new-device={isNewDeviceVisible}></c-identifier-list-view-actions>
+      </div>
+    </div>
+    <div>
+      <c-reusable-list-view></c-reusable-list-view>
+    </div>
+  </div>
+</template>

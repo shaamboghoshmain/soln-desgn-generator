@@ -1,0 +1,81 @@
+<template>
+    <template lwc:if={loadComponent}>
+        <div class="slds-color-surface-container-2 slds-p-around_medium cmp-container">   
+            <c-list-view-header 
+                weak-title="Accounts" 
+                title="All Users"
+                icon-name="standard:account"
+                icon-size="medium"
+                show-record-count={showRecordCount}
+                record-count={recordCount}>
+                <lightning-button 
+                    slot="actions"
+                    label="New" 
+                    variant="neutral" 
+                    onclick={handleNewButtonClick}
+                    class="slds-m-left_small slds-color-border-2 new-btn">
+                </lightning-button>
+                <lightning-button-icon 
+                    icon-name="utility:refresh"
+                    slot="actions"
+                    label="Refresh" 
+                    variant="border-filled " 
+                    onclick={handleRefreshButtonClick}  
+                    size="medium" 
+                    class="slds-m-left_small refresh-btn">
+                </lightning-button-icon>
+            </c-list-view-header>
+        
+            <!-- data table container -->
+            <div>
+                <!-- Loading Spinner -->
+                <template lwc:if={isLoading}>
+                    <div class="slds-m-around_medium">
+                        <lightning-spinner alternative-text="Loading user data..." size="medium" aria-live="polite"></lightning-spinner>
+                    </div>
+                </template>
+
+                <!-- Error Message -->
+                <template lwc:if={error}>
+                    <div class="slds-m-around_medium">
+                        <c-scoped-notification
+                            template="error"
+                            message={errorMessage}
+                            icon-size="small">
+                        </c-scoped-notification>
+                    </div>
+                </template>
+
+                <!-- Data Table -->
+                <template lwc:if={hasData}>
+                    <div>
+                        <lightning-datatable
+                            key-field="Id"
+                            data={data}
+                            columns={columns}
+                            sorted-by={sortedBy}
+                            sorted-direction={sortDirection}
+                            onsort={handleSort}
+                            show-row-number-column
+                            resize-column-disabled
+                            hide-checkbox-column
+                            aria-label="User management data table"
+                            aria-describedby="user-table-description">
+                        </lightning-datatable>
+                    </div>
+                </template>
+
+                <!-- Empty State Message -->
+                <template lwc:elseif={isEmptyState}>
+                    <div class="slds-m-around_medium">
+                        <c-scoped-notification
+                            template="info"
+                            message={emptyStateMessage}
+                            icon-size="small">
+                        </c-scoped-notification>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </template>
+</template>

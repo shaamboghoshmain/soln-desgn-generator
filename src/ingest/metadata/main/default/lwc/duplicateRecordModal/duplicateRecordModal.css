@@ -1,0 +1,5 @@
+.title-header {
+    color: var(--slds-g-color-border-accent-2,var(--lwc-colorBackground));   
+    border-bottom: 3px solid --slds-g-color-border-accent-2;
+    background: var(--slds-g-color-surface-container-1,var(--lwc-colorBackground));
+}

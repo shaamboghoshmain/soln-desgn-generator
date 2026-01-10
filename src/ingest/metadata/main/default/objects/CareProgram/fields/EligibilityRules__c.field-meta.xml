@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EligibilityRules__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Link to the Expression Set to define the Care Program eligibility rules.</description>
+    <label>Eligibility Rules</label>
+    <referenceTo>ExpressionSet</referenceTo>
+    <relationshipLabel>Care Programs</relationshipLabel>
+    <relationshipName>CarePrograms</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

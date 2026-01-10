@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Provides control over managing profiles and permission sets, which determine user access and privileges. It should be limited to administrators.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>HPP Manage Profiles PermissionSets</label>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>ManageProfilesPermissionsets</name>
+    </userPermissions>
+</PermissionSet>

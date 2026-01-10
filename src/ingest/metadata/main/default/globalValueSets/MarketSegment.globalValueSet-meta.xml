@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Primary Care</fullName>
+        <default>false</default>
+        <label>Primary Care</label>
+    </customValue>
+    <customValue>
+        <fullName>Population Health</fullName>
+        <default>false</default>
+        <label>Population Health</label>
+    </customValue>
+    <customValue>
+        <fullName>Aged Care</fullName>
+        <default>false</default>
+        <label>Aged Care</label>
+    </customValue>
+    <description>The related market segments applicable for Feature or Tenant</description>
+    <masterLabel>Market Segment</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

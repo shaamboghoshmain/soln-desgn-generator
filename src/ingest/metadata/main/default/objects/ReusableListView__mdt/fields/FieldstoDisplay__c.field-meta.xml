@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FieldstoDisplay__c</fullName>
+    <description>Comma-separated list of field API names to display in columns (e.g., &apos;Name,Type,Phone,Email,Website&apos;)</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Fields to Display</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

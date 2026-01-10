@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--identifierRelatedList.js-meta.xml    
+    DESCRIPTION:
+    -Enhanced metadata configuration for the  Identifier Related List component.
+    -This configuration enables comprehensive App Builder integration with proper
+        related list data table functionality.    
+    FEATURES CONFIGURED:
+    - slds-page-header with complete action support
+    - slds-table with accessibility and responsive features     
+    USAGE:
+    This metadata file enables the component to appear in record page.
+-->
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- Component Information -->
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Identifier Related List</masterLabel>    
+    <!-- Deployment Targets -->
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>    
+    <!-- Target Configurations -->
+    <targetConfigs>
+        <!-- RECORD PAGE CONFIGURATION - Optimized for record detail pages with relationship filtering -->             
+        <targetConfig targets="lightning__RecordPage">                        
+            <property 
+                name="childObjectApiName" 
+                required="true"
+                type="String" 
+                default="Contact"
+                label="Child Object API Name" 
+                description="If set, used in place of Related Object API Name when querying related records" />            
+            <property 
+                name="fieldsToDisplay" 
+                type="String" 
+                label="Fields to Display" 
+                description="Comma-separated field API names for related records(please enter field API name as it is as its case sensitive)"
+                required="true" />
+            <property 
+                name="relationshipField" 
+                type="String" 
+                label="Relationship Field on Child Object" 
+                required="true"
+                description="Field that relates to current record (e.g., AccountId for Contacts on Account page)" />
+            <property 
+                name="title" 
+                type="String" 
+                label="Title of Related List" 
+                description="Title for this related list section" />            
+            <property 
+                name="recordTypeFilter" 
+                type="String" 
+                label="Record Type Filter" 
+                description="Record type filter for the related list(developer name)"/>
+            <property 
+                name="iconName" 
+                type="String" 
+                default="standard:related_list" 
+                label="Icon" 
+                description="Icon for the related list"/>            
+            <property 
+                name="recordsPerPage" 
+                type="Integer" 
+                default="5" 
+                min="3" 
+                max="25"
+                label="Records Per Page" 
+                description="Records to show (3-25 for record pages)" />                                                                                  
+            <property 
+                name="enableNewRecord" 
+                type="Boolean" 
+                default="true" 
+                label="Enable New Record Button" 
+                description="Show 'New [Object]' button in page header actions" />           
+        </targetConfig>                
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Code</fullName>
+    <description>The system-defined code that is represented by this code set.</description>
+    <trackHistory>true</trackHistory>
+</CustomField>

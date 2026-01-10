@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Allows users to assign permission sets to other users. This permission should be granted only to administrators or individuals responsible for access management.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>HPP Assign PermissionSets</label>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>AssignPermissionSets</name>
+    </userPermissions>
+</PermissionSet>

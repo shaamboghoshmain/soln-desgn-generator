@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Enables users to modify the metadata of the Salesforce instance, potentially leading to changes in the system&apos;s configuration and structure. This permission should be restricted to administrators and skilled technical personnel.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>HPP Modify Metadata</label>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>ModifyMetadata</name>
+    </userPermissions>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>ViewRoles</name>
+    </userPermissions>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>ViewSetup</name>
+    </userPermissions>
+</PermissionSet>

@@ -1,0 +1,50 @@
+<!--
+    reusableRecordListComponent.html
+    DESCRIPTION:
+    Reusable component that displays records in a related list format with customizable columns,
+    action slots, and automatic date formatting.
+-->
+<template>
+    <article class="slds-card slds-card_boundary">
+        <!-- Card Header -->
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <span class="slds-icon_container" title={relatedListTitle}>
+                        <lightning-icon 
+                            icon-name={relatedListIcon} 
+                            size="small"
+                            alternative-text={relatedListTitle}>
+                        </lightning-icon>
+                    </span>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <span class="slds-text-heading_small slds-truncate" title={titleWithCount}>
+                            {titleWithCount}
+                        </span>
+                    </h2>
+                </div>
+            </header>
+            <div class="slds-no-flex">
+                <slot name="actions"></slot>
+            </div>
+        </div>
+
+        <!-- Lightning Datatable -->
+        <template lwc:if={hasData}>
+            <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                <lightning-datatable
+                    key-field="Id"
+                    data={tableData}
+                    columns={columns}
+                    hide-checkbox-column
+                    show-row-number-column={showRowNumberColumn}
+                    sorted-by={sortedBy}
+                    sorted-direction={sortDirection}
+                    onsort={handleSort}>
+                </lightning-datatable>
+            </div>
+        </template>
+    </article>
+</template>

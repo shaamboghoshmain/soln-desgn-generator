@@ -1,0 +1,28 @@
+/**
+ * Button form element styling
+ * Aligns buttons with input fields by matching SLDS label height + margin
+ * SLDS label: line-height 1.5rem + margin-bottom 0.125rem = 1.625rem
+ */
+.button-form-element .slds-form-element__control {
+    margin-top: 1.5rem;
+}
+
+/**
+ * Vertical alignment for button controls
+ * Aligns buttons with input fields
+ */
+.field-align-vertical {
+    min-height: 2.375rem;
+    display: flex;
+    align-items: center;
+}
+
+/**
+ * Read-only field wrapper styling
+ * Aligns icon and input horizontally
+ */
+.readonly-field-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
