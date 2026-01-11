@@ -205,7 +205,7 @@ npm run validate:coherence
 
 ## 📄 Section Definitions
 
-The solution design has 20 sections defined in `src/generate/solutionSections.json`:
+The solution design has 21 sections defined in `src/generate/solutionSections.json`:
 
 | # | Section | RAG Scopes |
 |---|---------|------------|
@@ -227,8 +227,21 @@ The solution design has 20 sections defined in `src/generate/solutionSections.js
 | 16 | Data Model | health-cloud, metadata, security, best-practices, requirements, old-solution |
 | 17 | Object & Field Changes | health-cloud, metadata, security, best-practices, requirements, old-solution |
 | 18 | Security | security, best-practices, requirements, health-cloud, metadata |
-| 19 | Definition of Done | requirements, old-solution |
-| 20 | Decisions Register for Epic | requirements, old-solution |
+| 19 | **Security - Detailed Persona Access** | security, best-practices, requirements, health-cloud, metadata |
+| 20 | Definition of Done | requirements, old-solution |
+| 21 | Decisions Register for Epic | requirements, old-solution |
+
+### Section 19: Security - Detailed Persona Access
+
+This section provides comprehensive security documentation for each persona type:
+
+- **High Level Sharing Strategy** - OWD settings, sharing rules, record access
+- **Customer Business Persona** - Object/field permissions, ownership exceptions
+- **Integration Persona** - API access, Named Credentials, External Apps
+- **Internal System Persona** - Batch job permissions, system context access
+- **Internal Admin Persona** - Configuration and setup permissions
+- **External Authenticated Persona** - Community/Experience Cloud access
+- **External Unauthenticated Persona** - Public access and guest user restrictions
 
 ## 📂 Adding RAG Documents
 

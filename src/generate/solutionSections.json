@@ -198,9 +198,19 @@
       }
     },
     {
+      "id": "security-detailed",
+      "title": "Security - Detailed Persona Access",
+      "order": 19,
+      "format": "structured",
+      "ragScopes": ["security-architecture", "best-practices-framework", "requirements", "health-cloud-docs", "metadata"],
+      "llmInstructions": {
+        "command": "Generate a comprehensive security section with the following structure:\n\n## High Level Sharing Strategy\nDescribe the overall OWD settings, sharing rules, and record access strategy for this solution.\n\n## Customer Business Persona\n### Overall Security Approach\nFor each component in this solution, describe:\n- Object permissions (CRUD)\n- Field-level security\n- Record access via sharing rules\n- Permission Set assignments\n\n### Ownership Strategy Exceptions\nDocument any exceptions to standard ownership patterns for this persona.\n\n## Integration Persona\n### Overall Security Approach\nFor each component, describe:\n- API access permissions\n- Named Credential requirements\n- Connected App configuration\n- External App permissions\n- System-level permissions required\n\n## Internal System Persona (Batch Job User)\n### Overall Security Approach\nFor each component, describe:\n- System context permissions\n- 'without sharing' usage justification\n- Scheduled job requirements\n- Platform event access\n\n## Internal Admin Persona (TH Administrator)\n### Overall Security Approach\nFor each component, describe:\n- Configuration access\n- Setup permissions\n- Metadata deployment rights\n- Custom Metadata maintenance\n\n## External Authenticated Persona\n### Overall Security Approach\nFor each component, describe:\n- Community/Experience Cloud access\n- Guest user restrictions\n- Sharing set configurations\n- External object access\n\n## External Unauthenticated Persona\n### Overall Security Approach\nFor each component, describe:\n- Public access points (if any)\n- Guest user permissions\n- Rate limiting considerations\n- Data exposure restrictions\n\nFor each persona, ensure alignment with the Security Architecture framework and POLP (Principle of Least Privilege). Reference specific Permission Sets by name where applicable."
+      }
+    },
+    {
       "id": "definition-of-done",
       "title": "Definition of Done",
-      "order": 19,
+      "order": 20,
       "format": "checklist",
       "ragScopes": ["requirements", "old-solution"],
       "llmInstructions": {
@@ -210,7 +220,7 @@
     {
       "id": "decisions-register",
       "title": "Decisions Register for Epic",
-      "order": 20,
+      "order": 21,
       "format": "table",
       "ragScopes": ["requirements", "old-solution"],
       "llmInstructions": {
